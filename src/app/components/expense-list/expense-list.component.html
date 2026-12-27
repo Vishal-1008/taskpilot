@@ -1,5 +1,5 @@
 <section class="rounded-3xl border border-surface-border bg-surface-raised pt-5">
-  <header class="flex flex-col gap-3 px-4 sm:flex-row sm:items-start sm:justify-between sm:px-6">
+  <header class="flex flex-col gap-3 px-3 sm:flex-row sm:items-start sm:justify-between sm:px-6">
     <div class="flex min-w-0 items-baseline justify-between gap-3 sm:block">
       <h2 class="min-w-0 text-lg font-bold wrap-anywhere">{{ list.title }}</h2>
       <p class="text-xs font-medium text-brand-accent">{{ list.date | date: 'dd/MM/yyyy' }}</p>
@@ -11,27 +11,28 @@
         @if (list.maxExpenseEditable) {
           <p class="min-w-0 truncate px-3">Max<span class="max-[26rem]:hidden">. expense</span>: ₹{{ list.maxExpenseAmount | number:'1.0-0':'en-IN' }}</p>
           <button type="button" title="remove max. expense" (click)="resetMaxExpense()"
-            class="grid h-full shrink-0 place-content-center px-2.5 text-muted transition hover:bg-brand-danger hover:text-white">
+            class="grid h-full shrink-0 place-content-center px-1.5 text-muted transition hover:bg-brand-danger hover:text-white">
             <svg lucideX class="size-3.5"></svg>
           </button>
           <button type="button" title="edit max. expense" (click)="list.maxExpenseEditable = false"
-            class="grid h-full shrink-0 place-content-center px-2.5 text-muted transition hover:bg-surface-hover hover:text-white">
+            class="grid h-full shrink-0 place-content-center px-1.5 text-muted transition hover:bg-surface-hover hover:text-white">
             <svg lucidePencil class="size-3.5"></svg>
           </button>
         } @else {
           <input #maxExpense type="number" placeholder="Set max. expense" aria-label="Max. expense"
             [value]="list.maxExpenseAmount"
-            class="h-full w-36 min-w-0 px-3 outline-none placeholder:text-faint-light max-md:focus:text-base" />
+            class="h-full w-40 min-w-0 px-3 text-sm text-ellipsis outline-none placeholder:text-sm placeholder:text-faint-light max-md:focus:text-base font-normal" />
           @if (maxExpense.value) {
-            <button type="button" title="remove max. expense" (click)="resetMaxExpense()"
+            <!-- <button type="button" title="remove max. expense" (click)="resetMaxExpense()"
               class="grid h-full shrink-0 place-content-center px-2.5 text-muted transition hover:bg-brand-danger hover:text-white">
               <svg lucideX class="size-3.5"></svg>
-            </button>
-          }
+            </button> -->
+          
           <button type="button" title="save max. expense" (click)="setMaxExpense(maxExpense.value)"
-            class="grid h-full shrink-0 place-content-center px-2.5 text-muted transition hover:bg-brand hover:text-white">
+            class="grid h-full shrink-0 place-content-center px-1.5 text-muted transition hover:bg-brand hover:text-white">
             <svg lucideCheck class="size-3.5"></svg>
           </button>
+        }
         }
       </div>
       <app-list-actions [title]="list.title" [first]="first" [last]="last" (moveUp)="moveUp.emit()"
@@ -39,13 +40,13 @@
     </div>
   </header>
 
-  <div class="mt-4 flex h-10 gap-2 px-4 sm:gap-3 sm:px-6">
+  <div class="mt-4 flex h-9 gap-2 px-3 sm:gap-3 sm:px-6">
     <input #expense type="text" placeholder="Your expense" aria-label="Your expense" class="field min-w-0 flex-1" />
     <input #amount type="number" placeholder="Amount" aria-label="Amount"
       class="field w-20 shrink-0 max-sm:px-1.5 max-sm:text-center sm:w-24" />
     <button type="button" aria-label="Add expense" class="btn-light flex items-center gap-1"
       (click)="addExpense(expense, amount)">
-      <svg lucidePlus class="size-3.5"></svg><span class="max-[22.5rem]:hidden">Expense</span>
+      <svg lucidePlus class="size-4"></svg><span class="max-[22.5rem]:hidden">Add</span>
     </button>
   </div>
 
@@ -56,21 +57,24 @@
           @if (item.done) {
             <span class="row-tag">Saving</span>
           }
+          <input type="checkbox" title="mark as saving, this expense will be excluded from total expense"
+            [ngModel]="item.done" (ngModelChange)="setDone(item, $event)" [disabled]="item.isUpdate"
+            class="mt-0.5 size-4 shrink-0 cursor-pointer accent-brand disabled:opacity-60 md:mt-px md:size-4.5" />
           <span>{{ i + 1 }}.</span>
 
           <!-- On phones the amount moves below a long expense -->
-          <div class="flex min-w-0 flex-1 flex-wrap items-start justify-between gap-x-3 gap-y-1 sm:flex-nowrap">
+          <div class="flex min-w-0 flex-1 flex-wrap items-start justify-between gap-x-3 gap-y-1 sm:flex-nowrap font-normal">
             @if (item.isUpdate) {
               <textarea appAutoResize [(ngModel)]="item.expense" rows="1" spellcheck="false" aria-label="Edit expense"
                 class="edit-field"></textarea>
               <label class="flex shrink-0 items-center gap-1">
                 ₹
                 <input type="number" [(ngModel)]="item.expenseAmount" aria-label="Edit amount"
-                  class="w-20 rounded-md border border-brand bg-surface-border px-2 text-right font-semibold text-brand outline-none max-md:focus:text-base" />
+                  class="w-20 rounded-md border border-brand bg-surface-border px-2 text-right text-sm text-brand outline-none max-md:focus:text-base" />
               </label>
             } @else {
               <p class="min-w-0 wrap-anywhere">{{ item.expense }}</p>
-              <span class="shrink-0 font-semibold"
+              <span class="shrink-0"
                 [class]="item.done ? 'text-brand' : 'text-brand-danger'">₹{{ item.expenseAmount | number:'1.0-0':'en-IN' }}</span>
             }
           </div>
@@ -80,9 +84,6 @@
               <span class="text-xs text-faint-light">{{ item.date | date: 'dd/MM' }}<span
                   class="hidden sm:inline">{{ item.date | date: '/yy' }}</span></span>
             }
-            <input type="checkbox" title="mark as saving, this expense will be excluded from total expense"
-              [ngModel]="item.done" (ngModelChange)="setDone(item, $event)" [disabled]="item.isUpdate"
-              class="mx-1 size-4 cursor-pointer accent-brand disabled:opacity-60 md:size-4.5" />
             @if (item.isUpdate) {
               <button type="button" title="save expense" class="icon-btn text-brand" (click)="saveExpense(item)">
                 <svg lucideSave class="size-4"></svg>

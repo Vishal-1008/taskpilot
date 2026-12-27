@@ -7,7 +7,7 @@ import Lara from '@primeuix/themes/lara';
 import { routes } from './app.routes';
 import { provideFirebaseApp, initializeApp, getApp } from '@angular/fire/app';
 import {
-  provideFirestore, initializeFirestore,
+  provideFirestore, initializeFirestore, getFirestore,
   persistentLocalCache, persistentMultipleTabManager
 } from '@angular/fire/firestore';
 import { provideAuth, getAuth } from '@angular/fire/auth';
@@ -39,10 +39,15 @@ export const appConfig: ApplicationConfig = {
     }),
     provideFirebaseApp(() => initializeApp(firebaseConfig)),
     provideAuth(() => getAuth()),
-    provideFirestore(() => initializeFirestore(getApp(), {
-      localCache: persistentLocalCache({
-        tabManager: persistentMultipleTabManager()
-      })
-    })),
+    provideFirestore(() => {
+      // The server has no offline storage and shares one Firestore between all requests
+      if (typeof window === 'undefined') return getFirestore();
+
+      return initializeFirestore(getApp(), {
+        localCache: persistentLocalCache({
+          tabManager: persistentMultipleTabManager()
+        })
+      });
+    }),
   ],
 };

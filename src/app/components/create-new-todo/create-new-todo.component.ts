@@ -45,7 +45,7 @@ export class CreateNewTodoComponent implements OnInit {
   selDate?: Date;
   showMobileFeedbackForm = false;
   // Unknown while rendering on the server, so only an explicit "false" counts as offline
-  isOnline = navigator.onLine !== false;
+  isOnline = globalThis.navigator?.onLine !== false;
 
   readonly todoLists = computed<TodoListView[]>(() =>
     this.todoSync.todoLists().map(list => ({

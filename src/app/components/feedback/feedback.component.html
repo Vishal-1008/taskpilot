@@ -6,10 +6,10 @@
       <p class="text-sm text-faint lg:text-xs">Don't worry, your identity is anonymous.</p>
       <input #feedbackTitle type="text" name="feedback" aria-label="Subject" placeholder="* Subject" required
         autocomplete="off" (input)="autoResize(feedbackTitle)" [disabled]="feedbackInProcess"
-        class="w-full rounded-lg border border-surface-border bg-surface px-2.5 py-1.5 text-base outline-none placeholder:text-faint-light focus:border-faint disabled:cursor-not-allowed disabled:opacity-40 lg:text-xs">
+        class="w-full rounded-lg border border-surface-border bg-surface px-2.5 py-1.5 text-sm outline-none placeholder:text-sm placeholder:text-faint-light focus:border-faint disabled:cursor-not-allowed disabled:opacity-40 max-md:focus:text-base">
       <textarea #feedbackDescription name="feedbackDetails" aria-label="Description" placeholder="* Description"
         required (input)="autoResize(feedbackDescription)" [disabled]="feedbackInProcess"
-        class="max-h-75 min-h-25 w-full resize-y rounded-lg border border-surface-border bg-surface px-2.5 py-1.5 text-base outline-none [scrollbar-width:thin] placeholder:text-faint-light focus:border-faint disabled:cursor-not-allowed disabled:opacity-40 lg:text-xs"></textarea>
+        class="max-h-75 min-h-25 w-full resize-y rounded-lg border border-surface-border bg-surface px-2.5 py-1.5 text-sm outline-none [scrollbar-width:thin] placeholder:text-sm placeholder:text-faint-light focus:border-faint disabled:cursor-not-allowed disabled:opacity-40 max-md:focus:text-base"></textarea>
       <!-- Fixed height, so the buttons don't move when the message appears -->
       <p class="min-h-8 text-xs text-brand-danger" role="alert">
         @if (emptySubjectOrDescription) {
