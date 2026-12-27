@@ -1,10 +1,10 @@
 import { Component, Input } from '@angular/core';
 // import { CreateNewTodoComponent } from '../create-new-todo/create-new-todo.component';
-import { CommonModule } from '@angular/common';
+
 
 @Component({
     selector: 'app-recent',
-    imports: [CommonModule],
+    imports: [],
     templateUrl: './recent.component.html',
     styleUrls: ['./recent.component.css']
 })

@@ -4,22 +4,40 @@
   </h3>
 
   <nav class="desktopNav">
-    <li *ngIf="isUserLoggedIn"><a routerLink="">Home</a></li>
-    <li *ngIf="isUserLoggedIn"><a routerLink="/about">About</a></li>
-    <li *ngIf="isUserLoggedIn"><a [routerLink]="['/add', 'todo']">Todos</a></li>
-    <li *ngIf="isUserLoggedIn"><a [routerLink]="['/add', 'expense']">Expenses</a></li>
-    <li *ngIf="isUserLoggedIn" class="username">
-      <a>Hello, {{ getLoggedInUserData }} </a>
-      <button (click)="logout()" class="logout">Log Out</button>
-    </li>
-    <button *ngIf="!isUserLoggedIn" (click)="signInWithGoogle()">Log In</button>
+    @if (isUserLoggedIn) {
+      <li><a routerLink="">Home</a></li>
+    }
+    @if (isUserLoggedIn) {
+      <li><a routerLink="/about">About</a></li>
+    }
+    @if (isUserLoggedIn) {
+      <li><a [routerLink]="['/add', 'todo']">Todos</a></li>
+    }
+    @if (isUserLoggedIn) {
+      <li><a [routerLink]="['/add', 'expense']">Expenses</a></li>
+    }
+    @if (isUserLoggedIn) {
+      <li class="username">
+        <a>Hello, {{ getLoggedInUserData }} </a>
+        <button (click)="logout()" class="logout">Log Out</button>
+      </li>
+    }
+    @if (!isUserLoggedIn) {
+      <button (click)="signInWithGoogle()">Log In</button>
+    }
   </nav>
   <nav class="mobileNav">
-    <li *ngIf="isUserLoggedIn" class="username">
-      <a>Hello, {{ getLoggedInUserData }} </a>
-    </li>
-    <li *ngIf="isUserLoggedIn"><a (click)="openMobileNav()">=</a></li> 
-    <button *ngIf="!isUserLoggedIn" (click)="signInWithGoogle()">Log In</button>
+    @if (isUserLoggedIn) {
+      <li class="username">
+        <a>Hello, {{ getLoggedInUserData }} </a>
+      </li>
+    }
+    @if (isUserLoggedIn) {
+      <li><a (click)="openMobileNav()">=</a></li>
+    }
+    @if (!isUserLoggedIn) {
+      <button (click)="signInWithGoogle()">Log In</button>
+    }
   </nav>
   <div class="mobileNavContainer" [ngClass]="{mobileNavHeight : isMobileNav}">
     <li><a (click)="openMobileNav()" routerLink="">Home | <span>home</span></a></li>
@@ -28,7 +46,9 @@
     <li><a (click)="openMobileNav()" [routerLink]="['/add', 'expense']">Expenses | <span>expense</span></a></li>
     <div>
       <button (click)="openMobileFeedbackForm()" class="mobileFeedbackBtn commingSoon">Feedback ?</button>
-      <button *ngIf="isUserLoggedIn" (click)="logout(); openMobileNav()">Log Out</button>
+      @if (isUserLoggedIn) {
+        <button (click)="logout(); openMobileNav()">Log Out</button>
+      }
     </div>
     <!-- <app-feedback [showMobileFeedbackForm]="showMobileFeedbackForm"></app-feedback> -->
   </div>

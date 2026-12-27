@@ -1,51 +1,57 @@
 <div class="desktopOverlay">
-    <div class="feedbackForm">
-        <h4>Have suggestions? Let us know.</h4>
-        @if (!feedbackSent) {
-        <form (submit)="submitFeedback(feedbackTitle.value, feedbackDescription.value, false)">
-            <p>Don't worry, your identity is anonymous.</p>
-            <input #feedbackTitle (input)="autoResize(feedbackTitle)" type="text" name="feedback" id="feedbackInput"
-                placeholder="* Subject" autofocus required autocomplete="off" [disabled]="feedbackInProcess">
-            <textarea #feedbackDescription name="feedbackDetails" id="feedbackDetails" placeholder="* Description"
-                (input)="autoResize(feedbackDescription)" required [disabled]="feedbackInProcess"></textarea>
-                <p *ngIf="emptySubjectOrDescription" class="validationMsg">Subject and Description can't be empty.</p>
-            <div class="formBtns">
-                <button class="feedbackCancelBtn" (click)="$event.preventDefault(); showFeedbackForm = false; feedbackTitle.value= ''; feedbackDescription.value = '';  emptySubjectOrDescription = false;" [disabled]="feedbackInProcess">Cancel</button>
-                <button type="submit" class="feedbackSubmitBtn" [disabled]="feedbackInProcess">{{formSubmitBtnLabel}}</button>
-            </div>
+  <div class="feedbackForm">
+    <h4>Have suggestions? Let us know.</h4>
+    @if (!feedbackSent) {
+      <form (submit)="submitFeedback(feedbackTitle.value, feedbackDescription.value, false)">
+        <p>Don't worry, your identity is anonymous.</p>
+        <input #feedbackTitle (input)="autoResize(feedbackTitle)" type="text" name="feedback" id="feedbackInput"
+          placeholder="* Subject" autofocus required autocomplete="off" [disabled]="feedbackInProcess">
+          <textarea #feedbackDescription name="feedbackDetails" id="feedbackDetails" placeholder="* Description"
+          (input)="autoResize(feedbackDescription)" required [disabled]="feedbackInProcess"></textarea>
+          @if (emptySubjectOrDescription) {
+            <p class="validationMsg">Subject and Description can't be empty.</p>
+          }
+          <div class="formBtns">
+            <button class="feedbackCancelBtn" (click)="$event.preventDefault(); showFeedbackForm = false; feedbackTitle.value= ''; feedbackDescription.value = '';  emptySubjectOrDescription = false;" [disabled]="feedbackInProcess">Cancel</button>
+            <button type="submit" class="feedbackSubmitBtn" [disabled]="feedbackInProcess">{{formSubmitBtnLabel}}</button>
+          </div>
         </form>
-        }
-        @else if (feedbackSent) {
-        <div class="feedbackSentMsg">
-            <h3 [ngClass]="{formNotSubmit : !formSubmittedSuccess}">{{forSubmitHeading}}</h3>
-            <p>{{formSubmitTagline}}</p>
-        </div>
-        }
-    </div>
+      }
+      @else if (feedbackSent) {
+      <div class="feedbackSentMsg">
+        <h3 [ngClass]="{formNotSubmit : !formSubmittedSuccess}">{{forSubmitHeading}}</h3>
+        <p>{{formSubmitTagline}}</p>
+      </div>
+    }
+  </div>
 </div>
 <!-- MOBILE FEEDBACK FORM -->
-<div class="mobileOverlay" *ngIf="showFeedbackForm">
+@if (showFeedbackForm) {
+  <div class="mobileOverlay">
     <div class="feedbackForm">
-        <h4>Have suggestions? Let us know. <button (click)="showFeedbackForm = !showFeedbackForm;  emptySubjectOrDescription = false;" class="closeModal"></button></h4>
-        @if (!feedbackSent) {
+      <h4>Have suggestions? Let us know. <button (click)="showFeedbackForm = !showFeedbackForm;  emptySubjectOrDescription = false;" class="closeModal"></button></h4>
+      @if (!feedbackSent) {
         <form (ngSubmit)="submitFeedback(feedbackTitle.value, feedbackDescription.value, true)">
-            <p>Don't worry, your identity is anonymous.</p>
-            <input #feedbackTitle (input)="autoResize(feedbackTitle)" type="text" name="feedback" id="feedbackInput"
-                placeholder="* Subject" autofocus required autocomplete="off" [disabled]="feedbackInProcess">
+          <p>Don't worry, your identity is anonymous.</p>
+          <input #feedbackTitle (input)="autoResize(feedbackTitle)" type="text" name="feedback" id="feedbackInput"
+            placeholder="* Subject" autofocus required autocomplete="off" [disabled]="feedbackInProcess">
             <textarea #feedbackDescription name="feedbackDetails" id="feedbackDetails" placeholder="* Description"
-                (input)="autoResize(feedbackDescription)" required [disabled]="feedbackInProcess"></textarea>
-                <p *ngIf="emptySubjectOrDescription" class="validationMsg">Subject and Description can't be empty.</p>
+            (input)="autoResize(feedbackDescription)" required [disabled]="feedbackInProcess"></textarea>
+            @if (emptySubjectOrDescription) {
+              <p class="validationMsg">Subject and Description can't be empty.</p>
+            }
             <div class="formBtns">
-                <button class="feedbackCancelBtn" (click)="$event.preventDefault(); showFeedbackForm = false; emptySubjectOrDescription = false;" [disabled]="feedbackInProcess">Cancel</button>
-                <button type="submit" class="feedbackSubmitBtn" [disabled]="feedbackInProcess">{{formSubmitBtnLabel}}</button>
+              <button class="feedbackCancelBtn" (click)="$event.preventDefault(); showFeedbackForm = false; emptySubjectOrDescription = false;" [disabled]="feedbackInProcess">Cancel</button>
+              <button type="submit" class="feedbackSubmitBtn" [disabled]="feedbackInProcess">{{formSubmitBtnLabel}}</button>
             </div>
-        </form>
+          </form>
         }
         @else if (feedbackSent) {
         <div class="feedbackSentMsg">
-            <h3 [ngClass]="{formNotSubmit : !formSubmittedSuccess}">{{forSubmitHeading}}</h3>
-            <p>{{formSubmitTagline}}</p>
+          <h3 [ngClass]="{formNotSubmit : !formSubmittedSuccess}">{{forSubmitHeading}}</h3>
+          <p>{{formSubmitTagline}}</p>
         </div>
-        }
+      }
     </div>
-</div>
+  </div>
+}

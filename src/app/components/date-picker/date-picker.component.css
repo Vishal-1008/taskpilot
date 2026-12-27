@@ -45,6 +45,20 @@
   color: white;
 }
 
+/* Previous/next month arrows */
+::ng-deep .p-datepicker-header .p-button {
+  background-color: transparent;
+  color: white;
+  width: 32px;
+  height: 32px;
+}
+
+/* Weekday names and calendar icon */
+::ng-deep .p-datepicker-weekday,
+::ng-deep .p-datepicker .p-datepicker-dropdown {
+  color: #ffa955;
+}
+
 /* Selected date */
 ::ng-deep .p-datepicker-panel .p-datepicker-day-selected {
   background-color: #ffa955 !important;
@@ -64,7 +78,8 @@
   border-radius: 100px;
 }
 
-::ng-deep .p-datepicker-today .p-datepicker-day{
+::ng-deep .p-datepicker-today .p-datepicker-day {
+  background-color: transparent;
   color: #fff !important;
   border: 2px solid #ffa955;
 }
