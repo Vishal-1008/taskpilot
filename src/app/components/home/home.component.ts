@@ -1,15 +1,11 @@
-import { CommonModule } from '@angular/common';
-import { Component} from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
-import { AboutComponent } from "../about/about.component";
+import { Component } from '@angular/core';
+import { LucideArrowRight, LucideArrowUpRight, LucideSparkles } from '@lucide/angular';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
-  selector: 'app-home',
-  standalone: true,
-  imports: [CommonModule, RouterLinkActive, RouterLink, AboutComponent],
-  templateUrl: './home.component.html',
-  styleUrl: './home.component.css',
+    selector: 'app-home',
+    imports: [LucideArrowRight, LucideArrowUpRight, LucideSparkles],
+    templateUrl: './home.component.html'
 })
 export class HomeComponent {
   constructor(private authService: AuthService) {}

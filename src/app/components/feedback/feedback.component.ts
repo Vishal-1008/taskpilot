@@ -1,19 +1,19 @@
 import { Component, ElementRef, Input, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { LucideCircleCheck, LucideTriangleExclamationPoint, LucideX } from '@lucide/angular';
 
 @Component({
-  selector: 'app-feedback',
-  standalone: true,
-  imports: [CommonModule, FormsModule],
-  templateUrl: './feedback.component.html',
-  styleUrl: './feedback.component.css',
+    selector: 'app-feedback',
+    imports: [NgTemplateOutlet, FormsModule, LucideCircleCheck, LucideTriangleExclamationPoint, LucideX],
+    templateUrl: './feedback.component.html'
 })
 export class FeedbackComponent {
   @ViewChild('feedbackDescription')
   feedbackDescription!: ElementRef<HTMLTextAreaElement>;
   @ViewChild('feedbackTitle') feedbackTitle!: ElementRef<HTMLInputElement>;
+  @ViewChild('popup') popup?: ElementRef<HTMLElement>;
   @Input() showMobileFeedbackForm: boolean = false;
   constructor(private http: HttpClient) {}
   private apiUrl = '/api/userFeedback';
@@ -29,6 +29,11 @@ export class FeedbackComponent {
 
   ngOnChanges() {
     this.showFeedbackForm = this.showMobileFeedbackForm;
+
+    if (this.showFeedbackForm) {
+      // Wait for the popup to be on the page
+      setTimeout(() => this.popup?.nativeElement.querySelector('input')?.focus());
+    }
   }
 
   autoResize(textarea: HTMLTextAreaElement | HTMLInputElement) {
@@ -57,7 +62,7 @@ export class FeedbackComponent {
         next: (res) => {
           this.showFeedbackForm = isMobile ? true : false;
           this.feedbackSent = true;
-          this.forSubmitHeading = '✓ Feedback submitted!';
+          this.forSubmitHeading = 'Feedback submitted!';
           this.formSubmitTagline =
             'We appreciate you taking the time to help us improve our app.';
           this.formSubmittedSuccess = true;
@@ -81,7 +86,7 @@ export class FeedbackComponent {
           this.feedbackSent = true;
           this.formSubmittedSuccess = false;
 
-          this.forSubmitHeading = '⚠️ Error submitting feedback!';
+          this.forSubmitHeading = 'Error submitting feedback!';
           this.formSubmitTagline =
             'Please try again later!';
           console.error('Email sending failed', err);

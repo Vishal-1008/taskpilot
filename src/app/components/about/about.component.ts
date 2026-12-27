@@ -1,12 +1,10 @@
 import { Component } from '@angular/core';
-import { AppComponent } from "../../app.component";
+import { LucideArrowUpRight } from '@lucide/angular';
 
 @Component({
-  selector: 'app-about',
-  standalone: true,
-  imports: [AppComponent],
-  templateUrl: './about.component.html',
-  styleUrl: './about.component.css'
+    selector: 'app-about',
+    imports: [LucideArrowUpRight],
+    templateUrl: './about.component.html'
 })
 export class AboutComponent {
 }

@@ -1,33 +1,39 @@
-<!-- <div class="main"> -->
-  <!------------------------------------ HERO SECTION ------------------------------------>
-  <div class="hero">
-    <div class="flex">
-      <div class="flexLeft">
-        <span>✨ Personal Productivity Suite</span>
-        <h1 class="tagline">One Dashboard<br>for Your<span class="orangeh1"> Todos</span> & <span
-            class="greenh1">Expenses</span>
-        </h1>
-        <p>Plan smarter, spend wiser, and stay organized -<br>all inside a clean, distraction-free workspace.</p>
-        <a class="createBtn todoBtn" (click)="signInWithGoogle()">Get Started Free</a>
-  
-      </div>
-      <div class="imgBtnCont">
-        <img src="../../../assets/home2.svg" alt="" srcset="">
-        <!-- <div class="btnCont">
-            <a class="createBtn todoBtn" [routerLink]="['/add', 'todo']">Create todo</a>
-            <a class="createBtn" [routerLink]="['/add', 'expense']">Create expense tracker</a>
-          </div> -->
-      </div>
+<section class="flex min-h-dvh w-full flex-col justify-center bg-surface px-5 pt-24 pb-20 text-white md:px-[5%]">
+  <div class="flex flex-col items-center gap-10 md:flex-row md:justify-between md:gap-0">
+    <div class="w-full md:w-3/5">
+      <span
+        class="inline-flex items-center gap-2 rounded-full border-2 border-brand-accent/10 bg-brand-accent/3 px-4 py-2 text-xs text-cream shadow-[6px_6px_14px] shadow-brand-accent/10 sm:text-sm">
+        <svg lucideSparkles class="size-4 shrink-0 text-brand-accent"></svg>
+        Personal Productivity Suite
+      </span>
+
+      <h1
+        class="my-6 text-3xl leading-[1.2] font-bold min-[360px]:text-4xl sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl">
+        One Dashboard<br>for Your <span class="text-brand-accent">Todos</span> &amp;
+        <span class="text-brand">Expenses</span>
+      </h1>
+
+      <p class="mb-6 text-xs leading-loose text-muted min-[360px]:text-sm xl:text-base">
+        Plan smarter, spend wiser, and stay organized - <br class="hidden min-[360px]:inline">all inside a clean, distraction-free workspace.
+      </p>
+
+      <button type="button" (click)="signInWithGoogle()"
+        class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-accent px-6 py-3 text-sm font-bold text-surface transition-colors duration-100 ease-in-out sm:w-auto sm:px-24 md:hover:text-white xl:text-base">
+        Get Started Free
+        <svg lucideArrowRight class="size-5"></svg>
+      </button>
     </div>
-    
-    <footer>
-      <p>&copy; {{currentYear}} Taskpilot. All rights reserved | Built with passion by <a
-          href="https://vishal-two.vercel.app" target="_blank">Vishal<span>↗</span></a></p>
-    </footer>
+
+    <img src="assets/home2.svg" alt="" class="w-3/5 max-w-sm opacity-90 md:w-[35%] md:max-w-none">
   </div>
 
-  <!------------------------------------ ABOUT SECTION ------------------------------------>
-  <!-- <app-about></app-about> -->
-
-
-<!-- </div> -->
+  <footer
+    class="fixed bottom-0 left-0 flex w-full items-center justify-center px-3 py-4 text-center text-[10.5px] text-muted backdrop-blur-2xl sm:text-xs md:py-5">
+    <p class="group relative">
+      &copy; {{ currentYear }} Taskpilot. All rights reserved | Built with passion by
+      <a href="https://vishal-two.vercel.app" target="_blank"
+        class="text-brand transition duration-200 ease-in-out md:text-inherit md:group-hover:text-brand">Vishal<svg
+          lucideArrowUpRight class="absolute bottom-0.5 left-full hidden size-3 md:group-hover:inline-block"></svg></a>
+    </p>
+  </footer>
+</section>

@@ -1,15 +1,12 @@
 import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { RouterLink } from '@angular/router';
+import { LucideLogIn, LucideLogOut, LucideMenu, LucideX } from '@lucide/angular';
 import { AuthService } from '../../services/auth.service';
-import { FeedbackComponent } from "../feedback/feedback.component";
 
 @Component({
-  selector: 'app-nav',
-  standalone: true,
-  imports: [RouterLinkActive, RouterLink, CommonModule, FeedbackComponent],
-  templateUrl: './nav.component.html',
-  styleUrl: './nav.component.css',
+    selector: 'app-nav',
+    imports: [RouterLink, LucideLogIn, LucideLogOut, LucideMenu, LucideX],
+    templateUrl: './nav.component.html'
 })
 export class NavComponent {
   isMobileNav: boolean = false;

@@ -1,27 +1,24 @@
-<div class="recent">
+@if (type === 'todo' || type === 'expense') {
+  @let titles = type === 'todo' ? todoTitles : expenseTitles;
+  @let count = type === 'todo' ? todoCount : expenseCount;
 
-  <ng-container *ngIf="type == 'todo'">
-    <h4>
-      All {{ type }}s <span>{{ todoCount }}</span>
-    </h4>
-
-    <div class="recent-list">
-      <h4 class="title" *ngFor="let item of todoTitles">
-        >&nbsp;{{ item.title }}
-      </h4>
-    </div>
-  </ng-container>
-
-  <ng-container *ngIf="type == 'expense'">
-    <h4>
-      All {{ type }}s <span>{{ expenseCount }}</span>
-    </h4>
-
-    <div class="recent-list">
-      <h4 class="title" *ngFor="let item of expenseTitles">
-        >&nbsp;{{ item.title }}
-      </h4>
-    </div>
-  </ng-container>
-
-</div>
+  <aside
+    class="sticky top-24 hidden max-h-[calc(100vh-8rem)] flex-col rounded-3xl border border-surface-border bg-surface-raised p-5 text-sm lg:flex">
+    <h2 class="flex items-center justify-between gap-2 border-b border-surface-border py-2 font-bold text-brand">
+      All {{ type }}s
+      <span
+        class="grid h-5 min-w-5 shrink-0 place-content-center rounded-full bg-brand px-1 text-[11px] font-medium text-white">{{ count }}</span>
+    </h2>
+    <!-- The scrollbar only shows on hover -->
+    <ul
+      class="min-h-0 flex-1 overflow-y-auto [scrollbar-color:var(--color-scrollbar)_transparent] [scrollbar-width:none] hover:[scrollbar-width:thin]">
+      @for (item of titles; track item) {
+        <li
+          class="flex items-start gap-1 border-b border-surface-border pt-4 pb-2 font-medium transition duration-100 ease-in hover:text-brand">
+          <svg lucideChevronRight class="mt-0.75 size-3.5 shrink-0"></svg>
+          <span class="min-w-0 wrap-anywhere">{{ item.title }}</span>
+        </li>
+      }
+    </ul>
+  </aside>
+}

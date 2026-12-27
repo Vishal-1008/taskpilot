@@ -13,3 +13,13 @@ export interface TodoListDoc {
   order: number;  
   updatedAt: number;
 }
+
+/** A task on the page: the saved task plus its screen state, which is never saved */
+export interface TodoTask extends TodoItem {
+  isUpdate: boolean;
+  getConfirmation: boolean;
+}
+
+export interface TodoListView extends TodoListDoc {
+  tasks: TodoTask[];
+}

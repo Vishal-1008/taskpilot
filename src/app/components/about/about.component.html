@@ -1,82 +1,66 @@
-<div class="about">
-  <h3>About Todo & Expense Tracker</h3>
+<section class="min-h-dvh w-full bg-surface px-5 pt-24 pb-20 text-sm text-muted-light md:px-[10%]">
+  <h1 class="text-lg font-bold tracking-wider text-brand-accent uppercase md:text-xl">About Todo &amp; Expense Tracker</h1>
 
-  <div class="flex">
-    <!-- TODO MODULE -->
-    <div class="left">
-      <h4>Todo Management</h4>
-      <p>
+  <div class="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-2">
+    <article class="border-t border-surface-hover pt-5">
+      <h2 class="text-base font-semibold text-brand-accent">Todo Management</h2>
+      <p class="my-2">
         A structured task management system designed to help users plan,
         prioritize, and track daily activities efficiently. The Todo module
         focuses on simplicity, speed, and a distraction-free experience.
       </p>
+      <ul class="space-y-2 *:before:mr-1 *:before:text-brand-accent *:before:content-['>']">
+        <li><strong class="font-semibold">Create &amp; Organize:</strong> Add and manage tasks seamlessly.</li>
+        <li><strong class="font-semibold">Real-time Editing:</strong> Update tasks instantly as plans evolve.</li>
+        <li><strong class="font-semibold">Task Lifecycle Control:</strong> Modify or remove tasks with full control.</li>
+        <li><strong class="font-semibold">Local Data Persistence:</strong> Tasks remain saved even after page refresh.</li>
+      </ul>
+    </article>
 
-      <p>
-        <span class="bold"><span class="green">> </span>Create & Organize:&nbsp;</span>
-        Add and manage tasks seamlessly.
+    <article class="border-t border-surface-hover pt-5">
+      <h2 class="text-base font-semibold text-brand">Expense Tracking</h2>
+      <p class="my-2">
+        A budget monitoring system that enables users to record expenses,
+        track total spending, and maintain financial awareness. Designed to
+        promote disciplined spending through clear visual feedback and limit
+        monitoring.
       </p>
-      <p>
-        <span class="bold"><span class="green">> </span>Real-time Editing:&nbsp;</span>
-        Update tasks instantly as plans evolve.
-      </p>
-      <p>
-        <span class="bold"><span class="green">> </span>Task Lifecycle Control:&nbsp;</span>
-        Modify or remove tasks with full control.
-      </p>
-      <p>
-        <span class="bold"><span class="green">> </span>Local Data Persistence:&nbsp;</span>
-        Tasks remain saved even after page refresh.
-      </p>
-    </div>
+      <ul class="space-y-2 *:before:mr-1 *:before:text-brand *:before:content-['>']">
+        <li><strong class="font-semibold">Expense Recording:</strong> Log expenses with accurate amount tracking.</li>
+        <li><strong class="font-semibold">Automatic Calculations:</strong> Real-time total expense computation.</li>
+        <li><strong class="font-semibold">Budget Limit Setting:</strong> Define maximum spending thresholds.</li>
+        <li><strong class="font-semibold">Exceed Alerts:</strong> Instant warnings when spending crosses limits.</li>
+      </ul>
+    </article>
 
-    <!-- EXPENSE MODULE -->
-    <div class="right">
-        <h4 class="greenHeading">Expense Tracking</h4>
-        <p>
-          A budget monitoring system that enables users to record expenses,
-          track total spending, and maintain financial awareness. Designed to
-          promote disciplined spending through clear visual feedback and limit
-          monitoring.
-        </p>
-        
-        <p>
-          <span class="bold"><span class="greenHeading">> </span>Expense Recording:&nbsp;</span>
-          Log expenses with accurate amount tracking.
-        </p>
-        <p>
-          <span class="bold"><span class="greenHeading">> </span>Automatic Calculations:&nbsp;</span>
-          Real-time total expense computation.
-        </p>
-        <p>
-          <span class="bold"><span class="greenHeading">> </span>Budget Limit Setting:&nbsp;</span>
-          Define maximum spending thresholds.
-        </p>
-        <p>
-          <span class="bold"><span class="greenHeading">> </span>Exceed Alerts:&nbsp;</span>
-          Instant warnings when spending crosses limits.
-        </p>
-    </div>
+    <article class="border-t border-surface-hover pt-5">
+      <h2 class="mb-2 text-base font-semibold text-muted">Key Benefits</h2>
+      <ul class="space-y-2 *:before:mr-1 *:before:text-muted *:before:content-['>']">
+        <li>Improves daily productivity and planning.</li>
+        <li>Minimal and responsive user interface.</li>
+        <li>Optimized for both desktop and mobile devices.</li>
+        <li>Lightweight and fast performance.</li>
+      </ul>
+    </article>
+
+    <article class="border-t border-surface-hover pt-5">
+      <h2 class="mb-2 text-base font-semibold text-muted">Technical Highlights</h2>
+      <ul class="space-y-2 *:before:mr-1 *:before:text-muted *:before:content-['>']">
+        <li>Built with Angular &amp; TypeScript.</li>
+        <li>Component-based scalable architecture.</li>
+        <li>State-driven UI updates.</li>
+        <li>LocalStorage-based data persistence.</li>
+      </ul>
+    </article>
   </div>
 
-  <div class="flex">
-    <div class="left">
-      <h4 class="grayHeading">Key Benefits</h4>
-      <p><span class="grayHeading">> </span>Improves daily productivity and planning.</p>
-      <p><span class="grayHeading">> </span>Minimal and responsive user interface.</p>
-      <p><span class="grayHeading">> </span>Optimized for both desktop and mobile devices.</p>
-      <p><span class="grayHeading">> </span>Lightweight and fast performance.</p>
-    </div>
-
-    <div class="right">
-      <h4 class="grayHeading">Technical Highlights</h4>
-      <p><span class="grayHeading">> </span>Built with Angular & TypeScript.</p>
-      <p><span class="grayHeading">> </span>Component-based scalable architecture.</p>
-      <p><span class="grayHeading">> </span>State-driven UI updates.</p>
-      <p><span class="grayHeading">> </span>LocalStorage-based data persistence.</p>
-    </div>
-  </div>
-  <footer>
-    <p>Built with passion by <a href="https://vishal-two.vercel.app" target="_blank">Vishal<span>↗</span></a></p>
+  <footer
+    class="fixed bottom-0 left-0 flex w-full items-center justify-center border-t border-surface-border px-3 py-3 text-xs text-muted backdrop-blur-2xl md:py-5">
+    <p class="group relative">
+      Built with passion by
+      <a href="https://vishal-two.vercel.app" target="_blank"
+        class="text-brand transition duration-200 ease-in-out md:text-inherit md:group-hover:text-brand">Vishal<svg
+          lucideArrowUpRight class="absolute bottom-0.5 left-full hidden size-3 md:group-hover:inline-block"></svg></a>
+    </p>
   </footer>
-</div>
-
+</section>

@@ -1,4 +1,4 @@
-<p-calendar
+<p-datepicker
   [(ngModel)]="date"
   appendTo="body"
   placeholder="Date"
@@ -7,5 +7,6 @@
   [showIcon]="true"
   [showOnFocus]="false"
   (ngModelChange)="emitDate()"
+  [pt]="styles"
 />
 <!-- [minDate]="minDate" -->

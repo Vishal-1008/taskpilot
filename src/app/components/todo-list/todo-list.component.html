@@ -1,0 +1,77 @@
+<section class="rounded-3xl border border-surface-border bg-surface-raised pt-5">
+  <header class="flex items-start justify-between gap-3 px-3 sm:px-6">
+    <div class="min-w-0">
+      <h2 class="text-lg font-bold wrap-anywhere">{{ list.title }}</h2>
+      <p class="text-xs font-medium text-brand-accent">{{ list.date | date: 'dd/MM/yyyy' }}</p>
+    </div>
+    <app-list-actions [title]="list.title" [first]="first" [last]="last" (moveUp)="moveUp.emit()"
+      (moveDown)="moveDown.emit()" (delete)="deleteList()" />
+  </header>
+
+  <div class="mt-4 flex h-9 gap-2 px-3 sm:gap-3 sm:px-6">
+    <input #todo type="text" placeholder="Your todo" aria-label="Your todo" class="field min-w-0 flex-1" />
+    <div class="group relative shrink-0">
+      <select #priority aria-label="Priority" class="btn-light h-full appearance-none pr-7 sm:pr-8">
+        <option value="Priority" disabled selected>Priority</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+      <svg lucideChevronDown
+        class="pointer-events-none absolute top-1/2 right-2 size-3.5 -translate-y-1/2 text-surface-border transition group-hover:text-white sm:right-2.5"></svg>
+    </div>
+    <button type="button" aria-label="Add task" class="btn-light flex items-center gap-1"
+      (click)="addTask(todo, priority)">
+      <svg lucidePlus strokeWidth="3" class="size-4"></svg><span class="max-[22.5rem]:hidden">Add</span>
+    </button>
+  </div>
+
+  <ul class="mt-4 flex flex-col gap-4 rounded-b-3xl border-t border-surface-border bg-surface p-3 pt-5 pb-6">
+    @for (task of list.tasks; track task; let i = $index) {
+      <li class="list-row">
+        @if (task.done) {
+          <span class="row-tag">Done</span>
+        }
+        <input type="checkbox" title="mark as done" [ngModel]="task.done" (ngModelChange)="setDone(task, $event)"
+          [disabled]="task.isUpdate" class="mt-0.5 size-4 shrink-0 cursor-pointer accent-brand disabled:opacity-60 md:mt-px md:size-4.5" />
+        <!-- <span [class.opacity-50]="task.done">{{ i + 1 }}.</span> -->
+
+        <!-- On phones the priority moves below a long task -->
+        <div class="flex min-w-0 flex-1 flex-wrap items-start justify-between gap-x-3 gap-y-1 sm:flex-nowrap font-normal">
+          @if (task.isUpdate) {
+            <textarea appAutoResize [(ngModel)]="task.todo" rows="1" spellcheck="false" aria-label="Edit todo"
+              class="edit-field"></textarea>
+          } @else {
+            <p class="min-w-0 wrap-anywhere" [class.opacity-50]="task.done">{{ task.todo }}</p>
+          }
+          <span class="shrink-0 rounded-sm px-1.5 py-0.5 text-xs font-semibold" [class]="priorityColors[task.pri]"
+            [class.opacity-50]="task.done && !task.isUpdate">{{ task.pri }}</span>
+        </div>
+
+        <div class="-my-1 flex shrink-0 items-center gap-1 md:ml-2">
+          @if (task.isUpdate) {
+            <button type="button" title="save todo" class="icon-btn text-brand" (click)="saveTask(task)">
+              <svg lucideSave class="size-4"></svg>
+            </button>
+          } @else {
+            <button type="button" title="edit todo" class="icon-btn" [disabled]="task.done"
+              (click)="task.isUpdate = true">
+              <svg lucidePencil class="size-4"></svg>
+            </button>
+          }
+          <button type="button" title="delete todo" class="icon-btn enabled:hover:bg-brand-danger"
+            (click)="task.getConfirmation = true">
+            <svg lucideTrash class="size-4"></svg>
+          </button>
+        </div>
+
+        @if (task.getConfirmation) {
+          <app-confirm-dialog (cancelled)="task.getConfirmation = false" (confirmed)="deleteTask(i)">
+            Are you sure you want to delete <b class="font-semibold text-brand-danger">{{ task.todo | slice:0:20 }}</b>
+            task from <b class="font-semibold text-brand-danger">{{ list.title | slice:0:20 }}</b> list?
+          </app-confirm-dialog>
+        }
+      </li>
+    }
+  </ul>
+</section>
