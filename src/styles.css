@@ -45,7 +45,6 @@
    * Remove a component from this list when you convert it, and delete the
    * whole block once the list is empty.
    */
-  app-nav,
   app-about,
   app-contact,
   app-login,
