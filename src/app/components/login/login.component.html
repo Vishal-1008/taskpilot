@@ -1,12 +1,13 @@
-<div id="login" class="login">
-    <h3>Your distraction-free workspace.</h3>
-    <h4>Login to your <span class="orangeText">task</span><span class="greenText">pilot</span> account</h4>
-    <button type="button" class="googleBtn" (click)="signInWithGoogle()"><img src="../../../assets/google.png"> Login with Google</button>
-    <!-- <form action="">
-            <p>or continue with</p>
-            <input type="text" placeholder="Username" class="inputField" required autocomplete="off">
-            <input type="password" placeholder="Password" class="inputField" required autocomplete="off">
-            <button class="loginBtn">Continue</button>
-            <p class="error">Enter valid username or password!</p>
-    </form> -->
-</div>
+<section
+  class="relative z-50 flex min-h-dvh w-full flex-col items-center bg-surface px-5 pt-16 pb-10 text-center text-white">
+  <h1 class="text-lg font-bold sm:text-xl">Your distraction-free workspace.</h1>
+  <p class="mt-2.5 text-sm font-bold text-faint sm:text-base">
+    Login to your <span class="text-brand-accent">task</span><span class="text-brand">pilot</span> account
+  </p>
+
+  <button type="button" (click)="signInWithGoogle()"
+    class="mt-16 flex w-full max-w-xs items-center justify-center gap-3 rounded-lg bg-surface-border px-4 py-2.5 text-sm font-medium transition duration-100 ease-in-out hover:bg-surface-hover md:mt-20">
+    <img src="assets/google.png" alt="" class="size-4">
+    Login with Google
+  </button>
+</section>

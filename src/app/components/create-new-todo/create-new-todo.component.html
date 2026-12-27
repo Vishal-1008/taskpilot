@@ -1,235 +1,67 @@
-<div class="newToDoContainer">
-  <div *ngIf="!isOnline" class="offline-banner">
-    You're offline — changes will sync when you're back online.
-  </div>
-  <button (click)="openMobileFeedbackForm()" class="mobileFeedbackBtn">Feedback ?</button>
-  <!-- <h3 class="welcomeMsg">Welcome {{ getLoggedInUserData }}, Here you can manage your {{ listType }}s.</h3> -->
-  <!-- <h2>My {{ listType }}s</h2> -->
-  <div class="titleCont top">
-    <input type="text" placeholder="Your {{listType}} list" #title />
-    <app-date-picker #picker (selectedDate)="date($event)"></app-date-picker>
-    <button (click)="addTitle(title.value, listType); title.value = ''; picker.resetDate()">Create list</button>
-  </div>
+<!-- Large screens: recent lists | lists | feedback. Smaller screens: only the lists -->
+<div
+  class="min-h-screen bg-surface px-3 pt-20 pb-20 text-white sm:px-6 lg:grid lg:grid-cols-[minmax(0,18fr)_minmax(0,48fr)_minmax(0,18fr)] lg:content-start lg:gap-x-[3vw] lg:px-[5%] lg:pt-24">
+  @if (!isOnline) {
+    <p role="status"
+      class="sticky top-16 z-10 mb-4 rounded-lg bg-brand-danger p-2.5 text-center text-sm lg:col-span-full">
+      You're offline — changes will sync when you're back online.
+    </p>
+  }
 
-  <div class="overlay" *ngIf="errorStatus">
-    <div class="errorMsg" [ngClass]="{'deleteSuccessMsg': deleteSuccess}">
-      <span class="closeModal" (click)="errorStatus = false"></span>
-      <h4><span *ngIf="!deleteSuccess">⚠️</span><span *ngIf="deleteSuccess" class="textGreen">✓</span> {{ errorMsg }}</h4>
+  <app-recent [todoCount]="todoLists().length" [expenseCount]="expenseLists().length" [todoTitles]="todoLists()"
+    [expenseTitles]="expenseLists()" [type]="listType" />
+
+  <main class="mx-auto flex w-full max-w-2xl flex-col gap-5 lg:max-w-none">
+    <button type="button" (click)="openMobileFeedbackForm()"
+      class="self-end rounded-lg bg-brand px-3 py-1.5 text-xs font-medium lg:hidden">Feedback ?</button>
+
+    <div class="flex h-10 gap-2 sm:gap-3">
+      <input #title type="text" placeholder="Your {{ listType }} list" aria-label="List title"
+        class="field min-w-0 flex-1 bg-surface-raised" />
+      <app-date-picker #picker (selectedDate)="selDate = $event" />
+      <button type="button" class="btn-light"
+        (click)="createList(title.value); title.value = ''; picker.resetDate()">Create list</button>
     </div>
-  </div>
 
-  <app-recent [todoCount]="todoMasterList.length" [expenseCount]="expenseMasterList.length" [todoTitles]="todoTitles"
-    [expenseTitles]="expenseTitles" [type]="listType"></app-recent>
+    @if (listType === 'todo') {
+      @for (list of todoLists(); track list.id; let i = $index) {
+        <app-todo-list [list]="list" [first]="$first" [last]="$last" (moveUp)="moveTodoList(i, -1)"
+          (moveDown)="moveTodoList(i, 1)" />
+      }
+    } @else if (listType === 'expense') {
+      @for (list of expenseLists(); track list.id; let i = $index) {
+        <app-expense-list [list]="list" [first]="$first" [last]="$last" (moveUp)="moveExpenseList(i, -1)"
+          (moveDown)="moveExpenseList(i, 1)" />
+      }
+    }
+  </main>
 
-    <app-feedback [showMobileFeedbackForm]="showMobileFeedbackForm"></app-feedback>
-
-  <!--------------------------------------- START: TODO --------------------------------------->
-  <ng-container *ngIf="listType == 'todo'">
-    <div class="toDoCont" *ngFor="let list of todoMasterList; let i = index">
-      <div class="titleOpt">
-        <h1>{{ list.title }}<br /><span>{{ list.date | date : "dd/MM/yyyy" }}</span></h1>
-        <div class="options">
-          <button class="move" (click)="moveUp(i, 'todo')" title="move list up"
-            [ngClass]="{ 'opacity-50': i === 0 }">☝🏽</button>
-          <button class="move" (click)="moveDown(i, 'todo')" title="move list down"
-            [ngClass]="{ 'opacity-50': i === (todoMasterList.length - 1) }">👇🏽</button>
-          <button class="delete" (click)="list.getConfirmation = true" title="delete list">🗑️</button>
-          <ng-container *ngIf="list.getConfirmation">
-            <div class="overlay">
-              <div class="confirmation">
-                <span class="closeModal" (click)="list.getConfirmation = false"></span>
-                <h4>Are you sure you want to delete <span class="bold">{{ list.title }}</span> list?</h4>
-                <div>
-                  <button class="cancelBtn" (click)="list.getConfirmation = false"> Cancel</button>
-                  <button class="confirmBtn" (click)="deleteList(i)">Confirm</button>
-                </div>
-              </div>
-            </div>
-          </ng-container>
-        </div>
-      </div>
-      <div class="top">
-        <input type="text" placeholder="Your todo" #todo />
-        <select name="priority" #priority>
-          <option value="Priority" disabled selected>Priority ◢</option>
-          <option value="High">High</option>
-          <option value="Medium">Medium</option>
-          <option value="Low">Low</option>
-        </select>
-        <button (click)="addTodo(i, todo.value, priority.value); todo.value = ''; priority.value = 'Priority'">+
-          Task</button>
-      </div>
-
-      <div class="bottom">
-        <div class="todoList" *ngFor="let todo of list.tasks; let j = index">
-          <h3 [ngClass]="{done : todo.done}">{{ j + 1 }}.</h3>
-          <div class="todoItem">
-            <span *ngIf="todo.done" class="doneBadge">Done</span>
-            <ng-container *ngIf="todo.isUpdate; then elseBlock; else thenBlock"></ng-container>
-            <ng-template #thenBlock>
-              <div>
-                <h3 [ngClass]="{done : todo.done}">{{ todo.todo }}</h3>
-              </div>
-              <h6 [ngClass]="{red: todo.pri === 'High', green: todo.pri === 'Medium', orange: todo.pri === 'Low', done : todo.done}">{{
-                todo.pri }}</h6>
-            </ng-template>
-            <ng-template #elseBlock>
-              <textarea [value]="todo.todo" [(ngModel)]="todo.todo" #updateTodo #ta class="editInput"
-                spellcheck="false" (input)="autoResize(ta)" (focus)="autoResize(ta)" (blur)="autoResize(ta)" autofocus></textarea>
-                <h6 [ngClass]="{red: todo.pri === 'High', green: todo.pri === 'Medium', orange: todo.pri === 'Low'}">{{
-                  todo.pri }}</h6>
-            </ng-template>
-          </div>
-
-          <div class="todoOpt">
-              <input type="checkbox" name="markAsDone" id="markAsDone" class="markAsDone" title="mark as done" (input)="markAsDone(i, j)" [(ngModel)]="todo.done"  [ngClass]="{disable : todo.isUpdate}">
-              <span class="editTodo" (click)="todo.isUpdate = true; enterEditMode()" title="edit todo" *ngIf="!todo.isUpdate" [ngClass]="{disable : todo.done}">✏️</span>
-              <span class="editTodo" (click)="saveTodo(i, j, todo.todo, todo.pri)" title="save todo"
-                *ngIf="todo.isUpdate">📁</span>
-
-            <button (click)="todo.getConfirmation = true" title="delete todo" class="deleteBtn">🗑️</button>
-            <ng-container *ngIf="todo.getConfirmation">
-              <div class="overlay">
-                <div class="confirmation">
-                  <span class="closeModal" (click)="todo.getConfirmation = false"></span>
-                  <h4>Are you sure you want to delete <span class="bold">{{todo.todo | slice:0:20}}</span> task from <span class="bold">{{list.title | slice:0:20}}</span> list?</h4>
-                  <div>
-                    <button class="cancelBtn" (click)="todo.getConfirmation = false">Cancel</button>
-                    <button class="confirmBtn" (click)="deleteTodo(i, j)">Confirm</button>
-                  </div>
-                </div>
-              </div>
-            </ng-container>
-          </div>
-        </div>
-      </div>
-    </div>
-  </ng-container>
-  <!--------------------------------------- END: TODO --------------------------------------->
-
-
-  <!--------------------------------------- START: EXPENSE --------------------------------------->
-  <ng-container *ngIf="listType == 'expense'">
-    <div class="toDoCont" *ngFor="let list of expenseMasterList; let i = index">
-      <div class="titleOpt mobileFlexColumn">
-        <h1>{{ list.title }}<br class="removeBr" /><span>{{ list.date | date : "dd/MM/yyyy" }}</span></h1>
-        <div class="options">
-          <div>
-            <ng-container *ngIf="!list.maxExpenseEditable">
-              <input type="number" placeholder="Set max. expense" #maxExpenseAmount class="maxExpenseAmount" [value]="list.maxExpenseAmount"/>
-              <button class="resetMaxExpense" (click)="setMaxExpense(i, 0)" *ngIf="maxExpenseAmount.value">✕</button>
-              <button class="setMaxExpense" (click)="setMaxExpense(i, maxExpenseAmount.value)">✓</button>
-            </ng-container>
-            <ng-container *ngIf="list.maxExpenseEditable">
-              <p class="maxExpenseAmount maxExpenseAmountP">Max. expense: ₹{{ list.maxExpenseAmount | number:'1.0-0':'en-IN' }}</p>
-              <button class="resetMaxExpense" (click)="setMaxExpense(i, 0)">✕</button>
-              <button class="setMaxExpense maxExpenseAmountP" (click)="list.maxExpenseEditable = false">✏️</button>
-            </ng-container>
-          </div>
-          <div>
-            <button class="move" (click)="moveUp(i, 'expense')" title="move list up"
-              [ngClass]="{ 'opacity-50': i === 0 }">☝🏽</button>
-            <button class="move" (click)="moveDown(i, 'expense')" title="move list down"
-              [ngClass]="{ 'opacity-50': i === (expenseMasterList.length - 1) }">👇🏽</button>
-            <button class="delete" (click)="list.getConfirmation = true" title="delete list">🗑️</button>
-          </div>
-          <ng-container *ngIf="list.getConfirmation">
-            <div class="overlay">
-              <div class="confirmation">
-                <span class="closeModal" (click)="list.getConfirmation = false"></span>
-                <h4>Are you sure you want to delete <span class="bold">{{ list.title }}</span> list?</h4>
-                <div>
-                  <button class="cancelBtn" (click)="list.getConfirmation = false"> Cancel</button>
-                  <button class="confirmBtn" (click)="deleteList(i)">Confirm</button>
-                </div>
-              </div>
-            </div>
-          </ng-container>
-        </div>
-      </div>
-      <div class="top">
-        <input type="text" placeholder="Your expense" #expense />
-        <input type="number" placeholder="Amount" #expenseAmount class="expenseAmountInput" />
-        <button (click)="addTodo(i, expense.value, expenseAmount.value); expense.value = ''; expenseAmount.value = ''">+ Expense</button>
-      </div>
-
-      <div class="bottom">
-        <div class="todoList" *ngFor="let expense of list.expenses; let j = index">
-          <span *ngIf="expense.done" class="doneBadge">Saving</span>
-          <h3>{{ j + 1 }}.</h3>
-          <div class="todoItem">
-
-            <ng-container *ngIf="expense.isUpdate; then elseBlock; else thenBlock"></ng-container>
-            <ng-template #thenBlock>
-              <div class="expenseRow">
-                <h3>{{ expense.expense }}</h3>
-                <h6 class="expenseAmountInRow" [ngClass]="{savingAmount : expense.done}">&#8377;{{ expense.expenseAmount | number:'1.0-0':'en-IN' }}</h6>
-
-              </div>
-            </ng-template>
-            <ng-template #elseBlock>
-              <div class="expenseRow">
-                <textarea #ta [value]="expense.expense" [(ngModel)]="expense.expense" class="editInput"
-                  spellcheck="false" (input)="autoResize(ta)" (focus)="autoResize(ta)" (blur)="autoResize(ta)" autofocus></textarea>
-                <span>₹</span>&nbsp;
-                <input type="number" [value]="expense.expenseAmount" [(ngModel)]="expense.expenseAmount"
-                  class="expenseAmountEditInput" />
-              </div>
-            </ng-template>
-          </div>
-
-          <div class="todoOpt">
-            <p class="globalDate desktopDate">{{ expense.date ? (expense.date | date:'dd/MM/yy') : '' }}</p>
-            <p class="globalDate mobileDate">{{ expense.date ? (expense.date | date:'dd/MM') : '' }}</p>
-            <input type="checkbox" name="markAsDone" id="markAsDone" class="markAsDone" title="mark as saving, this expense will be excluded from total expense" (input)="markAsDone(i, j)" [(ngModel)]="expense.done" [ngClass]="{disable : expense.isUpdate}">
-            <span class="editTodo" (click)="expense.isUpdate = true; enterEditMode()" title="edit expense"
-              *ngIf="!expense.isUpdate">✏️</span>
-            <span class="editTodo" (click)="saveTodo(i, j, expense.expense, expense.expenseAmount)" title="save expense"
-              *ngIf="expense.isUpdate">📁</span>
-
-            <button (click)="expense.getConfirmation = true" title="delete expense" class="deleteBtn">🗑️</button>
-            <ng-container *ngIf="expense.getConfirmation">
-              <div class="overlay">
-                <div class="confirmation">
-                  <span class="closeModal" (click)="expense.getConfirmation = false"></span>
-                  <h4>Are you sure you want to delete <span class="bold">{{expense.expense | slice:0:20}}</span> expense from <span class="bold">{{list.title | slice:0:20}}</span> list?</h4>
-                  <div>
-                    <button class="cancelBtn" (click)="expense.getConfirmation = false">Cancel</button>
-                    <button class="confirmBtn" (click)="deleteTodo(i, j)">Confirm</button>
-                  </div>
-                </div>
-              </div>
-            </ng-container>
-          </div>
-        </div>
-        <div class="totalExpense">
-          <div>
-            <h3>Expense: </h3>
-            <h3>&#8377;{{ calculateTotalExpense(list) | number:'1.0-0':'en-IN' }}</h3>
-          </div>
-
-          <div class="saving" *ngIf="calculateTotalSaving(list) > 0">
-            <h3>Saving: </h3>
-            <h3>&#8377;{{ calculateTotalSaving(list) | number:'1.0-0':'en-IN' }}</h3>
-          </div>
-
-          <div class="total" *ngIf="calculateTotalSaving(list) > 0">
-            <h3>Total: </h3>
-            <h3>&#8377;{{ calculateTotalSaving(list) + calculateTotalExpense(list) | number:'1.0-0':'en-IN' }}
-            </h3>
-          </div>
-          <span class="maxAmountWarningMsg maxAmountWarningMsgDesktop"
-            *ngIf="calculateTotalExpense(list) > list.maxExpenseAmount">You have exceeded the maximum expense limit of
-            <strong> ₹{{ list.maxExpenseAmount | number:'1.0-0':'en-IN' }}.</strong></span>
-        </div>
-        <span class="maxAmountWarningMsg maxAmountWarningMsgMobile" *ngIf="calculateTotalExpense(list) > list.maxExpenseAmount">You have exceeded the
-          maximum expense limit of
-          <strong> ₹{{ list.maxExpenseAmount | number:'1.0-0':'en-IN' }}.</strong></span>
-      </div>
-    </div>
-  </ng-container>
-  <!--------------------------------------- END: EXPENSE --------------------------------------->
-  <footer>
-    <p>Built with passion by <a href="https://vishal-two.vercel.app" target="_blank">Vishal<span>↗</span></a></p>
-  </footer>
+  <app-feedback [showMobileFeedbackForm]="showMobileFeedbackForm" />
 </div>
+
+@if (notices.notice(); as notice) {
+  <div class="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[20vh] backdrop-blur-[6px]">
+    <div role="alert"
+      class="relative w-full max-w-sm rounded-2xl border bg-surface-raised px-8 py-6 text-center text-sm font-medium wrap-anywhere text-white"
+      [class]="notice.success ? 'border-brand' : 'border-brand-accent'">
+      <button type="button" aria-label="Close" (click)="notices.close()"
+        class="group absolute top-0 right-0 grid size-9 place-content-center">
+        <span class="block size-3.5 rounded-full bg-brand-danger transition group-hover:bg-brand-danger-dark"></span>
+      </button>
+      @if (notice.success) {
+        <span class="font-bold text-brand">✓</span>
+      } @else {
+        <span>⚠️</span>
+      }
+      {{ notice.text }}
+    </div>
+  </div>
+}
+
+<footer
+  class="fixed right-0 bottom-0 w-full border-t border-surface-border py-3 text-center text-xs text-muted backdrop-blur-[30px] lg:right-[5%] lg:w-auto lg:border-0 lg:py-5 lg:backdrop-blur-none">
+  Built with passion by
+  <a href="https://vishal-two.vercel.app" target="_blank" rel="noopener"
+    class="group text-brand transition lg:text-muted lg:hover:text-brand">Vishal<span
+      class="invisible hidden font-bold group-hover:visible lg:inline">↗</span></a>
+</footer>

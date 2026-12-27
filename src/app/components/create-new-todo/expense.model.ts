@@ -17,3 +17,13 @@ export interface ExpenseListDoc {
   order: number;
   updatedAt: number;
 }
+
+/** An expense on the page: the saved expense plus its screen state, which is never saved */
+export interface ExpenseRow extends ExpenseItem {
+  isUpdate: boolean;
+  getConfirmation: boolean;
+}
+
+export interface ExpenseListView extends ExpenseListDoc {
+  expenses: ExpenseRow[];
+}

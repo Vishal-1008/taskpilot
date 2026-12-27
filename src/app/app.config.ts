@@ -2,6 +2,8 @@ import { ApplicationConfig } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideHttpClient } from '@angular/common/http';
+import { providePrimeNG } from 'primeng/config';
+import Lara from '@primeuix/themes/lara';
 import { routes } from './app.routes';
 import { provideFirebaseApp, initializeApp, getApp } from '@angular/fire/app';
 import {
@@ -25,6 +27,16 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideAnimationsAsync(),
     provideHttpClient(),
+    providePrimeNG({
+      theme: {
+        preset: Lara,
+        options: {
+          darkModeSelector: '.app-dark',
+          // Same layer order as styles.css: above Tailwind's reset, below its utilities
+          cssLayer: { name: 'primeng', order: 'theme, base, primeng, components, utilities' },
+        },
+      },
+    }),
     provideFirebaseApp(() => initializeApp(firebaseConfig)),
     provideAuth(() => getAuth()),
     provideFirestore(() => initializeFirestore(getApp(), {

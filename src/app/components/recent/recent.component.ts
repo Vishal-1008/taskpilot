@@ -1,15 +1,9 @@
 import { Component, Input } from '@angular/core';
-// import { CreateNewTodoComponent } from '../create-new-todo/create-new-todo.component';
-import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'app-recent',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './recent.component.html',
-  styleUrls: ['./recent.component.css'],
+    selector: 'app-recent',
+    templateUrl: './recent.component.html'
 })
-
 export class RecentComponent {
   @Input() todoCount!: number;
   @Input() expenseCount!: number;

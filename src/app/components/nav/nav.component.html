@@ -1,35 +1,70 @@
-<div class="navbar">
-  <h3>
-    <a routerLink=""><span class="greenh1">task</span><span class="orangeh1">pilot.</span></a>
-  </h3>
+<header
+  class="fixed top-0 z-20 flex h-15 w-full items-center justify-between gap-4 px-3 text-sm text-white backdrop-blur-2xl md:px-[5%]">
+  <a routerLink="/" class="text-lg font-bold">
+    <span class="text-brand">task</span><span class="text-brand-accent">pilot.</span>
+  </a>
 
-  <nav class="desktopNav">
-    <li *ngIf="isUserLoggedIn"><a routerLink="">Home</a></li>
-    <li *ngIf="isUserLoggedIn"><a routerLink="/about">About</a></li>
-    <li *ngIf="isUserLoggedIn"><a [routerLink]="['/add', 'todo']">Todos</a></li>
-    <li *ngIf="isUserLoggedIn"><a [routerLink]="['/add', 'expense']">Expenses</a></li>
-    <li *ngIf="isUserLoggedIn" class="username">
-      <a>Hello, {{ getLoggedInUserData }} </a>
-      <button (click)="logout()" class="logout">Log Out</button>
-    </li>
-    <button *ngIf="!isUserLoggedIn" (click)="signInWithGoogle()">Log In</button>
+  <!-- Desktop -->
+  <nav class="hidden h-full md:block" aria-label="Main">
+    @if (isUserLoggedIn) {
+      <ul class="flex h-full items-center gap-6 lg:gap-12">
+        <li><a routerLink="/" class="transition-colors duration-100 hover:text-brand">Home</a></li>
+        <li><a routerLink="/about" class="transition-colors duration-100 hover:text-brand">About</a></li>
+        <li><a routerLink="/add/todo" class="transition-colors duration-100 hover:text-brand">Todos</a></li>
+        <li><a routerLink="/add/expense" class="transition-colors duration-100 hover:text-brand">Expenses</a></li>
+        <li class="group relative flex h-full items-center">
+          <span class="max-w-48 truncate font-semibold text-brand">Hello, {{ getLoggedInUserData }}</span>
+          <!-- Shown on hover or keyboard focus, and always on touch screens -->
+          <button type="button" (click)="logout()"
+            class="absolute top-9 right-0 scale-60 rounded-lg bg-brand px-3 py-1.5 font-semibold whitespace-nowrap text-surface opacity-0 transition duration-100 ease-in-out group-focus-within:top-11 group-focus-within:scale-100 group-focus-within:opacity-100 group-hover:top-11 group-hover:scale-100 group-hover:opacity-100 [@media(hover:none)]:top-11 [@media(hover:none)]:scale-100 [@media(hover:none)]:opacity-100">
+            Log Out
+          </button>
+        </li>
+      </ul>
+    } @else {
+      <div class="flex h-full items-center">
+        <button type="button" (click)="signInWithGoogle()"
+          class="rounded-lg bg-brand px-3 py-1.5 font-semibold text-surface">Log In</button>
+      </div>
+    }
   </nav>
-  <nav class="mobileNav">
-    <li *ngIf="isUserLoggedIn" class="username">
-      <a>Hello, {{ getLoggedInUserData }} </a>
-    </li>
-    <li *ngIf="isUserLoggedIn"><a (click)="openMobileNav()">=</a></li> 
-    <button *ngIf="!isUserLoggedIn" (click)="signInWithGoogle()">Log In</button>
-  </nav>
-  <div class="mobileNavContainer" [ngClass]="{mobileNavHeight : isMobileNav}">
-    <li><a (click)="openMobileNav()" routerLink="">Home | <span>home</span></a></li>
-    <li><a (click)="openMobileNav()" routerLink="/about">About | <span>about</span></a></li>
-    <li><a (click)="openMobileNav()" [routerLink]="['/add', 'todo']">Todos | <span>todo</span></a></li>
-    <li><a (click)="openMobileNav()" [routerLink]="['/add', 'expense']">Expenses | <span>expense</span></a></li>
-    <div>
-      <button (click)="openMobileFeedbackForm()" class="mobileFeedbackBtn commingSoon">Feedback ?</button>
-      <button *ngIf="isUserLoggedIn" (click)="logout(); openMobileNav()">Log Out</button>
-    </div>
-    <!-- <app-feedback [showMobileFeedbackForm]="showMobileFeedbackForm"></app-feedback> -->
+
+  <!-- Mobile -->
+  <div class="flex min-w-0 items-center gap-2 md:hidden">
+    @if (isUserLoggedIn) {
+      <span class="truncate font-semibold text-brand">Hello, {{ getLoggedInUserData }}</span>
+      <button type="button" (click)="openMobileNav()" class="size-10 shrink-0 text-xl" aria-label="Menu"
+        aria-controls="mobile-menu" [attr.aria-expanded]="isMobileNav">=</button>
+    } @else {
+      <button type="button" (click)="signInWithGoogle()"
+        class="rounded-lg bg-brand px-3 py-1.5 font-semibold text-surface">Log In</button>
+    }
   </div>
-</div>
+
+  <nav id="mobile-menu" aria-label="Mobile"
+    class="absolute top-full left-0 grid w-full rounded-b-3xl border-b border-faint bg-surface transition-all duration-300 ease-[cubic-bezier(0.175,0.885,0.32,1.275)] md:hidden"
+    [class]="isMobileNav ? 'visible grid-rows-[1fr] opacity-100' : 'invisible grid-rows-[0fr] opacity-50'">
+    <div class="min-h-0 overflow-hidden">
+      <ul class="grid grid-cols-2 px-3 pt-2 font-medium">
+        <li><a routerLink="/" (click)="openMobileNav()" class="block py-3">Home | <span
+              class="font-thin italic">home</span></a></li>
+        <li><a routerLink="/about" (click)="openMobileNav()" class="block py-3">About | <span
+              class="font-thin italic">about</span></a></li>
+        <li><a routerLink="/add/todo" (click)="openMobileNav()" class="block py-3">Todos | <span
+              class="font-thin italic">todo</span></a></li>
+        <li><a routerLink="/add/expense" (click)="openMobileNav()" class="block py-3">Expenses | <span
+              class="font-thin italic">expense</span></a></li>
+      </ul>
+      <div class="flex gap-3 px-3 pt-3 pb-6 text-base font-semibold">
+        <!-- Coming soon -->
+        <button type="button" (click)="openMobileFeedbackForm()" disabled
+          class="flex-1 cursor-default rounded-xl bg-brand py-3 opacity-50">Feedback ?</button>
+        @if (isUserLoggedIn) {
+          <button type="button" (click)="logout(); openMobileNav()"
+            class="flex-1 rounded-xl bg-brand-danger py-3">Log Out</button>
+        }
+      </div>
+      <!-- <app-feedback [showMobileFeedbackForm]="showMobileFeedbackForm"></app-feedback> -->
+    </div>
+  </nav>
+</header>
