@@ -1,29 +1,23 @@
-<div class="recent">
+@if (type === 'todo' || type === 'expense') {
+  @let titles = type === 'todo' ? todoTitles : expenseTitles;
+  @let count = type === 'todo' ? todoCount : expenseCount;
 
-  @if (type == 'todo') {
-    <h4>
-      All {{ type }}s <span>{{ todoCount }}</span>
-    </h4>
-    <div class="recent-list">
-      @for (item of todoTitles; track item) {
-        <h4 class="title">
-          >&nbsp;{{ item.title }}
-        </h4>
+  <aside
+    class="fixed top-[7.5vw] left-[5%] hidden max-h-[calc(100%-10vw)] w-[18%] flex-col rounded-3xl border border-surface-border bg-surface-raised p-3 text-xs lg:p-5 lg:text-sm panels:flex">
+    <h2 class="flex items-center justify-between gap-2 border-b border-surface-border py-2 font-bold text-brand">
+      All {{ type }}s
+      <span
+        class="grid h-5 min-w-5 shrink-0 place-content-center rounded-full bg-brand px-1 text-[11px] font-medium text-white">{{ count }}</span>
+    </h2>
+    <!-- The scrollbar only shows on hover -->
+    <ul
+      class="min-h-0 flex-1 overflow-y-auto [scrollbar-color:var(--color-scrollbar)_transparent] [scrollbar-width:none] hover:[scrollbar-width:thin]">
+      @for (item of titles; track item) {
+        <li
+          class="border-b border-surface-border pt-4 pb-2 font-medium wrap-break-word transition duration-100 ease-in hover:text-brand">
+          &gt;&nbsp;{{ item.title }}
+        </li>
       }
-    </div>
-  }
-
-  @if (type == 'expense') {
-    <h4>
-      All {{ type }}s <span>{{ expenseCount }}</span>
-    </h4>
-    <div class="recent-list">
-      @for (item of expenseTitles; track item) {
-        <h4 class="title">
-          >&nbsp;{{ item.title }}
-        </h4>
-      }
-    </div>
-  }
-
-</div>
+    </ul>
+  </aside>
+}

@@ -29,6 +29,9 @@
   --color-cream: #faebd7;
 
   --font-sans: "Poppins", sans-serif;
+
+  /* 769px: where the todo and expense screen switches to its desktop layout */
+  --breakpoint-panels: 48.0625rem;
 }
 
 @layer base {
@@ -41,58 +44,50 @@
   }
 
   /*
-   * TEMPORARY: undoes Tailwind's reset for pages that still use their own CSS.
-   * Remove a component from this list when you convert it, and delete the
-   * whole block once the list is empty.
+   * TEMPORARY: undoes Tailwind's reset for the one screen that still uses its
+   * own CSS, but not for the converted components inside it. Delete this whole
+   * block once app-create-new-todo is converted.
    */
-  app-create-new-todo,
-  .p-datepicker-panel {
+  app-create-new-todo {
     line-height: normal;
 
-    & * {
+    & :not(:where(app-recent *, app-feedback *, app-date-picker *)) {
       font-family: Poppins;
       overflow-x: hidden;
-    }
 
-    & ::before,
-    & ::after {
-      box-sizing: content-box;
-    }
+      &::before,
+      &::after {
+        box-sizing: content-box;
+      }
 
-    & :is(h1, h2, h3, h4, h5, h6) {
-      font-size: revert;
-      font-weight: revert;
-    }
+      &:is(h1, h2, h3, h4, h5, h6) {
+        font-size: revert;
+        font-weight: revert;
+      }
 
-    & a {
-      color: revert;
-      text-decoration: revert;
-    }
+      &:is(a) {
+        color: revert;
+        text-decoration: revert;
+      }
 
-    & :is(img, svg) {
-      display: revert;
-      vertical-align: revert;
-      max-width: revert;
-      height: revert;
-    }
+      &:is(button, input, select, textarea) {
+        font-size: revert;
+        font-weight: revert;
+        line-height: revert;
+        letter-spacing: revert;
+        color: revert;
+        background-color: revert;
+        border: revert;
+        border-radius: revert;
+      }
 
-    & :is(button, input, select, textarea) {
-      font-size: revert;
-      font-weight: revert;
-      line-height: revert;
-      letter-spacing: revert;
-      color: revert;
-      background-color: revert;
-      border: revert;
-      border-radius: revert;
-    }
+      &::placeholder {
+        color: revert;
+      }
 
-    & ::placeholder {
-      color: revert;
-    }
-
-    & textarea {
-      resize: revert;
+      &:is(textarea) {
+        resize: revert;
+      }
     }
   }
 }

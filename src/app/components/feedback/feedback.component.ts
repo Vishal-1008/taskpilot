@@ -1,18 +1,18 @@
 import { Component, ElementRef, Input, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 
 @Component({
     selector: 'app-feedback',
-    imports: [CommonModule, FormsModule],
-    templateUrl: './feedback.component.html',
-    styleUrl: './feedback.component.css'
+    imports: [NgTemplateOutlet, FormsModule],
+    templateUrl: './feedback.component.html'
 })
 export class FeedbackComponent {
   @ViewChild('feedbackDescription')
   feedbackDescription!: ElementRef<HTMLTextAreaElement>;
   @ViewChild('feedbackTitle') feedbackTitle!: ElementRef<HTMLInputElement>;
+  @ViewChild('popup') popup?: ElementRef<HTMLElement>;
   @Input() showMobileFeedbackForm: boolean = false;
   constructor(private http: HttpClient) {}
   private apiUrl = '/api/userFeedback';
@@ -28,6 +28,11 @@ export class FeedbackComponent {
 
   ngOnChanges() {
     this.showFeedbackForm = this.showMobileFeedbackForm;
+
+    if (this.showFeedbackForm) {
+      // Wait for the popup to be on the page
+      setTimeout(() => this.popup?.nativeElement.querySelector('input')?.focus());
+    }
   }
 
   autoResize(textarea: HTMLTextAreaElement | HTMLInputElement) {
