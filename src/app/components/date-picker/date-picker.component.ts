@@ -11,7 +11,7 @@ const MONTH_OR_YEAR = 'rounded-lg px-1 py-2 text-white hover:bg-brand-accent hov
     selector: 'app-date-picker',
     imports: [DatePickerModule, FormsModule],
     templateUrl: './date-picker.component.html',
-    host: { class: 'block w-[29%] min-w-23 shrink-0 panels:w-23 lg:w-26 xl:w-32' }
+    host: { class: 'block w-23 shrink-0 min-[22.5rem]:w-25 sm:w-32' }
 })
 export class DatePickerComponent {
   @Output() selectedDate = new EventEmitter<any>();
@@ -23,10 +23,10 @@ export class DatePickerComponent {
     // Field
     root: 'flex h-10 w-full',
     pcInputText: {
-      root: 'w-0 min-w-0 flex-1 cursor-pointer rounded-l-lg rounded-r-none border border-r-0 border-surface-border bg-surface-raised py-0 pr-0 pl-1 text-xs text-brand-accent shadow-none min-[22.5rem]:pl-1.5 max-panels:focus:text-base max-sm:focus:tracking-tighter sm:pl-3 sm:text-sm panels:max-xl:pl-1.5 panels:max-xl:text-xs',
+      root: 'w-0 min-w-0 flex-1 cursor-pointer rounded-l-lg rounded-r-none border border-r-0 border-surface-border bg-surface-raised py-0 pr-0 pl-1 text-xs text-brand-accent shadow-none min-[22.5rem]:pl-1.5 max-md:focus:text-base max-sm:focus:tracking-tighter sm:pl-3 sm:text-sm',
     },
     dropdown:
-      'w-auto shrink-0 cursor-pointer rounded-l-none rounded-r-lg border border-l-0 border-surface-border bg-surface-raised py-0 pr-0.5 pl-0 text-brand-accent hover:bg-surface-raised hover:text-brand-accent min-[22.5rem]:pr-1.5 sm:px-3 panels:max-lg:px-1',
+      'w-auto shrink-0 cursor-pointer rounded-l-none rounded-r-lg border border-l-0 border-surface-border bg-surface-raised py-0 pr-0.5 pl-0 text-brand-accent hover:bg-surface-raised hover:text-brand-accent min-[22.5rem]:pr-1.5 sm:px-3',
 
     // Popup
     panel: 'mt-1 w-67 min-w-0 overflow-hidden rounded-xl border border-surface-hover bg-surface-border p-0 text-white max-[30rem]:ml-4 sm:w-74',

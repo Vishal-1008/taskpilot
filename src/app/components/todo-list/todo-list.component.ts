@@ -1,0 +1,75 @@
+import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
+import { DatePipe, SlicePipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { AutoResizeDirective } from '../../directives/auto-resize.directive';
+import { NoticeService } from '../../services/notice.service';
+import { TodoSyncService } from '../../services/todo-sync.service';
+import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
+import { ListActionsComponent } from '../list-actions/list-actions.component';
+import { TodoListView, TodoTask } from '../create-new-todo/todo.model';
+
+@Component({
+    selector: 'app-todo-list',
+    imports: [DatePipe, SlicePipe, FormsModule, AutoResizeDirective, ConfirmDialogComponent, ListActionsComponent],
+    templateUrl: './todo-list.component.html',
+    host: { class: 'block' }
+})
+export class TodoListComponent {
+  private todoSync = inject(TodoSyncService);
+  private notices = inject(NoticeService);
+
+  @Input({ required: true }) list!: TodoListView;
+  @Input() first = false;
+  @Input() last = false;
+  @Output() moveUp = new EventEmitter<void>();
+  @Output() moveDown = new EventEmitter<void>();
+
+  readonly priorityColors: Record<string, string> = {
+    High: 'bg-brand-danger',
+    Medium: 'bg-brand',
+    Low: 'bg-brand-accent',
+  };
+
+  addTask(text: string, priority: string) {
+    const todo = text.trim();
+    if (!todo || priority === 'Priority') {
+      this.notices.error('Cannot create item without text or priority. Please enter all fields and try again.');
+      return;
+    }
+
+    this.list.tasks.unshift({
+      todo: todo.charAt(0).toUpperCase() + todo.slice(1),
+      pri: priority,
+      done: false,
+      isUpdate: false,
+      getConfirmation: false,
+    });
+    this.save();
+  }
+
+  saveTask(task: TodoTask) {
+    task.isUpdate = false;
+    this.save();
+  }
+
+  setDone(task: TodoTask, done: boolean) {
+    task.done = done;
+    this.save();
+  }
+
+  deleteTask(index: number) {
+    const [deleted] = this.list.tasks.splice(index, 1);
+    this.notices.success(`${deleted.todo} has been deleted successfully from ${this.list.title} list!`);
+    this.save();
+  }
+
+  deleteList() {
+    this.notices.success(`${this.list.title} has been deleted successfully!`);
+    this.todoSync.deleteTodoList(this.list.id!);
+  }
+
+  private save() {
+    const tasks = this.list.tasks.map(({ isUpdate, getConfirmation, ...task }) => task);
+    this.todoSync.updateTodoList(this.list.id!, { tasks });
+  }
+}

@@ -3,20 +3,20 @@
   @if (!feedbackSent) {
     <form (ngSubmit)="submitFeedback(feedbackTitle.value, feedbackDescription.value, mobile)"
       class="flex flex-col gap-3 border-t border-surface-border pt-2">
-      <p class="text-sm text-faint panels:text-xs">Don't worry, your identity is anonymous.</p>
+      <p class="text-sm text-faint lg:text-xs">Don't worry, your identity is anonymous.</p>
       <input #feedbackTitle type="text" name="feedback" aria-label="Subject" placeholder="* Subject" required
         autocomplete="off" (input)="autoResize(feedbackTitle)" [disabled]="feedbackInProcess"
-        class="w-full rounded-lg border border-surface-border bg-surface px-2.5 py-1.5 text-base outline-none placeholder:text-faint-light focus:border-faint disabled:cursor-not-allowed disabled:opacity-40 panels:text-xs">
+        class="w-full rounded-lg border border-surface-border bg-surface px-2.5 py-1.5 text-base outline-none placeholder:text-faint-light focus:border-faint disabled:cursor-not-allowed disabled:opacity-40 lg:text-xs">
       <textarea #feedbackDescription name="feedbackDetails" aria-label="Description" placeholder="* Description"
         required (input)="autoResize(feedbackDescription)" [disabled]="feedbackInProcess"
-        class="max-h-75 min-h-25 w-full resize-y rounded-lg border border-surface-border bg-surface px-2.5 py-1.5 text-base outline-none [scrollbar-width:thin] placeholder:text-faint-light focus:border-faint disabled:cursor-not-allowed disabled:opacity-40 panels:text-xs"></textarea>
+        class="max-h-75 min-h-25 w-full resize-y rounded-lg border border-surface-border bg-surface px-2.5 py-1.5 text-base outline-none [scrollbar-width:thin] placeholder:text-faint-light focus:border-faint disabled:cursor-not-allowed disabled:opacity-40 lg:text-xs"></textarea>
       <!-- Fixed height, so the buttons don't move when the message appears -->
       <p class="min-h-8 text-xs text-brand-danger" role="alert">
         @if (emptySubjectOrDescription) {
           Subject and Description can't be empty.
         }
       </p>
-      <div class="flex gap-3 text-sm font-semibold text-faint panels:text-xs">
+      <div class="flex gap-3 text-sm font-semibold text-faint lg:text-xs">
         <button type="button" [disabled]="feedbackInProcess"
           (click)="showFeedbackForm = false; feedbackTitle.value = ''; feedbackDescription.value = ''; emptySubjectOrDescription = false"
           class="min-w-0 flex-1 rounded-lg border border-surface-border bg-surface px-2 py-2 transition duration-100 ease-in-out enabled:hover:bg-brand-danger enabled:hover:text-white disabled:cursor-not-allowed disabled:opacity-40">Cancel</button>
@@ -25,7 +25,7 @@
       </div>
     </form>
   } @else {
-    <div class="border-t border-surface-border pt-3 text-sm panels:text-xs" role="status">
+    <div class="border-t border-surface-border pt-3 text-sm lg:text-xs" role="status">
       <h3 class="mb-1 font-bold" [class]="formSubmittedSuccess ? 'text-brand' : 'text-brand-danger'">{{ forSubmitHeading }}</h3>
       <p class="text-faint-light">{{ formSubmitTagline }}</p>
     </div>
@@ -34,8 +34,8 @@
 
 <!-- Desktop: a card that opens on hover or keyboard focus, and stays open on touch screens -->
 <section
-  class="group fixed top-[7.5vw] right-[5%] hidden w-[18%] flex-col rounded-3xl border border-surface-border bg-surface-raised p-3 lg:p-5 panels:flex">
-  <h2 class="pb-2 text-xs font-bold text-faint-light lg:text-sm">Have suggestions? Let us know.</h2>
+  class="group sticky top-24 hidden flex-col rounded-3xl border border-surface-border bg-surface-raised p-5 lg:flex">
+  <h2 class="pb-2 text-sm font-bold text-faint-light">Have suggestions? Let us know.</h2>
   <div class="grid transition-all duration-200 ease-in-out"
     [class]="feedbackSent ? 'grid-rows-[1fr]' : 'grid-rows-[0fr] opacity-0 group-focus-within:grid-rows-[1fr] group-focus-within:opacity-100 group-hover:grid-rows-[1fr] group-hover:opacity-100 [@media(hover:none)]:grid-rows-[1fr] [@media(hover:none)]:opacity-100'">
     <div class="min-h-0 overflow-hidden">
@@ -46,7 +46,7 @@
 
 <!-- Mobile: a popup opened from the "Feedback ?" button -->
 @if (showFeedbackForm) {
-  <div class="fixed inset-0 z-9999 flex items-start justify-center overflow-y-auto px-[5%] py-[12vh] backdrop-blur-xs panels:hidden">
+  <div class="fixed inset-0 z-9999 flex items-start justify-center overflow-y-auto px-[5%] py-[12vh] backdrop-blur-xs lg:hidden">
     <section #popup role="dialog" aria-modal="true" aria-label="Feedback"
       class="w-full max-w-md rounded-3xl border border-surface-border bg-surface-raised px-5 py-6">
       <div class="flex items-start justify-between gap-2 pb-2.5">

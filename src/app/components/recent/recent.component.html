@@ -3,7 +3,7 @@
   @let count = type === 'todo' ? todoCount : expenseCount;
 
   <aside
-    class="fixed top-[7.5vw] left-[5%] hidden max-h-[calc(100%-10vw)] w-[18%] flex-col rounded-3xl border border-surface-border bg-surface-raised p-3 text-xs lg:p-5 lg:text-sm panels:flex">
+    class="sticky top-24 hidden max-h-[calc(100vh-8rem)] flex-col rounded-3xl border border-surface-border bg-surface-raised p-5 text-sm lg:flex">
     <h2 class="flex items-center justify-between gap-2 border-b border-surface-border py-2 font-bold text-brand">
       All {{ type }}s
       <span

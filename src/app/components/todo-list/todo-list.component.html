@@ -1,0 +1,65 @@
+<section class="rounded-3xl border border-surface-border bg-surface-raised pt-5">
+  <header class="flex items-start justify-between gap-3 px-4 sm:px-6">
+    <div class="min-w-0">
+      <h2 class="text-lg font-bold wrap-anywhere">{{ list.title }}</h2>
+      <p class="text-xs font-medium text-brand-accent">{{ list.date | date: 'dd/MM/yyyy' }}</p>
+    </div>
+    <app-list-actions [title]="list.title" [first]="first" [last]="last" (moveUp)="moveUp.emit()"
+      (moveDown)="moveDown.emit()" (delete)="deleteList()" />
+  </header>
+
+  <div class="mt-4 flex h-10 gap-2 px-4 sm:gap-3 sm:px-6">
+    <input #todo type="text" placeholder="Your todo" aria-label="Your todo" class="field min-w-0 flex-1" />
+    <select #priority aria-label="Priority" class="btn-light appearance-none">
+      <option value="Priority" disabled selected>Priority ◢</option>
+      <option value="High">High</option>
+      <option value="Medium">Medium</option>
+      <option value="Low">Low</option>
+    </select>
+    <button type="button" class="btn-light"
+      (click)="addTask(todo.value, priority.value); todo.value = ''; priority.value = 'Priority'">+ Task</button>
+  </div>
+
+  <ul class="mt-4 flex flex-col gap-4 rounded-b-3xl border-t border-surface-border bg-surface p-3 pt-5 pb-6">
+    @for (task of list.tasks; track task; let i = $index) {
+      <li class="list-row">
+        @if (task.done) {
+          <span class="row-tag">Done</span>
+        }
+        <span [class.opacity-50]="task.done">{{ i + 1 }}.</span>
+
+        <!-- On phones the priority moves below a long task -->
+        <div class="flex min-w-0 flex-1 flex-wrap items-start justify-between gap-x-3 gap-y-1 sm:flex-nowrap">
+          @if (task.isUpdate) {
+            <textarea appAutoResize [(ngModel)]="task.todo" rows="1" spellcheck="false" aria-label="Edit todo"
+              class="edit-field"></textarea>
+          } @else {
+            <p class="min-w-0 wrap-anywhere" [class.opacity-50]="task.done">{{ task.todo }}</p>
+          }
+          <span class="shrink-0 rounded-sm px-1.5 py-0.5 text-xs font-semibold" [class]="priorityColors[task.pri]"
+            [class.opacity-50]="task.done && !task.isUpdate">{{ task.pri }}</span>
+        </div>
+
+        <div class="-my-1 flex shrink-0 items-center gap-1 md:-my-0.5 md:ml-2 md:gap-2">
+          <input type="checkbox" title="mark as done" [ngModel]="task.done" (ngModelChange)="setDone(task, $event)"
+            [disabled]="task.isUpdate" class="mx-1 size-4 cursor-pointer accent-brand disabled:opacity-60 md:mx-0 md:size-5" />
+          @if (task.isUpdate) {
+            <button type="button" title="save todo" class="icon-btn" (click)="saveTask(task)">📁</button>
+          } @else {
+            <button type="button" title="edit todo" class="icon-btn" [disabled]="task.done"
+              (click)="task.isUpdate = true">✏️</button>
+          }
+          <button type="button" title="delete todo" class="icon-btn md:hover:bg-brand-danger"
+            (click)="task.getConfirmation = true">🗑️</button>
+        </div>
+
+        @if (task.getConfirmation) {
+          <app-confirm-dialog (cancelled)="task.getConfirmation = false" (confirmed)="deleteTask(i)">
+            Are you sure you want to delete <b class="font-semibold text-brand-danger">{{ task.todo | slice:0:20 }}</b>
+            task from <b class="font-semibold text-brand-danger">{{ list.title | slice:0:20 }}</b> list?
+          </app-confirm-dialog>
+        }
+      </li>
+    }
+  </ul>
+</section>
