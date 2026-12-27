@@ -16,7 +16,8 @@
           <span class="max-w-48 truncate font-semibold text-brand">Hello, {{ getLoggedInUserData }}</span>
           <!-- Shown on hover or keyboard focus, and always on touch screens -->
           <button type="button" (click)="logout()"
-            class="absolute top-9 right-0 scale-60 rounded-lg bg-brand px-3 py-1.5 font-semibold whitespace-nowrap text-surface opacity-0 transition duration-100 ease-in-out group-focus-within:top-11 group-focus-within:scale-100 group-focus-within:opacity-100 group-hover:top-11 group-hover:scale-100 group-hover:opacity-100 [@media(hover:none)]:top-11 [@media(hover:none)]:scale-100 [@media(hover:none)]:opacity-100">
+            class="absolute top-9 right-0 flex scale-60 items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 font-semibold whitespace-nowrap text-surface opacity-0 transition duration-100 ease-in-out group-focus-within:top-11 group-focus-within:scale-100 group-focus-within:opacity-100 group-hover:top-11 group-hover:scale-100 group-hover:opacity-100 [@media(hover:none)]:top-11 [@media(hover:none)]:scale-100 [@media(hover:none)]:opacity-100">
+            <svg lucideLogOut strokeWidth="3" class="size-4"></svg>
             Log Out
           </button>
         </li>
@@ -24,7 +25,10 @@
     } @else {
       <div class="flex h-full items-center">
         <button type="button" (click)="signInWithGoogle()"
-          class="rounded-lg bg-brand px-3 py-1.5 font-semibold text-surface">Log In</button>
+          class="flex items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 font-semibold text-surface">
+          <svg lucideLogIn strokeWidth="3" class="size-4"></svg>
+          Log In
+        </button>
       </div>
     }
   </nav>
@@ -33,11 +37,20 @@
   <div class="flex min-w-0 items-center gap-2 md:hidden">
     @if (isUserLoggedIn) {
       <span class="truncate font-semibold text-brand">Hello, {{ getLoggedInUserData }}</span>
-      <button type="button" (click)="openMobileNav()" class="size-10 shrink-0 text-xl" aria-label="Menu"
-        aria-controls="mobile-menu" [attr.aria-expanded]="isMobileNav">=</button>
+      <button type="button" (click)="openMobileNav()" class="grid size-10 shrink-0 place-content-center" aria-label="Menu"
+        aria-controls="mobile-menu" [attr.aria-expanded]="isMobileNav">
+        @if (isMobileNav) {
+          <svg lucideX class="size-5"></svg>
+        } @else {
+          <svg lucideMenu class="size-5"></svg>
+        }
+      </button>
     } @else {
       <button type="button" (click)="signInWithGoogle()"
-        class="rounded-lg bg-brand px-3 py-1.5 font-semibold text-surface">Log In</button>
+        class="flex shrink-0 items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 font-semibold text-surface">
+        <svg lucideLogIn strokeWidth="3" class="size-4"></svg>
+        Log In
+      </button>
     }
   </div>
 
@@ -61,7 +74,10 @@
           class="flex-1 cursor-default rounded-xl bg-brand py-3 opacity-50">Feedback ?</button>
         @if (isUserLoggedIn) {
           <button type="button" (click)="logout(); openMobileNav()"
-            class="flex-1 rounded-xl bg-brand-danger py-3">Log Out</button>
+            class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand-danger py-3">
+            <svg lucideLogOut strokeWidth="3" class="size-5"></svg>
+            Log Out
+          </button>
         }
       </div>
       <!-- <app-feedback [showMobileFeedbackForm]="showMobileFeedbackForm"></app-feedback> -->

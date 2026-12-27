@@ -1,11 +1,12 @@
-@let button = 'grid size-7 place-content-center rounded-full text-sm transition disabled:cursor-default disabled:opacity-50';
-
-<button type="button" title="move list up" [disabled]="first" (click)="moveUp.emit()"
-  [class]="button" class="enabled:hover:bg-white">☝🏽</button>
-<button type="button" title="move list down" [disabled]="last" (click)="moveDown.emit()"
-  [class]="button" class="enabled:hover:bg-white">👇🏽</button>
-<button type="button" title="delete list" (click)="confirming = true"
-  [class]="button" class="hover:bg-brand-danger">🗑️</button>
+<button type="button" title="move list up" [disabled]="first" (click)="moveUp.emit()" class="icon-btn">
+  <svg lucideArrowUp class="size-4"></svg>
+</button>
+<button type="button" title="move list down" [disabled]="last" (click)="moveDown.emit()" class="icon-btn">
+  <svg lucideArrowDown class="size-4"></svg>
+</button>
+<button type="button" title="delete list" (click)="confirming = true" class="icon-btn enabled:hover:bg-brand-danger">
+  <svg lucideTrash class="size-4"></svg>
+</button>
 
 @if (confirming) {
   <app-confirm-dialog (cancelled)="confirming = false" (confirmed)="confirming = false; delete.emit()">

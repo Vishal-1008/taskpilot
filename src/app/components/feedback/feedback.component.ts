@@ -2,10 +2,11 @@ import { Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { LucideCircleCheck, LucideTriangleExclamationPoint, LucideX } from '@lucide/angular';
 
 @Component({
     selector: 'app-feedback',
-    imports: [NgTemplateOutlet, FormsModule],
+    imports: [NgTemplateOutlet, FormsModule, LucideCircleCheck, LucideTriangleExclamationPoint, LucideX],
     templateUrl: './feedback.component.html'
 })
 export class FeedbackComponent {
@@ -61,7 +62,7 @@ export class FeedbackComponent {
         next: (res) => {
           this.showFeedbackForm = isMobile ? true : false;
           this.feedbackSent = true;
-          this.forSubmitHeading = '✓ Feedback submitted!';
+          this.forSubmitHeading = 'Feedback submitted!';
           this.formSubmitTagline =
             'We appreciate you taking the time to help us improve our app.';
           this.formSubmittedSuccess = true;
@@ -85,7 +86,7 @@ export class FeedbackComponent {
           this.feedbackSent = true;
           this.formSubmittedSuccess = false;
 
-          this.forSubmitHeading = '⚠️ Error submitting feedback!';
+          this.forSubmitHeading = 'Error submitting feedback!';
           this.formSubmitTagline =
             'Please try again later!';
           console.error('Email sending failed', err);

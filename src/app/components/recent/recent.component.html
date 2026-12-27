@@ -14,8 +14,9 @@
       class="min-h-0 flex-1 overflow-y-auto [scrollbar-color:var(--color-scrollbar)_transparent] [scrollbar-width:none] hover:[scrollbar-width:thin]">
       @for (item of titles; track item) {
         <li
-          class="border-b border-surface-border pt-4 pb-2 font-medium wrap-break-word transition duration-100 ease-in hover:text-brand">
-          &gt;&nbsp;{{ item.title }}
+          class="flex items-start gap-1 border-b border-surface-border pt-4 pb-2 font-medium transition duration-100 ease-in hover:text-brand">
+          <svg lucideChevronRight class="mt-0.75 size-3.5 shrink-0"></svg>
+          <span class="min-w-0 wrap-anywhere">{{ item.title }}</span>
         </li>
       }
     </ul>

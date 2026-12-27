@@ -67,7 +67,7 @@
   }
 
   .icon-btn {
-    @apply grid size-7 place-content-center rounded-md text-sm transition disabled:cursor-default disabled:opacity-60 md:size-6 md:bg-disabled md:text-xs md:enabled:hover:bg-faint-light;
+    @apply grid size-7 place-content-center rounded-md text-muted transition enabled:hover:bg-surface-hover enabled:hover:text-white disabled:cursor-default disabled:opacity-40;
   }
 
   /* One todo or expense */

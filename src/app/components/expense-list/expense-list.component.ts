@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { DatePipe, DecimalPipe, SlicePipe, registerLocaleData } from '@angular/common';
 import localeIn from '@angular/common/locales/en-IN';
 import { FormsModule } from '@angular/forms';
+import { LucideCheck, LucidePencil, LucidePlus, LucideSave, LucideTrash, LucideX } from '@lucide/angular';
 import { AutoResizeDirective } from '../../directives/auto-resize.directive';
 import { ExpenseSyncService } from '../../services/expense-sync.service';
 import { NoticeService } from '../../services/notice.service';
@@ -13,7 +14,21 @@ registerLocaleData(localeIn);
 
 @Component({
     selector: 'app-expense-list',
-    imports: [DatePipe, DecimalPipe, SlicePipe, FormsModule, AutoResizeDirective, ConfirmDialogComponent, ListActionsComponent],
+    imports: [
+        DatePipe,
+        DecimalPipe,
+        SlicePipe,
+        FormsModule,
+        AutoResizeDirective,
+        ConfirmDialogComponent,
+        ListActionsComponent,
+        LucideCheck,
+        LucidePencil,
+        LucidePlus,
+        LucideSave,
+        LucideTrash,
+        LucideX,
+    ],
     templateUrl: './expense-list.component.html',
     host: { class: 'block' }
 })

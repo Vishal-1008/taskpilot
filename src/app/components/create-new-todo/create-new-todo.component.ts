@@ -1,5 +1,6 @@
 import { Component, OnInit, computed, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { LucideArrowUpRight, LucideCircleCheck, LucideTriangleExclamationPoint, LucideX } from '@lucide/angular';
 import { DatePickerComponent } from '../date-picker/date-picker.component';
 import { ExpenseListComponent } from '../expense-list/expense-list.component';
 import { FeedbackComponent } from '../feedback/feedback.component';
@@ -17,7 +18,17 @@ const MAX_LISTS = 30;
 /** The todo and expense page (/add/todo and /add/expense) */
 @Component({
     selector: 'app-create-new-todo',
-    imports: [DatePickerComponent, ExpenseListComponent, FeedbackComponent, RecentComponent, TodoListComponent],
+    imports: [
+        DatePickerComponent,
+        ExpenseListComponent,
+        FeedbackComponent,
+        RecentComponent,
+        TodoListComponent,
+        LucideArrowUpRight,
+        LucideCircleCheck,
+        LucideTriangleExclamationPoint,
+        LucideX,
+    ],
     providers: [NoticeService],
     templateUrl: './create-new-todo.component.html',
     host: { '(window:online)': 'isOnline = true', '(window:offline)': 'isOnline = false' }

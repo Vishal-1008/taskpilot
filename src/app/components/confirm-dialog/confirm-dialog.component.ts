@@ -1,8 +1,10 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Output, ViewChild } from '@angular/core';
+import { LucideX } from '@lucide/angular';
 
 /** Asks before deleting. The question goes between the tags; Escape cancels. */
 @Component({
     selector: 'app-confirm-dialog',
+    imports: [LucideX],
     templateUrl: './confirm-dialog.component.html'
 })
 export class ConfirmDialogComponent implements AfterViewInit {

@@ -10,14 +10,19 @@
 
   <div class="mt-4 flex h-10 gap-2 px-4 sm:gap-3 sm:px-6">
     <input #todo type="text" placeholder="Your todo" aria-label="Your todo" class="field min-w-0 flex-1" />
-    <select #priority aria-label="Priority" class="btn-light appearance-none">
-      <option value="Priority" disabled selected>Priority ◢</option>
-      <option value="High">High</option>
-      <option value="Medium">Medium</option>
-      <option value="Low">Low</option>
-    </select>
-    <button type="button" class="btn-light"
-      (click)="addTask(todo, priority)">+ Task</button>
+    <div class="group relative shrink-0">
+      <select #priority aria-label="Priority" class="btn-light h-full appearance-none pr-7 sm:pr-8">
+        <option value="Priority" disabled selected>Priority</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+      <svg lucideChevronDown
+        class="pointer-events-none absolute top-1/2 right-2 size-3.5 -translate-y-1/2 text-surface-border transition group-hover:text-white sm:right-2.5"></svg>
+    </div>
+    <button type="button" class="btn-light flex items-center gap-1" (click)="addTask(todo, priority)">
+      <svg lucidePlus class="size-3.5"></svg>Task
+    </button>
   </div>
 
   <ul class="mt-4 flex flex-col gap-4 rounded-b-3xl border-t border-surface-border bg-surface p-3 pt-5 pb-6">
@@ -40,17 +45,23 @@
             [class.opacity-50]="task.done && !task.isUpdate">{{ task.pri }}</span>
         </div>
 
-        <div class="-my-1 flex shrink-0 items-center gap-1 md:-my-0.5 md:ml-2 md:gap-2">
+        <div class="-my-1 flex shrink-0 items-center gap-1 md:ml-2">
           <input type="checkbox" title="mark as done" [ngModel]="task.done" (ngModelChange)="setDone(task, $event)"
-            [disabled]="task.isUpdate" class="mx-1 size-4 cursor-pointer accent-brand disabled:opacity-60 md:mx-0 md:size-5" />
+            [disabled]="task.isUpdate" class="mx-1 size-4 cursor-pointer accent-brand disabled:opacity-60 md:size-4.5" />
           @if (task.isUpdate) {
-            <button type="button" title="save todo" class="icon-btn" (click)="saveTask(task)">📁</button>
+            <button type="button" title="save todo" class="icon-btn text-brand" (click)="saveTask(task)">
+              <svg lucideSave class="size-4"></svg>
+            </button>
           } @else {
             <button type="button" title="edit todo" class="icon-btn" [disabled]="task.done"
-              (click)="task.isUpdate = true">✏️</button>
+              (click)="task.isUpdate = true">
+              <svg lucidePencil class="size-4"></svg>
+            </button>
           }
-          <button type="button" title="delete todo" class="icon-btn md:hover:bg-brand-danger"
-            (click)="task.getConfirmation = true">🗑️</button>
+          <button type="button" title="delete todo" class="icon-btn enabled:hover:bg-brand-danger"
+            (click)="task.getConfirmation = true">
+            <svg lucideTrash class="size-4"></svg>
+          </button>
         </div>
 
         @if (task.getConfirmation) {

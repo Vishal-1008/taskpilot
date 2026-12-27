@@ -1,10 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { LucideLogIn, LucideLogOut, LucideMenu, LucideX } from '@lucide/angular';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
     selector: 'app-nav',
-    imports: [RouterLink],
+    imports: [RouterLink, LucideLogIn, LucideLogOut, LucideMenu, LucideX],
     templateUrl: './nav.component.html'
 })
 export class NavComponent {
