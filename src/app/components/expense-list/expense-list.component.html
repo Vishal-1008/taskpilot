@@ -36,7 +36,7 @@
     <input #amount type="number" placeholder="Amount" aria-label="Amount"
       class="field w-20 shrink-0 max-sm:px-1.5 max-sm:text-center sm:w-24" />
     <button type="button" aria-label="Add expense" class="btn-light"
-      (click)="addExpense(expense.value, amount.value); expense.value = ''; amount.value = ''">+<span class="max-[22.5rem]:hidden"> Expense</span></button>
+      (click)="addExpense(expense, amount)">+<span class="max-[22.5rem]:hidden"> Expense</span></button>
   </div>
 
   <div class="mt-4 rounded-b-3xl border-t border-surface-border bg-surface p-3 pt-5 pb-6">

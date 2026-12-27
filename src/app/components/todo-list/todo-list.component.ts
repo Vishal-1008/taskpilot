@@ -30,21 +30,24 @@ export class TodoListComponent {
     Low: 'bg-brand-accent',
   };
 
-  addTask(text: string, priority: string) {
-    const todo = text.trim();
-    if (!todo || priority === 'Priority') {
+  /** Adds the task typed in the fields. They are only cleared once it's added. */
+  addTask(text: HTMLInputElement, priority: HTMLSelectElement) {
+    const todo = text.value.trim();
+    if (!todo || priority.value === 'Priority') {
       this.notices.error('Cannot create item without text or priority. Please enter all fields and try again.');
       return;
     }
 
     this.list.tasks.unshift({
       todo: todo.charAt(0).toUpperCase() + todo.slice(1),
-      pri: priority,
+      pri: priority.value,
       done: false,
       isUpdate: false,
       getConfirmation: false,
     });
     this.save();
+    text.value = '';
+    priority.value = 'Priority';
   }
 
   saveTask(task: TodoTask) {

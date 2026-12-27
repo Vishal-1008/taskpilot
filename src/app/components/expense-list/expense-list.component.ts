@@ -41,25 +41,33 @@ export class ExpenseListComponent {
     return this.totalExpense > Number(this.list.maxExpenseAmount);
   }
 
-  addExpense(text: string, amount: string) {
-    const expense = text.trim();
-    if (!expense) {
+  /** Adds the expense typed in the fields. They are only cleared once it's added. */
+  addExpense(text: HTMLInputElement, amount: HTMLInputElement) {
+    const expense = text.value.trim();
+    if (!expense || !amount.value) {
       this.notices.error('Cannot create item without text or amount. Please enter all fields and try again.');
       return;
     }
 
     this.list.expenses.unshift({
       expense: expense.charAt(0).toUpperCase() + expense.slice(1),
-      expenseAmount: amount,
+      expenseAmount: amount.value,
       date: Date.now(),
       done: false,
       isUpdate: false,
       getConfirmation: false,
     });
     this.save();
+    text.value = '';
+    amount.value = '';
   }
 
   saveExpense(expense: ExpenseRow) {
+    // An emptied number field gives null; 0 is a valid amount
+    if (expense.expenseAmount === null || expense.expenseAmount === '') {
+      this.notices.error('Amount cannot be empty. Please enter an amount and try again.');
+      return;
+    }
     expense.isUpdate = false;
     this.save();
   }

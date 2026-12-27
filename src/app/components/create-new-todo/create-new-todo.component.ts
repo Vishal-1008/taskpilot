@@ -70,13 +70,13 @@ export class CreateNewTodoComponent implements OnInit {
     const title = text.trim();
     const date = this.selDate ?? new Date();
     this.selDate = undefined;
-    const order = isTodo ? this.todoLists().length : this.expenseLists().length;
+    const lists = isTodo ? this.todoLists() : this.expenseLists();
 
     if (!title) {
       this.notices.error('Cannot create list without title. Enter list title and try again.');
       return;
     }
-    if (order >= MAX_LISTS) {
+    if (lists.length >= MAX_LISTS) {
       this.notices.error(`Cannot create more than ${MAX_LISTS} ${this.listType} lists at an instance! Please delete some lists and try again.`);
       return;
     }
@@ -85,7 +85,8 @@ export class CreateNewTodoComponent implements OnInit {
       title: title.charAt(0).toUpperCase() + title.slice(1),
       date: date.getTime(),
       isTitle: true,
-      order,
+      // After the last list. Counting the lists isn't enough once one has been deleted
+      order: Math.max(-1, ...lists.map(l => l.order)) + 1,
       updatedAt: Date.now(),
     };
 
@@ -104,21 +105,31 @@ export class CreateNewTodoComponent implements OnInit {
     }
   }
 
-  /** Moves a todo list up (-1) or down (+1) by swapping places with its neighbour */
+  /** Moves a todo list up (-1) or down (+1) */
   moveTodoList(index: number, step: -1 | 1) {
-    const a = this.todoLists()[index];
-    const b = this.todoLists()[index + step];
-    if (!a || !b) return;
-    this.todoSync.updateTodoList(a.id!, { order: b.order });
-    this.todoSync.updateTodoList(b.id!, { order: a.order });
+    for (const { id, order } of this.positionsAfterMove(this.todoLists(), index, step)) {
+      this.todoSync.updateTodoList(id!, { order });
+    }
   }
 
-  /** Moves an expense list up (-1) or down (+1) by swapping places with its neighbour */
+  /** Moves an expense list up (-1) or down (+1) */
   moveExpenseList(index: number, step: -1 | 1) {
-    const a = this.expenseLists()[index];
-    const b = this.expenseLists()[index + step];
-    if (!a || !b) return;
-    this.expenseSync.updateExpenseList(a.id!, { order: b.order });
-    this.expenseSync.updateExpenseList(b.id!, { order: a.order });
+    for (const { id, order } of this.positionsAfterMove(this.expenseLists(), index, step)) {
+      this.expenseSync.updateExpenseList(id!, { order });
+    }
+  }
+
+  /**
+   * The lists whose position changes when one is moved. Positions are numbered
+   * again from 0, which also repairs lists saved with the same position.
+   */
+  private positionsAfterMove(lists: { id?: string; order: number }[], index: number, step: -1 | 1) {
+    if (!lists[index] || !lists[index + step]) return [];
+
+    const moved = [...lists];
+    [moved[index], moved[index + step]] = [moved[index + step], moved[index]];
+    return moved
+      .map(({ id }, order) => ({ id, order }))
+      .filter(({ order }, i) => moved[i].order !== order);
   }
 }
