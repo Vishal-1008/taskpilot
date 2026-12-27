@@ -1,5 +1,5 @@
 <section class="rounded-3xl border border-surface-border bg-surface-raised pt-5">
-  <header class="flex items-start justify-between gap-3 px-4 sm:px-6">
+  <header class="flex items-start justify-between gap-3 px-3 sm:px-6">
     <div class="min-w-0">
       <h2 class="text-lg font-bold wrap-anywhere">{{ list.title }}</h2>
       <p class="text-xs font-medium text-brand-accent">{{ list.date | date: 'dd/MM/yyyy' }}</p>
@@ -8,7 +8,7 @@
       (moveDown)="moveDown.emit()" (delete)="deleteList()" />
   </header>
 
-  <div class="mt-4 flex h-10 gap-2 px-4 sm:gap-3 sm:px-6">
+  <div class="mt-4 flex h-9 gap-2 px-3 sm:gap-3 sm:px-6">
     <input #todo type="text" placeholder="Your todo" aria-label="Your todo" class="field min-w-0 flex-1" />
     <div class="group relative shrink-0">
       <select #priority aria-label="Priority" class="btn-light h-full appearance-none pr-7 sm:pr-8">
@@ -20,8 +20,9 @@
       <svg lucideChevronDown
         class="pointer-events-none absolute top-1/2 right-2 size-3.5 -translate-y-1/2 text-surface-border transition group-hover:text-white sm:right-2.5"></svg>
     </div>
-    <button type="button" class="btn-light flex items-center gap-1" (click)="addTask(todo, priority)">
-      <svg lucidePlus class="size-3.5"></svg>Task
+    <button type="button" aria-label="Add task" class="btn-light flex items-center gap-1"
+      (click)="addTask(todo, priority)">
+      <svg lucidePlus class="size-4"></svg><span class="max-[22.5rem]:hidden">Add</span>
     </button>
   </div>
 
@@ -31,6 +32,8 @@
         @if (task.done) {
           <span class="row-tag">Done</span>
         }
+        <input type="checkbox" title="mark as done" [ngModel]="task.done" (ngModelChange)="setDone(task, $event)"
+          [disabled]="task.isUpdate" class="mt-0.5 size-4 shrink-0 cursor-pointer accent-brand disabled:opacity-60 md:mt-px md:size-4.5" />
         <span [class.opacity-50]="task.done">{{ i + 1 }}.</span>
 
         <!-- On phones the priority moves below a long task -->
@@ -46,8 +49,6 @@
         </div>
 
         <div class="-my-1 flex shrink-0 items-center gap-1 md:ml-2">
-          <input type="checkbox" title="mark as done" [ngModel]="task.done" (ngModelChange)="setDone(task, $event)"
-            [disabled]="task.isUpdate" class="mx-1 size-4 cursor-pointer accent-brand disabled:opacity-60 md:size-4.5" />
           @if (task.isUpdate) {
             <button type="button" title="save todo" class="icon-btn text-brand" (click)="saveTask(task)">
               <svg lucideSave class="size-4"></svg>
