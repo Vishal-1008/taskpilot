@@ -1,17 +1,17 @@
 /* Change popup background and text */
-::ng-deep .p-datepicker {
+::ng-deep .p-datepicker-panel {
   background-color: #ffffff;
   color: #333;
   border-radius: 0.8vw;
 }
 
-::ng-deep .p-calendar {
+::ng-deep .p-datepicker {
     border-radius: 0.6vw;
     /* height: 5vh;  */
     height: 40px; 
   }
   
-  ::ng-deep p-calendar input {
+  ::ng-deep .p-datepicker .p-datepicker-input {
     padding-left: 0.8vw;
     background-color: #181818 !important;
     border: 1px solid #222;
@@ -27,14 +27,14 @@
     color: #ffa955;
 }
 
-::ng-deep .p-button {
+::ng-deep .p-datepicker-dropdown {
     background-color: #181818;
     border: 1px solid #222;
     border-radius: 0 0.6vw 0.6vw 0;
     border-left: none;
 }
 
-::ng-deep .p-button:focus {
+::ng-deep .p-datepicker-dropdown:focus {
   box-shadow: none !important;
   outline: none !important;
 }
@@ -46,25 +46,25 @@
 }
 
 /* Selected date */
-::ng-deep .p-datepicker .p-highlight {
+::ng-deep .p-datepicker-panel .p-datepicker-day-selected {
   background-color: #ffa955 !important;
   color: white !important;
 }
 
 /* Day cells */
-::ng-deep .p-datepicker td {
+::ng-deep .p-datepicker-panel td {
     padding: 0.1vw;
     font-size: 0.75vw;
     color: #fff;
   }
 
-::ng-deep .p-datepicker td:hover {
+::ng-deep .p-datepicker-panel td:hover {
   background-color: #ffa955;
   color: #fff;
   border-radius: 100px;
 }
 
-::ng-deep .p-datepicker-today span{
+::ng-deep .p-datepicker-today .p-datepicker-day{
   color: #fff !important;
   border: 2px solid #ffa955;
 }
@@ -72,13 +72,13 @@
 
 @media only screen and (max-width: 768px) {
 
-  ::ng-deep .p-datepicker {
+  ::ng-deep .p-datepicker-panel {
   border-radius: 3vw;
    margin-left: 16vw;
   margin-top: 2vw !important;
   }
 
-    ::ng-deep p-calendar input {
+    ::ng-deep .p-datepicker .p-datepicker-input {
       /* display: none; */
       font-size: 3vw;
       width: 20vw;
@@ -86,16 +86,16 @@
       border-radius: 2vw 0 0 2vw;
     }
 
-    ::ng-deep p-calendar input:focus {
+    ::ng-deep .p-datepicker .p-datepicker-input:focus {
       font-size: 1rem;
     }
 
-    ::ng-deep .p-calendar {
+    ::ng-deep .p-datepicker {
     border-radius: 2vw;
     height: 100%; 
   }
 
-  ::ng-deep .p-button {
+  ::ng-deep .p-datepicker-dropdown {
     border: 1px solid #222;
     border-radius: 0 2vw 2vw 0;
     width: max-content;
@@ -104,7 +104,7 @@
     padding-left: 0.5vw;
 }
 
-::ng-deep .p-datepicker td {
+::ng-deep .p-datepicker-panel td {
     font-size: 2.5vw;
     font-weight: 700;
   }

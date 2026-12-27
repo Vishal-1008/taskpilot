@@ -1,11 +1,11 @@
 import { Component, EventEmitter, Input, Output, output } from '@angular/core';
-import { CalendarModule } from 'primeng/calendar';
+import { DatePickerModule } from 'primeng/datepicker';
 import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-date-picker',
   standalone: true,
-  imports: [CalendarModule, FormsModule],
+  imports: [DatePickerModule, FormsModule],
   templateUrl: './date-picker.component.html',
   styleUrls: ['./date-picker.component.css'],
 })

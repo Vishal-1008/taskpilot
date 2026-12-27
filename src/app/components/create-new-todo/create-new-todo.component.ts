@@ -5,8 +5,6 @@ import { FeedbackComponent } from '../feedback/feedback.component';
 import { DatePickerComponent } from '../date-picker/date-picker.component';
 import { ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { text } from 'node:stream/consumers';
-import { ButtonDirective } from "primeng/button";
 import { registerLocaleData } from '@angular/common';
 import localeIn from '@angular/common/locales/en-IN';
 import { AuthService } from '../../services/auth.service';
