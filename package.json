@@ -25,6 +25,7 @@
     "@primeng/themes": "^19.1.1",
     "express": "^4.18.2",
     "firebase": "^10.14.1",
+    "firebase-tools": "^13.35.1",
     "nodemailer": "^8.0.1",
     "primeng": "^17.18.15",
     "rxjs": "~7.8.0",

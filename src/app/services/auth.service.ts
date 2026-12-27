@@ -6,16 +6,17 @@ import {
   onAuthStateChanged,
   User
 } from 'firebase/auth';
-import { auth } from '../app.config';
 import { Router } from '@angular/router';
+import { Auth } from '@angular/fire/auth';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
   private router = inject(Router);
-
+  private auth = inject(Auth);
   user = signal<User | null>(null);
+
   constructor() {
     this.listenToAuthState();
   }
@@ -23,7 +24,7 @@ export class AuthService {
   loginWithGoogle() {
     const provider = new GoogleAuthProvider();
 
-    return signInWithPopup(auth, provider)
+    return signInWithPopup(this.auth, provider)
       .then((result) => {
         this.router.navigate(['/add/expense']);
       })
@@ -33,14 +34,14 @@ export class AuthService {
   }
 
   logout() {
-    signOut(auth).then(() => {
+    signOut(this.auth).then(() => {
       this.router.navigate(['']);
     });
   }
 
   private listenToAuthState() {
-  onAuthStateChanged(auth, (user) => {
-    this.user.set(user); // This handles both login AND logout
-  });
-}
+    onAuthStateChanged(this.auth, (user) => {
+      this.user.set(user);
+    });
+  }
 }

@@ -1,4 +1,7 @@
 <div class="newToDoContainer">
+  <div *ngIf="!isOnline" class="offline-banner">
+    You're offline — changes will sync when you're back online.
+  </div>
   <button (click)="openMobileFeedbackForm()" class="mobileFeedbackBtn">Feedback ?</button>
   <!-- <h3 class="welcomeMsg">Welcome {{ getLoggedInUserData }}, Here you can manage your {{ listType }}s.</h3> -->
   <!-- <h2>My {{ listType }}s</h2> -->

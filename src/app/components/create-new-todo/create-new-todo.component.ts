@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, ViewChild, effect } from '@angular/core';
 import { RecentComponent } from '../recent/recent.component';
 import { FeedbackComponent } from '../feedback/feedback.component';
 import { DatePickerComponent } from '../date-picker/date-picker.component';
@@ -10,6 +10,10 @@ import { ButtonDirective } from "primeng/button";
 import { registerLocaleData } from '@angular/common';
 import localeIn from '@angular/common/locales/en-IN';
 import { AuthService } from '../../services/auth.service';
+import { TodoSyncService } from '../../services/todo-sync.service';
+import { ExpenseSyncService } from '../../services/expense-sync.service';
+import { TodoListDoc, TodoItem as TodoItemDoc } from './todo.model';
+import { ExpenseListDoc, ExpenseItem as ExpenseItemDoc } from './expense.model';
 
 registerLocaleData(localeIn);
 
@@ -76,13 +80,50 @@ export class CreateNewTodoComponent implements OnInit {
   maxExpense: number = 0;
   maxExpenseEditable: boolean = true;
   showMobileFeedbackForm: boolean = false;
+  private onlineHandler = () => this.isOnline = true;
+  private offlineHandler = () => this.isOnline = false;
 
   @ViewChild('ta') ta!: ElementRef<HTMLTextAreaElement>;
 
   constructor(
     private route: ActivatedRoute,
     private authService: AuthService,
-  ) {}
+    private todoSync: TodoSyncService,
+    private expenseSync: ExpenseSyncService
+  ) {
+    effect(() => {
+      const lists = this.todoSync.todoLists();
+      this.todoMasterList = lists.map(l => ({
+        title: l.title,
+        date: new Date(l.date),
+        isTitle: l.isTitle,
+        getConfirmation: false,
+        tasks: l.tasks.map(t => ({ ...t, isUpdate: false, getConfirmation: false })),
+        id: l.id,
+        order: l.order,
+      } as any));
+      this.todoTitles = this.todoMasterList.map(list => ({ title: list.title }));
+    });
+
+    effect(() => {
+      const lists = this.expenseSync.expenseLists();
+      this.expenseMasterList = lists.map(l => ({
+        title: l.title,
+        date: new Date(l.date),
+        isTitle: l.isTitle,
+        getConfirmation: false,
+        totalExpense: l.totalExpense,
+        maxExpenseAmount: l.maxExpenseAmount,
+        maxExpenseEditable: l.maxExpenseEditable,
+        expenses: l.expenses.map(e => ({ ...e, isUpdate: false, getConfirmation: false })),
+        id: l.id,
+        order: l.order,
+      } as any));
+      this.expenseTitles = this.expenseMasterList.map(list => ({ title: list.title }));
+    });
+  }
+
+  isOnline: boolean = navigator.onLine;
 
   ngOnInit() {
     this.route.paramMap.subscribe((params) => {
@@ -90,24 +131,10 @@ export class CreateNewTodoComponent implements OnInit {
     });
 
     if (!this.isBrowser()) return;
+    this.migrateLocalDataIfNeeded();
 
-    const storedTodo = localStorage.getItem('todoMasterList');
-
-    if (storedTodo) {
-      this.todoMasterList = JSON.parse(storedTodo);
-      this.todoTitles = this.todoMasterList.map((list) => ({
-        title: list.title,
-      }));
-    }
-
-    const storedExpense = localStorage.getItem('expenseMasterList');
-
-    if (storedExpense) {
-      this.expenseMasterList = JSON.parse(storedExpense);
-      this.expenseTitles = this.expenseMasterList.map((list) => ({
-        title: list.title,
-      }));
-    }
+    window.addEventListener('online', this.onlineHandler);
+    window.addEventListener('offline', this.offlineHandler);
   }
 
   get getLoggedInUserData() {
@@ -122,95 +149,59 @@ export class CreateNewTodoComponent implements OnInit {
     });
   }
 
-  addTitle(title: string, type: string) {
+  async addTitle(title: string, type: string) {
     if (type == 'todo') {
       if (this.todoMasterList.length < 30 && title && title.trim().length > 0) {
-        this.todoMasterList.unshift({
+        const newList = {
           title: title.trim().charAt(0).toUpperCase() + title.trim().slice(1),
-          date: this.selDate,
+          date: (this.selDate ?? new Date()).getTime(),
           isTitle: true,
-          getConfirmation: false,
           tasks: [
-            {
-              todo: 'your todo here!',
-              pri: 'Medium',
-              isUpdate: false,
-              getConfirmation: false,
-              done: false,
-            },
+            { todo: 'your todo here!', pri: 'Medium', done: false },
           ],
-        });
-        this.todoTitles.push({
-          title: title.trim().charAt(0).toUpperCase() + title.trim().slice(1),
-        });
+          order: this.todoMasterList.length,
+          updatedAt: Date.now(),
+        };
+
+        const id = await this.todoSync.addTodoList(newList);
+
         this.selDate = undefined!;
-        this.saveToLocalStorage('todo');
       } else if (this.todoMasterList.length >= 5) {
         this.errorStatus = true;
         this.errorMsg =
           'Cannot create more than 30 todo lists at an instance! Please delete some lists and try again.';
-
-        setTimeout(() => {
-          this.errorStatus = false;
-          this.errorMsg = '';
-        }, 4000);
+        setTimeout(() => { this.errorStatus = false; this.errorMsg = ''; }, 4000);
       } else if (!title && this.todoMasterList.length <= 5) {
         this.errorStatus = true;
-        this.errorMsg =
-          'Cannot create list without title. Enter list title and try again.';
-
-        setTimeout(() => {
-          this.errorStatus = false;
-          this.errorMsg = '';
-        }, 4000);
+        this.errorMsg = 'Cannot create list without title. Enter list title and try again.';
+        setTimeout(() => { this.errorStatus = false; this.errorMsg = ''; }, 4000);
       }
     } else if (type == 'expense') {
-      if (
-        this.expenseMasterList.length < 30 &&
-        title &&
-        title.trim().length > 0
-      ) {
-        this.expenseMasterList.unshift({
+      if (this.expenseMasterList.length < 30 && title && title.trim().length > 0) {
+        const newList = {
           title: title.trim().charAt(0).toUpperCase() + title.trim().slice(1),
-          date: this.selDate,
+          date: (this.selDate ?? new Date()).getTime(),
           isTitle: true,
-          getConfirmation: false,
           totalExpense: 0,
           maxExpenseAmount: 'Set max. amount',
           expenses: [
-            {
-              expense: 'your expense here!',
-              expenseAmount: '0',
-              isUpdate: false,
-              getConfirmation: false,
-              date: Date.now(),
-              done: false,
-            },
+            { expense: 'your expense here!', expenseAmount: '0', date: Date.now(), done: false },
           ],
-        });
-        this.expenseTitles.push({
-          title: title.trim().charAt(0).toUpperCase() + title.trim().slice(1),
-        });
+          order: this.expenseMasterList.length,
+          updatedAt: Date.now(),
+        };
+
+        await this.expenseSync.addExpenseList(newList);
         this.selDate = undefined!;
-        this.saveToLocalStorage('expense');
       } else if (this.expenseMasterList.length >= 5) {
         this.errorStatus = true;
         this.errorMsg =
           'Cannot create more than 30 expense lists at an instance! Please delete some lists and try again.';
-
-        setTimeout(() => {
-          this.errorStatus = false;
-          this.errorMsg = '';
-        }, 4000);
+        setTimeout(() => { this.errorStatus = false; this.errorMsg = ''; }, 4000);
       } else if (!title && this.expenseMasterList.length <= 5) {
         this.errorStatus = true;
-        this.errorMsg =
-          'Cannot create list without title. Enter list title and try again.';
-
-        setTimeout(() => {
-          this.errorStatus = false;
-          this.errorMsg = '';
-        }, 4000);
+        this.errorMsg = 'Cannot create list without title. Enter list title and try again.';
+        setTimeout(() => { this.errorStatus = false; this.errorMsg = ''; }, 4000);
       }
     }
   }
@@ -225,248 +216,172 @@ export class CreateNewTodoComponent implements OnInit {
   }
 
   setMaxExpense(listIndex: number, maxExpenseAmount: string | number) {
-    if (
-      this.listType === 'expense' &&
-      maxExpenseAmount &&
-      Number(maxExpenseAmount) >= 0
-    ) {
-      this.expenseMasterList[listIndex].maxExpenseAmount =
-        Number(maxExpenseAmount);
-      this.expenseMasterList[listIndex].maxExpenseEditable = true;
-      this.saveToLocalStorage('expense');
+    const list = this.expenseMasterList[listIndex] as any;
+
+    if (this.listType === 'expense' && maxExpenseAmount && Number(maxExpenseAmount) >= 0) {
+      list.maxExpenseAmount = Number(maxExpenseAmount);
+      list.maxExpenseEditable = true;
+      this.expenseSync.updateExpenseList(list.id, {
+        maxExpenseAmount: list.maxExpenseAmount,
+        maxExpenseEditable: true,
+      });
       this.deleteSuccess = true;
       this.errorStatus = true;
       this.errorMsg = 'Max. expense amount set successfully!';
-      setTimeout(() => {
-        this.deleteSuccess = false;
-        this.errorStatus = false;
-        this.errorMsg = '';
-      }, 3000);
+      setTimeout(() => { this.deleteSuccess = false; this.errorStatus = false; this.errorMsg = ''; }, 3000);
     } else if (maxExpenseAmount === 0) {
-      this.expenseMasterList[listIndex].maxExpenseAmount = 'Set max. amount';
-      this.expenseMasterList[listIndex].maxExpenseEditable = false;
-      this.expenseMasterList[listIndex].getConfirmation = false;
-      this.saveToLocalStorage('expense');
+      list.maxExpenseAmount = 'Set max. amount';
+      list.maxExpenseEditable = false;
+      list.getConfirmation = false;
+      this.expenseSync.updateExpenseList(list.id, {
+        maxExpenseAmount: 'Set max. amount',
+        maxExpenseEditable: false,
+      });
       this.errorStatus = true;
       this.deleteSuccess = true;
-      this.errorMsg = `Max. expense amount reset successfully for ${this.expenseMasterList[listIndex].title}!`;
-      setTimeout(() => {
-        this.errorStatus = false;
-        this.errorMsg = '';
-        this.deleteSuccess = false;
-      }, 3000);
+      this.errorMsg = `Max. expense amount reset successfully for ${list.title}!`;
+      setTimeout(() => { this.errorStatus = false; this.errorMsg = ''; this.deleteSuccess = false; }, 3000);
     } else {
       this.errorStatus = true;
       this.errorMsg = 'Max. expense amount cannot be empty or negative.';
-      setTimeout(() => {
-        this.errorStatus = false;
-        this.errorMsg = '';
-      }, 3000);
+      setTimeout(() => { this.errorStatus = false; this.errorMsg = ''; }, 3000);
     }
   }
 
   addTodo(listIndex: number, text: string, priorityOrAmount: string) {
     if (!text.trim() || priorityOrAmount === 'Priority') {
       this.errorStatus = true;
-      this.errorMsg =
-        'Cannot create item without text or priority/amount. Please enter all fields and try again.';
-
-      setTimeout(() => {
-        this.errorStatus = false;
-        this.errorMsg = '';
-      }, 4000);
-
+      this.errorMsg = 'Cannot create item without text or priority/amount. Please enter all fields and try again.';
+      setTimeout(() => { this.errorStatus = false; this.errorMsg = ''; }, 4000);
       return;
     }
 
-    const formattedText =
-      text.trim().charAt(0).toUpperCase() + text.trim().slice(1);
+    const formattedText = text.trim().charAt(0).toUpperCase() + text.trim().slice(1);
 
     if (this.listType === 'todo') {
-      this.todoMasterList[listIndex].tasks.unshift({
-        todo: formattedText,
-        pri: priorityOrAmount,
-        isUpdate: false,
-        getConfirmation: false,
-        done: false,
-      });
-
-      this.saveToLocalStorage('todo');
+      const list = this.todoMasterList[listIndex] as any;
+      list.tasks.unshift({ todo: formattedText, pri: priorityOrAmount, isUpdate: false, getConfirmation: false, done: false });
+      this.todoSync.updateTodoList(list.id, { tasks: this.stripTodoUiFlags(list.tasks) });
     }
 
     if (this.listType === 'expense') {
-      this.expenseMasterList[listIndex].expenses.unshift({
-        expense: formattedText,
-        expenseAmount: priorityOrAmount,
-        isUpdate: false,
-        getConfirmation: false,
-        date: Date.now(),
-        done: false,
-      });
-
-      this.saveToLocalStorage('expense');
+      const list = this.expenseMasterList[listIndex] as any;
+      list.expenses.unshift({ expense: formattedText, expenseAmount: priorityOrAmount, isUpdate: false, getConfirmation: false, date: Date.now(), done: false });
+      this.expenseSync.updateExpenseList(list.id, { expenses: this.stripExpenseUiFlags(list.expenses) });
     }
   }
 
-  saveTodo(
-    listIndex: number,
-    taskIndex: number,
-    updateTodoOrExpense: string,
-    updateExpenseAmount?: string,
-  ) {
+  saveTodo(listIndex: number, taskIndex: number, updateTodoOrExpense: string, updateExpenseAmount?: string) {
     if (this.listType === 'todo') {
-      this.todoMasterList[listIndex].tasks[taskIndex].todo =
-        updateTodoOrExpense;
-      this.todoMasterList[listIndex].tasks[taskIndex].isUpdate = false;
-      this.saveToLocalStorage('todo');
+      const list = this.todoMasterList[listIndex] as any;
+      list.tasks[taskIndex].todo = updateTodoOrExpense;
+      list.tasks[taskIndex].isUpdate = false;
+      this.todoSync.updateTodoList(list.id, { tasks: this.stripTodoUiFlags(list.tasks) });
     }
 
     if (this.listType === 'expense') {
-      this.expenseMasterList[listIndex].expenses[taskIndex].expense =
-        updateTodoOrExpense;
-      this.expenseMasterList[listIndex].expenses[taskIndex].expenseAmount =
-        updateExpenseAmount!;
-      this.expenseMasterList[listIndex].expenses[taskIndex].isUpdate = false;
-      this.saveToLocalStorage('expense');
+      const list = this.expenseMasterList[listIndex] as any;
+      list.expenses[taskIndex].expense = updateTodoOrExpense;
+      list.expenses[taskIndex].expenseAmount = updateExpenseAmount!;
+      list.expenses[taskIndex].isUpdate = false;
+      this.expenseSync.updateExpenseList(list.id, { expenses: this.stripExpenseUiFlags(list.expenses) });
     }
   }
 
   markAsDone(listIndex: number, taskIndex: number) {
     if (this.listType === 'todo') {
-      this.todoMasterList[listIndex].tasks[taskIndex].done =
-        !this.todoMasterList[listIndex].tasks[taskIndex].done;
-
-      this.saveToLocalStorage('todo');
+      const list = this.todoMasterList[listIndex] as any;
+      list.tasks[taskIndex].done = !list.tasks[taskIndex].done;
+      this.todoSync.updateTodoList(list.id, { tasks: list.tasks });
     }
 
     if (this.listType === 'expense') {
-      this.expenseMasterList[listIndex].expenses[taskIndex].done =
-        !this.expenseMasterList[listIndex].expenses[taskIndex].done;
-      this.saveToLocalStorage('expense');
+      const list = this.expenseMasterList[listIndex] as any;
+      list.expenses[taskIndex].done = !list.expenses[taskIndex].done;
+      this.expenseSync.updateExpenseList(list.id, { expenses: list.expenses });
     }
   }
 
   deleteTodo(listIndex: number, itemIndex: number) {
     if (this.listType === 'todo') {
-      this.todoMasterList[listIndex].tasks[itemIndex].getConfirmation = false;
-      const deletedTask = this.todoMasterList[listIndex].tasks[itemIndex].todo;
-      this.todoMasterList[listIndex].tasks.splice(itemIndex, 1);
+      const list = this.todoMasterList[listIndex] as any;
+      const deletedTask = list.tasks[itemIndex].todo;
+      list.tasks.splice(itemIndex, 1);
       this.deleteSuccess = true;
-
       this.errorStatus = true;
-      this.errorMsg = `${deletedTask} has been deleted successfully from ${this.todoMasterList[listIndex].title} list!`;
-      setTimeout(() => {
-        this.errorStatus = false;
-        this.errorMsg = '';
-        this.deleteSuccess = false;
-      }, 4000);
-      this.saveToLocalStorage('todo');
+      this.errorMsg = `${deletedTask} has been deleted successfully from ${list.title} list!`;
+      setTimeout(() => { this.errorStatus = false; this.errorMsg = ''; this.deleteSuccess = false; }, 4000);
+      this.todoSync.updateTodoList(list.id, { tasks: this.stripTodoUiFlags(list.tasks) });
     }
 
     if (this.listType === 'expense') {
-      this.expenseMasterList[listIndex].expenses[itemIndex].getConfirmation =
-        false;
-      const deletedExpense =
-        this.expenseMasterList[listIndex].expenses[itemIndex].expense;
-      this.expenseMasterList[listIndex].expenses.splice(itemIndex, 1);
+      const list = this.expenseMasterList[listIndex] as any;
+      const deletedExpense = list.expenses[itemIndex].expense;
+      list.expenses.splice(itemIndex, 1);
       this.deleteSuccess = true;
-
       this.errorStatus = true;
-      this.errorMsg = `${deletedExpense} has been deleted successfully from ${this.expenseMasterList[listIndex].title} list!`;
-      setTimeout(() => {
-        this.errorStatus = false;
-        this.errorMsg = '';
-        this.deleteSuccess = false;
-      }, 4000);
-      this.saveToLocalStorage('expense');
+      this.errorMsg = `${deletedExpense} has been deleted successfully from ${list.title} list!`;
+      setTimeout(() => { this.errorStatus = false; this.errorMsg = ''; this.deleteSuccess = false; }, 4000);
+      this.expenseSync.updateExpenseList(list.id, { expenses: this.stripExpenseUiFlags(list.expenses) });
     }
   }
 
   deleteList(listIndex: number) {
     if (this.listType === 'todo') {
-      this.todoMasterList[listIndex].getConfirmation =
-        !this.todoMasterList[listIndex].getConfirmation;
-      const deletedList = this.todoMasterList[listIndex].title;
-      this.todoMasterList.splice(listIndex, 1);
+      const list = this.todoMasterList[listIndex] as any;
+      const deletedList = list.title;
       this.deleteSuccess = true;
-
       this.errorStatus = true;
       this.errorMsg = `${deletedList} has been deleted successfully!`;
-      setTimeout(() => {
-        this.errorStatus = false;
-        this.errorMsg = '';
-        this.deleteSuccess = false;
-      }, 4000);
-      this.todoTitles.splice(listIndex, 1);
-      this.saveToLocalStorage();
+      setTimeout(() => { this.errorStatus = false; this.errorMsg = ''; this.deleteSuccess = false; }, 4000);
+      this.todoSync.deleteTodoList(list.id);
     }
-    if (this.listType === 'expense') {
-      this.expenseMasterList[listIndex].getConfirmation =
-        !this.expenseMasterList[listIndex].getConfirmation;
-      const deletedList = this.expenseMasterList[listIndex].title;
-      this.expenseMasterList.splice(listIndex, 1);
-      this.expenseTitles.splice(listIndex, 1);
-      this.deleteSuccess = true;
 
+    if (this.listType === 'expense') {
+      const list = this.expenseMasterList[listIndex] as any;
+      const deletedList = list.title;
+      this.deleteSuccess = true;
       this.errorStatus = true;
       this.errorMsg = `${deletedList} has been deleted successfully!`;
-      setTimeout(() => {
-        this.errorStatus = false;
-        this.errorMsg = '';
-        this.deleteSuccess = false;
-      }, 4000);
-      this.saveToLocalStorage('expense');
+      setTimeout(() => { this.errorStatus = false; this.errorMsg = ''; this.deleteSuccess = false; }, 4000);
+      this.expenseSync.deleteExpenseList(list.id);
     }
   }
 
   moveUp(listIndex: number, type: 'todo' | 'expense') {
+    if (listIndex === 0) return;
+
     if (type === 'todo') {
-      const [todoList] = this.todoMasterList.splice(listIndex, 1);
-      const [title] = this.todoTitles.splice(listIndex, 1);
-
-      if (listIndex > 0) {
-        this.todoMasterList.splice(listIndex - 1, 0, todoList);
-        this.todoTitles.splice(listIndex - 1, 0, title);
-      } else {
-        this.todoMasterList.splice(listIndex, 0, todoList);
-        this.todoTitles.splice(listIndex, 0, title);
-      }
+      const listA = this.todoMasterList[listIndex] as any;
+      const listB = this.todoMasterList[listIndex - 1] as any;
+      const orderA = listA.order, orderB = listB.order;
+      this.todoSync.updateTodoList(listA.id, { order: orderB });
+      this.todoSync.updateTodoList(listB.id, { order: orderA });
     } else {
-      const [expenseList] = this.expenseMasterList.splice(listIndex, 1);
-      const [title] = this.expenseTitles.splice(listIndex, 1);
-
-      if (listIndex > 0) {
-        this.expenseMasterList.splice(listIndex - 1, 0, expenseList);
-        this.expenseTitles.splice(listIndex - 1, 0, title);
-      } else {
-        this.expenseMasterList.splice(listIndex, 0, expenseList);
-        this.expenseTitles.splice(listIndex, 0, title);
-      }
+      const listA = this.expenseMasterList[listIndex] as any;
+      const listB = this.expenseMasterList[listIndex - 1] as any;
+      const orderA = listA.order, orderB = listB.order;
+      this.expenseSync.updateExpenseList(listA.id, { order: orderB });
+      this.expenseSync.updateExpenseList(listB.id, { order: orderA });
     }
-
-    this.saveToLocalStorage();
   }
 
   moveDown(listIndex: number, type: 'todo' | 'expense') {
     if (type === 'todo') {
       if (listIndex === this.todoMasterList.length - 1) return;
-
-      const [todoList] = this.todoMasterList.splice(listIndex, 1);
-      const [title] = this.todoTitles.splice(listIndex, 1);
-
-      this.todoMasterList.splice(listIndex + 1, 0, todoList);
-      this.todoTitles.splice(listIndex + 1, 0, title);
+      const listA = this.todoMasterList[listIndex] as any;
+      const listB = this.todoMasterList[listIndex + 1] as any;
+      const orderA = listA.order, orderB = listB.order;
+      this.todoSync.updateTodoList(listA.id, { order: orderB });
+      this.todoSync.updateTodoList(listB.id, { order: orderA });
     } else {
       if (listIndex === this.expenseMasterList.length - 1) return;
-
-      const [expenseList] = this.expenseMasterList.splice(listIndex, 1);
-      const [title] = this.expenseTitles.splice(listIndex, 1);
-
-      this.expenseMasterList.splice(listIndex + 1, 0, expenseList);
-      this.expenseTitles.splice(listIndex + 1, 0, title);
+      const listA = this.expenseMasterList[listIndex] as any;
+      const listB = this.expenseMasterList[listIndex + 1] as any;
+      const orderA = listA.order, orderB = listB.order;
+      this.expenseSync.updateExpenseList(listA.id, { order: orderB });
+      this.expenseSync.updateExpenseList(listB.id, { order: orderA });
     }
-
-    this.saveToLocalStorage();
   }
 
   date(date: Date) {
@@ -489,23 +404,73 @@ export class CreateNewTodoComponent implements OnInit {
     return totalSaving;
   }
 
-  saveToLocalStorage(type?: string) {
-    if (this.isBrowser()) {
-      if (type === 'todo' && this.todoMasterList.length > 0) {
-        localStorage.setItem(
-          'todoMasterList',
-          JSON.stringify(this.todoMasterList),
-        );
-      } else if (type === 'expense' && this.expenseMasterList.length > 0) {
-        localStorage.setItem(
-          'expenseMasterList',
-          JSON.stringify(this.expenseMasterList),
-        );
-      }
-    }
+  private stripTodoUiFlags(items: any[]): TodoItemDoc[] {
+    return items.map(item => ({
+      todo: item.todo,
+      pri: item.pri,
+      done: item.done,
+    }));
+  }
+
+  private stripExpenseUiFlags(items: any[]): ExpenseItemDoc[] {
+    return items.map(item => ({
+      expense: item.expense,
+      expenseAmount: item.expenseAmount,
+      date: item.date,
+      done: item.done,
+    }));
   }
 
   isBrowser(): boolean {
     return typeof window !== 'undefined' && !!window.localStorage;
+  }
+
+  private async migrateLocalDataIfNeeded() {
+    if (localStorage.getItem('migratedToFirestore')) return;
+
+    const storedTodo = localStorage.getItem('todoMasterList');
+    if (storedTodo) {
+      const localLists: TodoList[] = JSON.parse(storedTodo);
+      for (let i = 0; i < localLists.length; i++) {
+        const l = localLists[i];
+        await this.todoSync.addTodoList({
+          title: l.title,
+          date: new Date(l.date).getTime(),
+          isTitle: l.isTitle,
+          tasks: l.tasks.map(t => ({ todo: t.todo, pri: t.pri, done: t.done })),
+          order: i,
+          updatedAt: Date.now(),
+        });
+      }
+    }
+
+    const storedExpense = localStorage.getItem('expenseMasterList');
+    if (storedExpense) {
+      const localLists: ExpenseList[] = JSON.parse(storedExpense);
+      for (let i = 0; i < localLists.length; i++) {
+        const l = localLists[i];
+        await this.expenseSync.addExpenseList({
+          title: l.title,
+          date: new Date(l.date).getTime(),
+          isTitle: l.isTitle,
+          totalExpense: l.totalExpense,
+          maxExpenseAmount: l.maxExpenseAmount,
+          maxExpenseEditable: l.maxExpenseEditable,
+          expenses: l.expenses.map(e => ({
+            expense: e.expense, expenseAmount: e.expenseAmount,
+            date: e.date ?? Date.now(), done: e.done,
+          })),
+          order: i,
+          updatedAt: Date.now(),
+        });
+      }
+    }
+
+    localStorage.setItem('migratedToFirestore', 'true');
+  }
+
+  ngOnDestroy() {
+    window.removeEventListener('online', this.onlineHandler);
+    window.removeEventListener('offline', this.offlineHandler);
   }
 }
