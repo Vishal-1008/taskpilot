@@ -3,9 +3,7 @@ import { AuthService } from '../../services/auth.service';
 
 @Component({
     selector: 'app-login',
-    imports: [],
-    templateUrl: './login.component.html',
-    styleUrl: './login.component.css'
+    templateUrl: './login.component.html'
 })
 export class LoginComponent {
   private authService = inject(AuthService);

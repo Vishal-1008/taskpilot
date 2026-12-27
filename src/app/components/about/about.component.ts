@@ -1,11 +1,8 @@
 import { Component } from '@angular/core';
-import { AppComponent } from "../../app.component";
 
 @Component({
     selector: 'app-about',
-    imports: [AppComponent],
-    templateUrl: './about.component.html',
-    styleUrl: './about.component.css'
+    templateUrl: './about.component.html'
 })
 export class AboutComponent {
 }

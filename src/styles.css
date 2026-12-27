@@ -45,11 +45,7 @@
    * Remove a component from this list when you convert it, and delete the
    * whole block once the list is empty.
    */
-  app-about,
-  app-contact,
-  app-login,
   app-create-new-todo,
-  app-page-not-found,
   .p-datepicker-panel {
     line-height: normal;
 
