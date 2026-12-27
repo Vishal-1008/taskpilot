@@ -53,4 +53,18 @@ describe('TodoListComponent', () => {
     component.deleteTask(0);
     expect(update).toHaveBeenCalledOnceWith('work', { tasks: [] });
   });
+
+  it('allows editing one task at a time, also after the edited task is deleted', () => {
+    type('call bank', 'Low');
+    fixture.detectChanges();
+    const editButtons = () => [...fixture.nativeElement.querySelectorAll('[title="edit todo"]')] as HTMLButtonElement[];
+
+    editButtons()[0].click();
+    fixture.detectChanges();
+    expect(editButtons().map(button => button.disabled)).toEqual([true]);
+
+    component.deleteTask(0);
+    fixture.detectChanges();
+    expect(editButtons().map(button => button.disabled)).toEqual([false]);
+  });
 });

@@ -42,6 +42,11 @@ export class ExpenseListComponent {
   @Output() moveUp = new EventEmitter<void>();
   @Output() moveDown = new EventEmitter<void>();
 
+  /** Only one expense can be edited at a time */
+  get disableOtherEdit() {
+    return this.list.expenses.some(expense => expense.isUpdate);
+  }
+
   /** Expenses ticked as done are savings */
   get totalExpense() {
     return this.sum(this.list.expenses.filter(e => !e.done));

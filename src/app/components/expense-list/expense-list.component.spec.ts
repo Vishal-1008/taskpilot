@@ -77,4 +77,16 @@ describe('ExpenseListComponent', () => {
     component.resetMaxExpense();
     expect(update).toHaveBeenCalledWith('trip', { maxExpenseAmount: 'Set max. amount', maxExpenseEditable: false });
   });
+
+  it('allows editing one expense at a time, also after the edited expense is deleted', () => {
+    const editButtons = () => [...fixture.nativeElement.querySelectorAll('[title="edit expense"]')] as HTMLButtonElement[];
+
+    editButtons()[0].click();
+    fixture.detectChanges();
+    expect(editButtons().map(button => button.disabled)).toEqual([true]);
+
+    component.deleteExpense(0);
+    fixture.detectChanges();
+    expect(editButtons().map(button => button.disabled)).toEqual([false]);
+  });
 });

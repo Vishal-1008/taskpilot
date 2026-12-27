@@ -6,7 +6,7 @@ import { NavComponent } from './components/nav/nav.component';
 
 @Component({
     selector: 'app-root',
-    imports: [RouterOutlet, FormsModule, RouterLink, NavComponent],
+    imports: [RouterOutlet, FormsModule, NavComponent],
     templateUrl: './app.component.html',
     styleUrl: './app.component.css'
 })

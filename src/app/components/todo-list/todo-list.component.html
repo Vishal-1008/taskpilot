@@ -54,7 +54,7 @@
               <svg lucideSave class="size-4"></svg>
             </button>
           } @else {
-            <button type="button" title="edit todo" class="icon-btn" [disabled]="task.done"
+            <button type="button" title="edit todo" class="icon-btn" [disabled]="task.done || disableOtherEdit"
               (click)="task.isUpdate = true">
               <svg lucidePencil class="size-4"></svg>
             </button>
