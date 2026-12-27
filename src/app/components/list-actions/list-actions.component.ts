@@ -1,11 +1,11 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { LucideArrowDown, LucideArrowUp, LucideTrash } from '@lucide/angular';
+import { LucideArrowDownWideNarrow, LucideArrowUpWideNarrow, LucideTrash } from '@lucide/angular';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
 
 /** Move up, move down and delete buttons of a list */
 @Component({
     selector: 'app-list-actions',
-    imports: [ConfirmDialogComponent, LucideArrowDown, LucideArrowUp, LucideTrash],
+    imports: [ConfirmDialogComponent, LucideArrowDownWideNarrow, LucideArrowUpWideNarrow, LucideTrash],
     templateUrl: './list-actions.component.html',
     host: { class: 'flex shrink-0 gap-1' }
 })

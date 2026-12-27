@@ -63,11 +63,11 @@
   }
 
   .btn-light {
-    @apply shrink-0 rounded-xl bg-white px-2 text-xs font-semibold text-surface-border transition hover:bg-brand hover:text-white sm:px-3;
+    @apply shrink-0 rounded-xl bg-white px-2 text-sm font-semibold text-surface-border transition hover:bg-brand hover:text-white sm:px-3;
   }
 
   .icon-btn {
-    @apply grid size-7 place-content-center rounded-md text-muted transition enabled:hover:bg-surface-hover enabled:hover:text-white disabled:cursor-default disabled:opacity-40;
+    @apply grid size-7 place-content-center rounded-md text-white transition enabled:hover:bg-surface-hover enabled:hover:text-white disabled:cursor-default disabled:opacity-40;
   }
 
   /* One todo or expense */
