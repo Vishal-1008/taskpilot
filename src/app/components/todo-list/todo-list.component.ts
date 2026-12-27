@@ -37,6 +37,11 @@ export class TodoListComponent {
   @Output() moveUp = new EventEmitter<void>();
   @Output() moveDown = new EventEmitter<void>();
 
+  /** Only one todo can be edited at a time */
+  get disableOtherEdit() {
+    return this.list.tasks.some(task => task.isUpdate);
+  }
+
   readonly priorityColors: Record<string, string> = {
     High: 'bg-brand-danger',
     Medium: 'bg-brand',

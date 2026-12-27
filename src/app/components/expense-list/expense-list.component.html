@@ -89,7 +89,7 @@
                 <svg lucideSave class="size-4"></svg>
               </button>
             } @else {
-              <button type="button" title="edit expense" class="icon-btn" (click)="item.isUpdate = true">
+              <button type="button" title="edit expense" class="icon-btn" (click)="item.isUpdate = true" [disabled]="disableOtherEdit">
                 <svg lucidePencil class="size-4"></svg>
               </button>
             }
@@ -109,7 +109,7 @@
       }
     </ul>
 
-    <div class="mt-5 flex flex-col gap-2 rounded-xl border border-surface-border px-4 py-3 text-sm font-semibold sm:w-2/3">
+    <div class="w-full mt-5 flex flex-col gap-2 rounded-xl border border-surface-border px-4 py-3 text-sm font-semibold">
       <p class="flex justify-between gap-3 text-brand-danger">
         Expense: <span>₹{{ totalExpense | number:'1.0-0':'en-IN' }}</span>
       </p>

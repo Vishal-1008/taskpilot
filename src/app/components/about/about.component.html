@@ -1,61 +1,158 @@
 <section class="min-h-dvh w-full bg-surface px-5 pt-24 pb-20 text-sm text-muted-light md:px-[10%]">
-  <h1 class="text-lg font-bold tracking-wider text-brand-accent uppercase md:text-xl">About Todo &amp; Expense Tracker</h1>
+  <h1 class="text-lg font-bold tracking-wider text-brand-accent uppercase md:text-xl">About Taskpilot</h1>
+  <nav aria-label="About" class="mt-5 mb-6 flex gap-6 border-b border-surface-hover font-semibold">
+    @for (item of tabs; track item.id) {
+      <a routerLink="/about" [queryParams]="{ tab: item.id }" [attr.aria-current]="tab() === item.id ? 'page' : null"
+        class="-mb-px border-b-2 px-1 py-2 transition"
+        [class]="tab() === item.id ? 'border-brand text-brand' : 'border-transparent text-muted hover:text-white'">{{ item.label }}</a>
+    }
+  </nav>
 
-  <div class="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-2">
-    <article class="border-t border-surface-hover pt-5">
-      <h2 class="text-base font-semibold text-brand-accent">Todo Management</h2>
-      <p class="my-2">
-        A structured task management system designed to help users plan,
-        prioritize, and track daily activities efficiently. The Todo module
-        focuses on simplicity, speed, and a distraction-free experience.
-      </p>
-      <ul class="space-y-2 *:before:mr-1 *:before:text-brand-accent *:before:content-['>']">
-        <li><strong class="font-semibold">Create &amp; Organize:</strong> Add and manage tasks seamlessly.</li>
-        <li><strong class="font-semibold">Real-time Editing:</strong> Update tasks instantly as plans evolve.</li>
-        <li><strong class="font-semibold">Task Lifecycle Control:</strong> Modify or remove tasks with full control.</li>
-        <li><strong class="font-semibold">Local Data Persistence:</strong> Tasks remain saved even after page refresh.</li>
-      </ul>
-    </article>
+  @if (tab() === 'features') {
+    <p class="max-w-3xl">
+      Taskpilot keeps your todos and your spending in one place. Make a list for anything, like a work day, a trip or
+      the monthly bills, and open it on any device you sign in on.
+    </p>
 
-    <article class="border-t border-surface-hover pt-5">
-      <h2 class="text-base font-semibold text-brand">Expense Tracking</h2>
-      <p class="my-2">
-        A budget monitoring system that enables users to record expenses,
-        track total spending, and maintain financial awareness. Designed to
-        promote disciplined spending through clear visual feedback and limit
-        monitoring.
-      </p>
-      <ul class="space-y-2 *:before:mr-1 *:before:text-brand *:before:content-['>']">
-        <li><strong class="font-semibold">Expense Recording:</strong> Log expenses with accurate amount tracking.</li>
-        <li><strong class="font-semibold">Automatic Calculations:</strong> Real-time total expense computation.</li>
-        <li><strong class="font-semibold">Budget Limit Setting:</strong> Define maximum spending thresholds.</li>
-        <li><strong class="font-semibold">Exceed Alerts:</strong> Instant warnings when spending crosses limits.</li>
-      </ul>
-    </article>
+    <div class="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-2">
+      <details open class="group border-t border-surface-hover pt-5">
+        <summary class="flex cursor-pointer items-center justify-between gap-3 group-open:mb-2 [&::-webkit-details-marker]:hidden">
+          <h2 class="flex items-center gap-2 text-base font-semibold text-brand-accent">
+            <svg lucideListTodo class="size-5 shrink-0"></svg>
+            Todos
+          </h2>
+          <svg lucideChevronDown class="size-5 shrink-0 text-muted transition group-open:rotate-180"></svg>
+        </summary>
+        <p class="mb-2">
+          Plan your work in separate lists and see what matters most.
+        </p>
+        <ul class="space-y-2 *:before:mr-1 *:before:text-brand-accent *:before:content-['>']">
+          <li><strong class="font-semibold">Lists with a date:</strong> Give each list a title and pick its date.</li>
+          <li><strong class="font-semibold">Priorities:</strong> Mark every task as High, Medium or Low, each with its own colour.</li>
+          <li><strong class="font-semibold">Progress:</strong> Tick a task when it's finished and it gets a Done tag.</li>
+          <li><strong class="font-semibold">Quick edits:</strong> Change the text of a task right in the list.</li>
+        </ul>
+      </details>
 
-    <article class="border-t border-surface-hover pt-5">
-      <h2 class="mb-2 text-base font-semibold text-muted">Key Benefits</h2>
-      <ul class="space-y-2 *:before:mr-1 *:before:text-muted *:before:content-['>']">
-        <li>Improves daily productivity and planning.</li>
-        <li>Minimal and responsive user interface.</li>
-        <li>Optimized for both desktop and mobile devices.</li>
-        <li>Lightweight and fast performance.</li>
-      </ul>
-    </article>
+      <details open class="group border-t border-surface-hover pt-5">
+        <summary class="flex cursor-pointer items-center justify-between gap-3 group-open:mb-2 [&::-webkit-details-marker]:hidden">
+          <h2 class="flex items-center gap-2 text-base font-semibold text-brand">
+            <svg lucideWallet class="size-5 shrink-0"></svg>
+            Expenses
+          </h2>
+          <svg lucideChevronDown class="size-5 shrink-0 text-muted transition group-open:rotate-180"></svg>
+        </summary>
+        <p class="mb-2">
+          Write down what you spend and let Taskpilot do the maths.
+        </p>
+        <ul class="space-y-2 *:before:mr-1 *:before:text-brand *:before:content-['>']">
+          <li><strong class="font-semibold">Automatic totals:</strong> The total updates with every expense you add, edit or delete.</li>
+          <li><strong class="font-semibold">Spending limit:</strong> Set a maximum for a list and get a warning once you go over it.</li>
+          <li><strong class="font-semibold">Savings:</strong> Tick an entry to count it as a saving instead of an expense.</li>
+          <li><strong class="font-semibold">Dates added for you:</strong> Each expense is saved with the day you added it.</li>
+        </ul>
+      </details>
 
-    <article class="border-t border-surface-hover pt-5">
-      <h2 class="mb-2 text-base font-semibold text-muted">Technical Highlights</h2>
-      <ul class="space-y-2 *:before:mr-1 *:before:text-muted *:before:content-['>']">
-        <li>Built with Angular &amp; TypeScript.</li>
-        <li>Component-based scalable architecture.</li>
-        <li>State-driven UI updates.</li>
-        <li>LocalStorage-based data persistence.</li>
-      </ul>
-    </article>
-  </div>
+      <details open class="group border-t border-surface-hover pt-5">
+        <summary class="flex cursor-pointer items-center justify-between gap-3 group-open:mb-2 [&::-webkit-details-marker]:hidden">
+          <h2 class="flex items-center gap-2 text-base font-semibold text-brand-accent">
+            <svg lucideCloud class="size-5 shrink-0"></svg>
+            Your data
+          </h2>
+          <svg lucideChevronDown class="size-5 shrink-0 text-muted transition group-open:rotate-180"></svg>
+        </summary>
+        <p class="mb-2">
+          Sign in with Google and your lists are saved to your account.
+        </p>
+        <ul class="space-y-2 *:before:mr-1 *:before:text-brand-accent *:before:content-['>']">
+          <li><strong class="font-semibold">Synced live:</strong> A change on one device shows up on your others.</li>
+          <li><strong class="font-semibold">Works offline:</strong> If the connection drops, keep going. Your changes sync when you're back online.</li>
+          <li><strong class="font-semibold">Private:</strong> Your lists belong to your account, and other users can't see them.</li>
+        </ul>
+      </details>
+
+      <details open class="group border-t border-surface-hover pt-5">
+        <summary class="flex cursor-pointer items-center justify-between gap-3 group-open:mb-2 [&::-webkit-details-marker]:hidden">
+          <h2 class="flex items-center gap-2 text-base font-semibold text-brand">
+            <svg lucideSlidersHorizontal class="size-5 shrink-0"></svg>
+            Easy to use
+          </h2>
+          <svg lucideChevronDown class="size-5 shrink-0 text-muted transition group-open:rotate-180"></svg>
+        </summary>
+        <p class="mb-2">
+          Small things that keep your lists tidy.
+        </p>
+        <ul class="space-y-2 *:before:mr-1 *:before:text-brand *:before:content-['>']">
+          <li><strong class="font-semibold">Your order:</strong> Move the most important lists to the top.</li>
+          <li><strong class="font-semibold">Safe deletes:</strong> Taskpilot asks before it deletes anything.</li>
+          <li><strong class="font-semibold">Any screen:</strong> The layout adapts to phones, tablets and desktops.</li>
+          <li><strong class="font-semibold">Feedback:</strong> Send an idea or report a problem from the Todos and Expenses pages.</li>
+        </ul>
+      </details>
+    </div>
+  } @else {
+    <p class="max-w-3xl">For developers: what Taskpilot is built with, how it works and where to find things in the code.</p>
+
+    <div class="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-2">
+      <details open class="group border-t border-surface-hover pt-5">
+        <summary class="flex cursor-pointer items-center justify-between gap-3 group-open:mb-2 [&::-webkit-details-marker]:hidden">
+          <h2 class="flex items-center gap-2 text-base font-semibold text-brand-accent">
+            <svg lucideLayers class="size-5 shrink-0"></svg>
+            What is used for what
+          </h2>
+          <svg lucideChevronDown class="size-5 shrink-0 text-muted transition group-open:rotate-180"></svg>
+        </summary>
+        <ng-container *ngTemplateOutlet="entries; context: { $implicit: techStack, code: false }" />
+      </details>
+
+      <details open class="group border-t border-surface-hover pt-5">
+        <summary class="flex cursor-pointer items-center justify-between gap-3 group-open:mb-2 [&::-webkit-details-marker]:hidden">
+          <h2 class="flex items-center gap-2 text-base font-semibold text-brand">
+            <svg lucideWorkflow class="size-5 shrink-0"></svg>
+            How it works
+          </h2>
+          <svg lucideChevronDown class="size-5 shrink-0 text-muted transition group-open:rotate-180"></svg>
+        </summary>
+        <ng-container *ngTemplateOutlet="entries; context: { $implicit: howItWorks, code: false }" />
+      </details>
+
+      <details open class="group border-t border-surface-hover pt-5">
+        <summary class="flex cursor-pointer items-center justify-between gap-3 group-open:mb-2 [&::-webkit-details-marker]:hidden">
+          <h2 class="flex items-center gap-2 text-base font-semibold text-brand-accent">
+            <svg lucideFolderTree class="size-5 shrink-0"></svg>
+            Project structure
+          </h2>
+          <svg lucideChevronDown class="size-5 shrink-0 text-muted transition group-open:rotate-180"></svg>
+        </summary>
+        <ng-container *ngTemplateOutlet="entries; context: { $implicit: projectStructure, code: true }" />
+      </details>
+
+      <details open class="group border-t border-surface-hover pt-5">
+        <summary class="flex cursor-pointer items-center justify-between gap-3 group-open:mb-2 [&::-webkit-details-marker]:hidden">
+          <h2 class="flex items-center gap-2 text-base font-semibold text-brand">
+            <svg lucideDatabase class="size-5 shrink-0"></svg>
+            Data in Firestore
+          </h2>
+          <svg lucideChevronDown class="size-5 shrink-0 text-muted transition group-open:rotate-180"></svg>
+        </summary>
+        <ng-container *ngTemplateOutlet="entries; context: { $implicit: dataModel, code: true }" />
+      </details>
+    </div>
+  }
+
+  <ng-template #entries let-entries let-code="code">
+    <dl class="space-y-3">
+      @for (entry of entries; track entry.name) {
+        <div>
+          <dt class="wrap-anywhere" [class]="code ? 'font-mono text-xs text-white' : 'font-semibold'">{{ entry.name }}</dt>
+          <dd class="text-muted">{{ entry.text }}</dd>
+        </div>
+      }
+    </dl>
+  </ng-template>
 
   <footer
-    class="fixed bottom-0 left-0 flex w-full items-center justify-center border-t border-surface-border px-3 py-3 text-xs text-muted backdrop-blur-2xl md:py-5">
+    class="fixed bottom-0 left-0 flex w-full items-center justify-center border-t border-surface-border px-3 py-3 text-xs text-muted backdrop-blur-[50px] md:py-5">
     <p class="group relative">
       Built with passion by
       <a href="https://vishal-two.vercel.app" target="_blank"
