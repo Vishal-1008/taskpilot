@@ -37,6 +37,7 @@
     "@angular-devkit/build-angular": "^21.2.34",
     "@angular/cli": "^21.2.34",
     "@angular/compiler-cli": "^21.2.28",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/express": "^4.17.17",
     "@types/jasmine": "~5.1.15",
     "@types/node": "^24.19.5",
@@ -46,6 +47,8 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
     "typescript": "~5.9.3"
   },
   "description": "This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.15.",

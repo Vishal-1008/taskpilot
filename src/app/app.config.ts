@@ -32,8 +32,8 @@ export const appConfig: ApplicationConfig = {
         preset: Lara,
         options: {
           darkModeSelector: '.app-dark',
-          // Keeps PrimeNG below the app's own styles
-          cssLayer: { name: 'primeng', order: 'primeng' },
+          // Same layer order as styles.css: above Tailwind's reset, below its utilities
+          cssLayer: { name: 'primeng', order: 'theme, base, primeng, components, utilities' },
         },
       },
     }),

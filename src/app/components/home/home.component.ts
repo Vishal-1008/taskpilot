@@ -1,14 +1,9 @@
-
-import { Component} from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
-import { AboutComponent } from "../about/about.component";
+import { Component } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
     selector: 'app-home',
-    imports: [RouterLinkActive, RouterLink, AboutComponent],
-    templateUrl: './home.component.html',
-    styleUrl: './home.component.css'
+    templateUrl: './home.component.html'
 })
 export class HomeComponent {
   constructor(private authService: AuthService) {}

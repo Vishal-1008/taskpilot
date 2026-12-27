@@ -1,3 +1,11 @@
+/* Clear PrimeNG's default spacing; the rules below set their own */
+::ng-deep :where(.p-datepicker, .p-datepicker-panel, .p-datepicker *, .p-datepicker-panel *) {
+  margin: 0;
+  padding: 0;
+  font-family: Poppins;
+  overflow-x: hidden;
+}
+
 /* Change popup background and text */
 ::ng-deep .p-datepicker-panel {
   background-color: #ffffff;
