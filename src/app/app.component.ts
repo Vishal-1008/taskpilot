@@ -5,11 +5,10 @@ import { RouterLink, RouterOutlet } from '@angular/router';
 import { NavComponent } from './components/nav/nav.component';
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [CommonModule, RouterOutlet, FormsModule,RouterLink,NavComponent],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+    selector: 'app-root',
+    imports: [CommonModule, RouterOutlet, FormsModule, RouterLink, NavComponent],
+    templateUrl: './app.component.html',
+    styleUrl: './app.component.css'
 })
 export class AppComponent {
   

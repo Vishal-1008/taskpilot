@@ -5,11 +5,10 @@ import { AboutComponent } from "../about/about.component";
 import { AuthService } from '../../services/auth.service';
 
 @Component({
-  selector: 'app-home',
-  standalone: true,
-  imports: [CommonModule, RouterLinkActive, RouterLink, AboutComponent],
-  templateUrl: './home.component.html',
-  styleUrl: './home.component.css',
+    selector: 'app-home',
+    imports: [CommonModule, RouterLinkActive, RouterLink, AboutComponent],
+    templateUrl: './home.component.html',
+    styleUrl: './home.component.css'
 })
 export class HomeComponent {
   constructor(private authService: AuthService) {}

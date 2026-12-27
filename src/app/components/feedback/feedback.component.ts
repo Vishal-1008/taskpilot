@@ -4,11 +4,10 @@ import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 
 @Component({
-  selector: 'app-feedback',
-  standalone: true,
-  imports: [CommonModule, FormsModule],
-  templateUrl: './feedback.component.html',
-  styleUrl: './feedback.component.css',
+    selector: 'app-feedback',
+    imports: [CommonModule, FormsModule],
+    templateUrl: './feedback.component.html',
+    styleUrl: './feedback.component.css'
 })
 export class FeedbackComponent {
   @ViewChild('feedbackDescription')

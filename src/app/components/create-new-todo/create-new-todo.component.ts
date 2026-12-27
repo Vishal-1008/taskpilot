@@ -52,17 +52,16 @@ interface ExpenseList {
 }
 
 @Component({
-  selector: 'app-create-new-todo',
-  standalone: true,
-  imports: [
-    CommonModule,
-    RecentComponent,
-    FeedbackComponent,
-    DatePickerComponent,
-    FormsModule,
-  ],
-  templateUrl: './create-new-todo.component.html',
-  styleUrls: ['./create-new-todo.component.css'],
+    selector: 'app-create-new-todo',
+    imports: [
+        CommonModule,
+        RecentComponent,
+        FeedbackComponent,
+        DatePickerComponent,
+        FormsModule,
+    ],
+    templateUrl: './create-new-todo.component.html',
+    styleUrls: ['./create-new-todo.component.css']
 })
 export class CreateNewTodoComponent implements OnInit {
   selDate!: Date;

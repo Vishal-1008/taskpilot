@@ -3,11 +3,10 @@ import { DatePickerModule } from 'primeng/datepicker';
 import { FormsModule } from '@angular/forms';
 
 @Component({
-  selector: 'app-date-picker',
-  standalone: true,
-  imports: [DatePickerModule, FormsModule],
-  templateUrl: './date-picker.component.html',
-  styleUrls: ['./date-picker.component.css'],
+    selector: 'app-date-picker',
+    imports: [DatePickerModule, FormsModule],
+    templateUrl: './date-picker.component.html',
+    styleUrls: ['./date-picker.component.css']
 })
 export class DatePickerComponent {
   @Output() selectedDate = new EventEmitter<any>();
