@@ -42,6 +42,9 @@ export class ExpenseListComponent {
   @Output() moveUp = new EventEmitter<void>();
   @Output() moveDown = new EventEmitter<void>();
 
+  /** Asking before the max. amount is removed */
+  confirmingReset = false;
+
   /** Only one expense can be edited at a time */
   get disableOtherEdit() {
     return this.list.expenses.some(expense => expense.isUpdate);
@@ -118,8 +121,9 @@ export class ExpenseListComponent {
   }
 
   resetMaxExpense() {
+    this.confirmingReset = false;
     this.saveMaxExpense('Set max. amount', false);
-    this.notices.success(`Max. expense amount reset successfully for ${this.list.title}!`, 3000);
+    this.notices.success(`Max. amount removed from ${this.list.title}.`, 3000);
   }
 
   private saveMaxExpense(maxExpenseAmount: number | string, maxExpenseEditable: boolean) {
