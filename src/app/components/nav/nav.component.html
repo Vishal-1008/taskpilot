@@ -14,8 +14,8 @@
         <li><a routerLink="/add/todo" routerLinkActive="text-brand! underline" [routerLinkActiveOptions]="{exact:true}" class="transition-colors duration-150 hover:text-white">Todos</a></li>
         <li><a routerLink="/add/expense" routerLinkActive="text-brand! underline" [routerLinkActiveOptions]="{exact:true}" class="transition-colors duration-150 hover:text-white">Expenses</a></li>
         <li class="group relative flex h-full items-center">
-          <span class="max-w-48 truncate font-semibold text-white">Hello, {{ userName() }}</span>
-          <p class="absolute top-12 left-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-150 whitespace-nowrap pointer-events-none -translate-x-1/2 bg-white px-3 py-1 rounded-md text-xs text-surface before:absolute before:-top-1.5 before:left-1/2 before:size-3 before:-translate-x-1/2 before:rotate-45 before:rounded-tl-[3px] before:bg-white">Logged in as <span class="font-semibold">{{ email() }}</span></p>
+          <button type="button" (click)="isEmailShown = !isEmailShown; $event.stopPropagation()" class="max-w-48 truncate font-semibold text-white">Hello, {{ userName() }}</button>
+          <p [class.opacity-100]="isEmailShown" class="absolute top-12 left-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-150 whitespace-nowrap pointer-events-none -translate-x-1/2 bg-white px-3 py-1 rounded-md text-xs text-surface before:absolute before:-top-1.5 before:left-1/2 before:size-3 before:-translate-x-1/2 before:rotate-45 before:rounded-tl-[3px] before:bg-white">Logged in as <span class="font-semibold">{{ email() }}</span></p>
         </li>
         
         <li>
@@ -39,8 +39,14 @@
   <!-- Mobile -->
   <div class="flex min-w-0 items-center gap-2 md:hidden">
     @if (isUserLoggedIn) {
-      <span class="truncate font-semibold text-brand">Hello, {{ userName() }}</span>
-      <button type="button" (click)="openMobileNav()" class="grid size-10 shrink-0 place-content-center" aria-label="Menu"
+      <div class="relative flex min-w-0">
+        <button type="button" (click)="isEmailShown = !isEmailShown; $event.stopPropagation()" class="truncate py-2 font-semibold text-brand">Hello, {{ userName() }}</button>
+        <!-- The tooltip's pointer, under the name -->
+        <span [class.opacity-100]="isEmailShown" class="pointer-events-none absolute top-[calc(50%+12px)] right-6 size-3 rotate-45 rounded-tl-[3px] bg-white opacity-0 transition-opacity duration-150"></span>
+      </div>
+      <!-- Placed from the edge of the header, so a long email stays on the screen -->
+      <p [class.opacity-100]="isEmailShown" class="pointer-events-none absolute top-12 right-3 max-w-[calc(100%-1.5rem)] rounded-md bg-white px-3 py-1 text-xs wrap-anywhere text-surface opacity-0 transition-opacity duration-150">Logged in as <span class="font-semibold">{{ email() }}</span></p>
+      <button type="button" (click)="openMobileNav()" class="-mr-3 grid size-10 shrink-0 place-content-center" aria-label="Menu"
         aria-controls="mobile-menu" [attr.aria-expanded]="isMobileNav">
         @if (isMobileNav) {
           <svg lucideX class="size-5"></svg>
@@ -73,11 +79,11 @@
       </ul>
       <div class="flex gap-3 px-3 pt-3 pb-6 text-base font-semibold">
         <!-- Coming soon -->
-        <button type="button" (click)="openMobileFeedbackForm()" disabled
-          class="flex-1 cursor-default rounded-xl bg-brand py-3 opacity-50">Feedback ?</button>
+        <!-- <button type="button" (click)="openMobileFeedbackForm()" disabled
+          class="flex-1 cursor-default rounded-xl bg-brand py-3 opacity-50">Feedback ?</button> -->
         @if (isUserLoggedIn) {
           <button type="button" (click)="isLoggingOut = true; openMobileNav()"
-            class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand-danger py-3">
+            class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand-danger py-2.5">
             <svg lucideLogOut strokeWidth="3" class="size-5"></svg>
             Log Out
           </button>
