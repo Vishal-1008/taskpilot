@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { LucideArrowRight, LucideArrowUpRight, LucideSparkles } from '@lucide/angular';
+import { LucideArrowRight, LucideArrowUpRight } from '@lucide/angular';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
     selector: 'app-home',
-    imports: [LucideArrowRight, LucideArrowUpRight, LucideSparkles],
+    imports: [LucideArrowRight, LucideArrowUpRight],
     templateUrl: './home.component.html'
 })
 export class HomeComponent {

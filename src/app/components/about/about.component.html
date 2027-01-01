@@ -116,7 +116,7 @@
         <ng-container *ngTemplateOutlet="entries; context: { $implicit: howItWorks, code: false }" />
       </details>
 
-      <details open class="group border-t border-surface-hover pt-5">
+      <!-- <details open class="group border-t border-surface-hover pt-5">
         <summary class="flex cursor-pointer items-center justify-between gap-3 group-open:mb-2 [&::-webkit-details-marker]:hidden">
           <h2 class="flex items-center gap-2 text-base font-semibold text-brand-accent">
             <svg lucideFolderTree class="size-5 shrink-0"></svg>
@@ -125,11 +125,11 @@
           <svg lucideChevronDown class="size-5 shrink-0 text-muted transition group-open:rotate-180"></svg>
         </summary>
         <ng-container *ngTemplateOutlet="entries; context: { $implicit: projectStructure, code: true }" />
-      </details>
+      </details> -->
 
       <details open class="group border-t border-surface-hover pt-5">
         <summary class="flex cursor-pointer items-center justify-between gap-3 group-open:mb-2 [&::-webkit-details-marker]:hidden">
-          <h2 class="flex items-center gap-2 text-base font-semibold text-brand">
+          <h2 class="flex items-center gap-2 text-base font-semibold text-brand-accent">
             <svg lucideDatabase class="size-5 shrink-0"></svg>
             Data in Firestore
           </h2>

@@ -1,6 +1,6 @@
 import { Component, OnInit, computed, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { LucideArrowUpRight, LucideCircleCheck, LucideTriangleExclamationPoint, LucideX } from '@lucide/angular';
+import { LucideArrowUpRight, LucideCircleCheckBig, LucideTriangleExclamationPoint, LucideX } from '@lucide/angular';
 import { DatePickerComponent } from '../date-picker/date-picker.component';
 import { ExpenseListComponent } from '../expense-list/expense-list.component';
 import { FeedbackComponent } from '../feedback/feedback.component';
@@ -25,7 +25,7 @@ const MAX_LISTS = 30;
         RecentComponent,
         TodoListComponent,
         LucideArrowUpRight,
-        LucideCircleCheck,
+        LucideCircleCheckBig,
         LucideTriangleExclamationPoint,
         LucideX,
     ],

@@ -1,22 +1,25 @@
 <header
   class="fixed top-0 z-20 flex h-15 w-full items-center justify-between gap-4 px-3 text-sm text-white backdrop-blur-2xl md:px-[5%]">
-  <a routerLink="/" class="text-lg font-bold">
-    <span class="text-brand">task</span><span class="text-brand-accent">pilot.</span>
-  </a>
+  <a routerLink="/" class="flex items-end gap-1 text-base font-semibold">
+    <img src="assets/icon.svg" class="h-7 w-auto rounded-full shadow-[0_0_18px_2px] shadow-brand/60">
+    taskpilot
+  </a>  
 
   <!-- Desktop -->
   <nav class="hidden h-full md:block" aria-label="Main">
     @if (isUserLoggedIn) {
       <ul class="flex h-full items-center gap-6 lg:gap-12 text-faint-light">
-        <li><a routerLink="/" routerLinkActive="text-brand! underline" [routerLinkActiveOptions]="{exact:true}" class="transition-colors duration-150 hover:text-white">Home</a></li>
+        <!-- <li><a routerLink="/" routerLinkActive="text-brand! underline" [routerLinkActiveOptions]="{exact:true}" class="transition-colors duration-150 hover:text-white">Home</a></li> -->
         <li><a routerLink="/about" routerLinkActive="text-brand! underline" class="transition-colors duration-150 hover:text-white">About</a></li>
         <li><a routerLink="/add/todo" routerLinkActive="text-brand! underline" [routerLinkActiveOptions]="{exact:true}" class="transition-colors duration-150 hover:text-white">Todos</a></li>
         <li><a routerLink="/add/expense" routerLinkActive="text-brand! underline" [routerLinkActiveOptions]="{exact:true}" class="transition-colors duration-150 hover:text-white">Expenses</a></li>
         <li class="group relative flex h-full items-center">
-          <span class="max-w-48 truncate font-semibold text-white">Hello, {{ getLoggedInUserData }}</span>
+          <span class="max-w-48 truncate font-semibold text-white">Hello, {{ userName() }}</span>
+          <p class="absolute top-12 left-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-150 whitespace-nowrap pointer-events-none -translate-x-1/2 bg-white px-3 py-1 rounded-md text-xs text-surface before:absolute before:-top-1.5 before:left-1/2 before:size-3 before:-translate-x-1/2 before:rotate-45 before:rounded-tl-[3px] before:bg-white">Logged in as <span class="font-semibold">{{ email() }}</span></p>
         </li>
+        
         <li>
-          <button type="button" (click)="logout()" class="flex items-center gap-1.5 rounded-lg bg-brand p-2 font-semibold text-surface transition-colors duration-150 hover:text-white">
+          <button type="button" (click)="isLoggingOut = true;" class="flex items-center gap-1.5 rounded-lg bg-brand p-2 font-semibold text-surface transition-colors duration-150 hover:text-white">
             <svg lucideLogOut strokeWidth="3" class="size-4"></svg>
             Log Out
           </button>
@@ -25,7 +28,7 @@
     } @else {
       <div class="flex h-full items-center">
         <button type="button" (click)="signInWithGoogle()"
-          class="flex items-center gap-1.5 rounded-lg bg-brand p-2 font-semibold text-surface hover:text-white">
+          class="flex items-center gap-1.5 rounded-lg bg-brand p-2 font-semibold text-surface  transition-colors duration-150 hover:text-white">
           <svg lucideLogIn strokeWidth="3" class="size-4"></svg>
           Log In
         </button>
@@ -36,7 +39,7 @@
   <!-- Mobile -->
   <div class="flex min-w-0 items-center gap-2 md:hidden">
     @if (isUserLoggedIn) {
-      <span class="truncate font-semibold text-brand">Hello, {{ getLoggedInUserData }}</span>
+      <span class="truncate font-semibold text-brand">Hello, {{ userName() }}</span>
       <button type="button" (click)="openMobileNav()" class="grid size-10 shrink-0 place-content-center" aria-label="Menu"
         aria-controls="mobile-menu" [attr.aria-expanded]="isMobileNav">
         @if (isMobileNav) {
@@ -73,7 +76,7 @@
         <button type="button" (click)="openMobileFeedbackForm()" disabled
           class="flex-1 cursor-default rounded-xl bg-brand py-3 opacity-50">Feedback ?</button>
         @if (isUserLoggedIn) {
-          <button type="button" (click)="logout(); openMobileNav()"
+          <button type="button" (click)="isLoggingOut = true; openMobileNav()"
             class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand-danger py-3">
             <svg lucideLogOut strokeWidth="3" class="size-5"></svg>
             Log Out
@@ -83,4 +86,9 @@
       <!-- <app-feedback [showMobileFeedbackForm]="showMobileFeedbackForm"></app-feedback> -->
     </div>
   </nav>
+
+  <!-- Outside both menus, because each one is hidden on the other screen size -->
+  @if (isLoggingOut) {
+    <app-confirm-dialog heading="Log out?" action="Log Out" (cancelled)="isLoggingOut = false" (confirmed)="logout()">You can log back in anytime.</app-confirm-dialog>
+  }
 </header>

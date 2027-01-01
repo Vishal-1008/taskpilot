@@ -9,7 +9,7 @@
 </button>
 
 @if (confirming) {
-  <app-confirm-dialog (cancelled)="confirming = false" (confirmed)="confirming = false; delete.emit()">
-    Are you sure you want to delete <b class="font-semibold text-brand-danger">{{ title }}</b> list?
+  <app-confirm-dialog heading="Delete list?" action="Delete" (cancelled)="confirming = false" (confirmed)="confirming = false; delete.emit()">
+    <b class="font-medium text-white">"{{ title }}"</b> and everything in it will be removed. This can't be undone.
   </app-confirm-dialog>
 }
