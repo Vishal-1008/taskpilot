@@ -68,7 +68,7 @@
   }
 
   .btn-light {
-    @apply shrink-0 rounded-xl bg-transparent border border-white px-2 text-sm font-semibold text-white transition hover:bg-white hover:text-surface-border sm:px-3;
+    @apply shrink-0 rounded-xl bg-transparent border border-faint-light px-2 text-sm font-semibold text-white transition hover:bg-white hover:text-surface-border sm:px-3;
   }
 
   .icon-btn {

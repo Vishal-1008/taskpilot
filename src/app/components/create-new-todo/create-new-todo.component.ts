@@ -104,14 +104,14 @@ export class CreateNewTodoComponent implements OnInit {
     if (isTodo) {
       this.todoSync.addTodoList({
         ...list,
-        tasks: [{ todo: 'your todo here!', pri: 'Medium', done: false }],
+        tasks: [],
       });
     } else {
       this.expenseSync.addExpenseList({
         ...list,
         totalExpense: 0,
         maxExpenseAmount: 'Set max. amount',
-        expenses: [{ expense: 'your expense here!', expenseAmount: '0', date: Date.now(), done: false }],
+        expenses: [],
       });
     }
   }
