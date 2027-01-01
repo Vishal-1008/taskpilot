@@ -10,7 +10,7 @@
         class="flex h-9 min-w-0 items-center overflow-hidden rounded-xl border border-surface-border bg-surface text-xs font-medium focus-within:border-faint">
         @if (list.maxExpenseEditable) {
           <p class="min-w-0 truncate px-3">Max<span class="max-[26rem]:hidden">. expense</span>: ₹{{ list.maxExpenseAmount | number:'1.0-0':'en-IN' }}</p>
-          <button type="button" title="remove max. expense" (click)="resetMaxExpense()"
+          <button type="button" title="remove max. expense" (click)="confirmingReset = true"
             class="grid h-full shrink-0 place-content-center px-1.5 text-muted transition hover:bg-brand-danger hover:text-white">
             <svg lucideX class="size-3.5"></svg>
           </button>
@@ -21,22 +21,26 @@
         } @else {
           <input #maxExpense type="number" placeholder="Set max. expense" aria-label="Max. expense"
             [value]="list.maxExpenseAmount"
-            class="h-full w-40 min-w-0 px-3 text-sm text-ellipsis outline-none placeholder:text-sm placeholder:text-faint-light max-md:focus:text-base font-normal" />
-          @if (maxExpense.value) {
-            <!-- <button type="button" title="remove max. expense" (click)="resetMaxExpense()"
-              class="grid h-full shrink-0 place-content-center px-2.5 text-muted transition hover:bg-brand-danger hover:text-white">
-              <svg lucideX class="size-3.5"></svg>
-            </button> -->
-          
+            class="peer h-full w-40 min-w-0 px-3 text-sm text-ellipsis outline-none placeholder:text-sm placeholder:text-faint-light max-md:focus:text-base font-normal" />
+          <!-- <button type="button" title="remove max. expense" (click)="resetMaxExpense()"
+            class="grid h-full shrink-0 place-content-center px-2.5 text-muted transition hover:bg-brand-danger hover:text-white">
+            <svg lucideX class="size-3.5"></svg>
+          </button> -->
+          <!-- CSS hides it while the field is empty, so it shows on the first digit typed -->
           <button type="button" title="save max. expense" (click)="setMaxExpense(maxExpense.value)"
-            class="grid h-full shrink-0 place-content-center px-1.5 text-muted transition hover:bg-brand hover:text-white">
+            class="peer-placeholder-shown:hidden grid h-full shrink-0 place-content-center px-1.5 text-muted transition hover:bg-brand hover:text-white">
             <svg lucideCheck class="size-3.5"></svg>
           </button>
-        }
         }
       </div>
       <app-list-actions [title]="list.title" [first]="first" [last]="last" (moveUp)="moveUp.emit()"
         (moveDown)="moveDown.emit()" (delete)="deleteList()" />
+      @if (confirmingReset) {
+        <app-confirm-dialog heading="Remove max. amount?" action="Remove" (cancelled)="confirmingReset = false" (confirmed)="resetMaxExpense()">
+          The <b class="font-medium text-white">₹{{ list.maxExpenseAmount | number:'1.0-0':'en-IN' }}</b> limit will be removed from
+          {{ list.title | slice:0:20 }}. You can set a new one anytime.
+        </app-confirm-dialog>
+      }
     </div>
   </header>
 

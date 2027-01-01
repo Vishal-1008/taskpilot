@@ -96,8 +96,8 @@ export class CreateNewTodoComponent implements OnInit {
       title: title.charAt(0).toUpperCase() + title.slice(1),
       date: date.getTime(),
       isTitle: true,
-      // After the last list. Counting the lists isn't enough once one has been deleted
-      order: Math.max(-1, ...lists.map(l => l.order)) + 1,
+      // Before the first list, so this can go below 0. The first list ever gets 0
+      order: Math.min(1, ...lists.map(l => l.order)) - 1,
       updatedAt: Date.now(),
     };
 

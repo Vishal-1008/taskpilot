@@ -84,12 +84,28 @@ describe('CreateNewTodoComponent', () => {
       expect(component.notices.notice()?.text).toContain('more than 30');
     });
 
-    it('puts a new list last, with its own position, after another list was deleted', () => {
-      todos.store.set([todoList('A', 0), todoList('B', 1), todoList('C', 2)]);
-      todos.deleteTodoList('A');
+    it('puts each new todo list at the top, with its own position', () => {
+      todos.store.set([todoList('A', 0), todoList('B', 1)]);
+      component.createList('C');
       component.createList('D');
-      expect(titles(todos.todoLists())).toEqual(['B', 'C', 'D']);
-      expect(new Set(todos.todoLists().map(list => list.order)).size).toBe(3);
+      expect(titles(todos.todoLists())).toEqual(['D', 'C', 'A', 'B']);
+      expect(new Set(todos.todoLists().map(list => list.order)).size).toBe(4);
+    });
+
+    it('puts a new expense list at the top', () => {
+      params.next(convertToParamMap({ type: 'expense' }));
+      expenses.store.set([expenseList('A', 0), expenseList('B', 1)]);
+      component.createList('C');
+      expect(titles(expenses.expenseLists())).toEqual(['C', 'A', 'B']);
+    });
+
+    it('can still move a list after it was added at the top', () => {
+      todos.store.set([todoList('A', 0), todoList('B', 1)]);
+      component.createList('C');
+      component.moveTodoList(0, 1);
+      expect(titles(todos.todoLists())).toEqual(['A', 'C', 'B']);
+      component.createList('D');
+      expect(titles(todos.todoLists())).toEqual(['D', 'A', 'C', 'B']);
     });
   });
 

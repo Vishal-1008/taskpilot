@@ -78,6 +78,28 @@ describe('ExpenseListComponent', () => {
     expect(update).toHaveBeenCalledWith('trip', { maxExpenseAmount: 'Set max. amount', maxExpenseEditable: false });
   });
 
+  it('asks before removing the limit', async () => {
+    const el: HTMLElement = fixture.nativeElement;
+    const answer = async (label: string) => {
+      el.querySelector<HTMLButtonElement>('[title="remove max. expense"]')!.click();
+      fixture.detectChanges();
+      const dialog = el.querySelector('dialog')!;
+      expect(dialog.ariaLabel).toBe('Remove max. amount?');
+      expect(update).not.toHaveBeenCalled();
+      const closed = new Promise(resolve => dialog.addEventListener('close', resolve)); // after the fade out
+      [...dialog.querySelectorAll('button')].find(button => button.textContent === label)!.click();
+      await closed;
+      fixture.detectChanges();
+      expect(el.querySelector('dialog')).toBeNull();
+    };
+
+    await answer('Cancel');
+    expect(component.list.maxExpenseAmount).toBe(500);
+
+    await answer('Remove');
+    expect(update).toHaveBeenCalledOnceWith('trip', { maxExpenseAmount: 'Set max. amount', maxExpenseEditable: false });
+  });
+
   it('allows editing one expense at a time, also after the edited expense is deleted', () => {
     const editButtons = () => [...fixture.nativeElement.querySelectorAll('[title="edit expense"]')] as HTMLButtonElement[];
 
