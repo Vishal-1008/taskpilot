@@ -52,7 +52,7 @@ export class TodoListComponent {
   addTask(text: HTMLInputElement, priority: HTMLSelectElement) {
     const todo = text.value.trim();
     if (!todo || priority.value === 'Priority') {
-      this.notices.error('Cannot create item without text or priority. Please enter all fields and try again.');
+      this.notices.error('Please fill in all required fields.');
       return;
     }
 
@@ -80,7 +80,7 @@ export class TodoListComponent {
 
   deleteTask(index: number) {
     const [deleted] = this.list.tasks.splice(index, 1);
-    this.notices.success(`${deleted.todo} has been deleted successfully from ${this.list.title} list!`);
+    this.notices.success(`Item has been deleted successfully.`);
     this.save();
   }
 

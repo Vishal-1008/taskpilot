@@ -65,7 +65,7 @@ export class ExpenseListComponent {
   addExpense(text: HTMLInputElement, amount: HTMLInputElement) {
     const expense = text.value.trim();
     if (!expense || !amount.value) {
-      this.notices.error('Cannot create item without text or amount. Please enter all fields and try again.');
+      this.notices.error('Please fill in all required fields.');
       return;
     }
 
@@ -99,7 +99,7 @@ export class ExpenseListComponent {
 
   deleteExpense(index: number) {
     const [deleted] = this.list.expenses.splice(index, 1);
-    this.notices.success(`${deleted.expense} has been deleted successfully from ${this.list.title} list!`);
+    this.notices.success(`Item has been deleted successfully.`);
     this.save();
   }
 

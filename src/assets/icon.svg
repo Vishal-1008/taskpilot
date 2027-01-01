@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Light to dark shades of the brand green -->
+  <linearGradient id="brand" gradientUnits="userSpaceOnUse" x1="16" y1="8" x2="46" y2="56">
+    <stop offset="0" stop-color="#86b92f"/>
+    <stop offset="0.5" stop-color="#4c8a22"/>
+    <stop offset="1" stop-color="#1b4f15"/>
+  </linearGradient>
+  <circle cx="32" cy="32" r="32" fill="#ffffff"/>
+  <!-- The t of Taskpilot, lined up with the 16px grid so it stays sharp in a tab -->
+  <path d="M30 14V40a10 10 0 0 0 10 10h5M18 26H46" fill="none" stroke="url(#brand)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

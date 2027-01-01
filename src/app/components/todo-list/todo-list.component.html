@@ -18,7 +18,7 @@
         <option value="Low">Low</option>
       </select>
       <svg lucideChevronDown
-        class="pointer-events-none absolute top-1/2 right-2 size-3.5 -translate-y-1/2 text-surface-border transition group-hover:text-white sm:right-2.5"></svg>
+        class="pointer-events-none absolute top-1/2 right-2 size-3.5 -translate-y-1/2 text-white transition group-hover:text-surface-border sm:right-2.5"></svg>
     </div>
     <button type="button" aria-label="Add task" class="btn-light flex items-center gap-1"
       (click)="addTask(todo, priority)">
@@ -66,9 +66,9 @@
         </div>
 
         @if (task.getConfirmation) {
-          <app-confirm-dialog (cancelled)="task.getConfirmation = false" (confirmed)="deleteTask(i)">
-            Are you sure you want to delete <b class="font-semibold text-brand-danger">{{ task.todo | slice:0:20 }}</b>
-            task from <b class="font-semibold text-brand-danger">{{ list.title | slice:0:20 }}</b> list?
+          <app-confirm-dialog heading="Delete todo?" action="Delete" (cancelled)="task.getConfirmation = false" (confirmed)="deleteTask(i)">
+            <b class="font-medium text-white">"{{ task.todo | slice:0:20 }}"</b> will be removed from
+            {{ list.title | slice:0:20 }}. This can't be undone.
           </app-confirm-dialog>
         }
       </li>

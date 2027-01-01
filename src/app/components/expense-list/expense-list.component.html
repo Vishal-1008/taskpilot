@@ -100,9 +100,9 @@
           </div>
 
           @if (item.getConfirmation) {
-            <app-confirm-dialog (cancelled)="item.getConfirmation = false" (confirmed)="deleteExpense(i)">
-              Are you sure you want to delete <b class="font-semibold text-brand-danger">{{ item.expense | slice:0:20 }}</b>
-              expense from <b class="font-semibold text-brand-danger">{{ list.title | slice:0:20 }}</b> list?
+            <app-confirm-dialog heading="Delete expense?" action="Delete" (cancelled)="item.getConfirmation = false" (confirmed)="deleteExpense(i)">
+              <b class="font-medium text-white">"{{ item.expense | slice:0:20 }}"</b> will be removed from
+              {{ list.title | slice:0:20 }}. This can't be undone.
             </app-confirm-dialog>
           }
         </li>
