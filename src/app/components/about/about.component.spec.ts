@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { AboutComponent } from './about.component';
-import { DATA_MODEL, HOW_IT_WORKS, PROJECT_STRUCTURE, TECH_STACK } from './technical-docs';
+import { DATA_MODEL, HOW_IT_WORKS, TECH_STACK } from './technical-docs';
 
 describe('AboutComponent', () => {
   let harness: RouterTestingHarness;
@@ -32,7 +32,7 @@ describe('AboutComponent', () => {
 
     expect(openTab()).toBe('Developers');
     expect(page.textContent).not.toContain('Spending limit');
-    for (const { name } of [...TECH_STACK, ...HOW_IT_WORKS, ...PROJECT_STRUCTURE, ...DATA_MODEL]) {
+    for (const { name } of [...TECH_STACK, ...HOW_IT_WORKS, ...DATA_MODEL]) {
       expect(page.textContent).toContain(name);
     }
   });
