@@ -42,10 +42,10 @@
       <div class="relative flex min-w-0">
         <button type="button" (click)="isEmailShown = !isEmailShown; $event.stopPropagation()" class="truncate py-2 font-semibold text-brand">Hello, {{ userName() }}</button>
         <!-- The tooltip's pointer, under the name -->
-        <span [class.opacity-100]="isEmailShown" class="pointer-events-none absolute top-[calc(50%+12px)] right-6 size-3 rotate-45 rounded-tl-[3px] bg-white opacity-0 transition-opacity duration-150"></span>
+        <span [class.opacity-100]="isEmailShown" class="pointer-events-none absolute z-10 top-[calc(50%+12px)] right-6 size-3 rotate-45 rounded-tl-[3px] bg-white opacity-0 transition-opacity duration-150"></span>
       </div>
       <!-- Placed from the edge of the header, so a long email stays on the screen -->
-      <p [class.opacity-100]="isEmailShown" class="pointer-events-none absolute top-12 right-3 max-w-[calc(100%-1.5rem)] rounded-md bg-white px-3 py-1 text-xs wrap-anywhere text-surface opacity-0 transition-opacity duration-150">Logged in as <span class="font-semibold">{{ email() }}</span></p>
+      <p [class.opacity-100]="isEmailShown" class="pointer-events-none absolute z-10 top-12 right-3 max-w-[calc(100%-1.5rem)] rounded-md bg-white px-3 py-1 text-xs wrap-anywhere text-surface opacity-0 transition-opacity duration-150">Logged in as <span class="font-semibold">{{ email() }}</span></p>
       <button type="button" (click)="openMobileNav()" class="-mr-3 grid size-10 shrink-0 place-content-center" aria-label="Menu"
         aria-controls="mobile-menu" [attr.aria-expanded]="isMobileNav">
         @if (isMobileNav) {
