@@ -23,4 +23,20 @@ describe('NavComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('shows the email when the name is clicked, until the next click', () => {
+    const names = [...fixture.nativeElement.querySelectorAll('button')].filter(button => button.textContent.includes('Hello'));
+    expect(names.length).toBe(2); // desktop and mobile
+
+    for (const name of names) {
+      name.click();
+      expect(component.isEmailShown).toBeTrue();
+      name.click();
+      expect(component.isEmailShown).toBeFalse();
+
+      name.click();
+      document.body.click();
+      expect(component.isEmailShown).toBeFalse();
+    }
+  });
 });

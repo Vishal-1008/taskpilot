@@ -7,12 +7,15 @@ import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.compone
 @Component({
     selector: 'app-nav',
     imports: [RouterLink, RouterLinkActive, LucideLogIn, LucideLogOut, LucideMenu, LucideX, ConfirmDialogComponent],
-    templateUrl: './nav.component.html'
+    templateUrl: './nav.component.html',
+    // A click anywhere else, or Escape, hides the email again
+    host: { '(document:click)': 'isEmailShown = false', '(document:keydown.escape)': 'isEmailShown = false' }
 })
 export class NavComponent {
   isMobileNav: boolean = false;
   showMobileFeedbackForm: boolean = false;
   isLoggingOut: boolean = false;
+  isEmailShown: boolean = false; // the tooltip under the name, opened by a click or tap
 
   authService = inject(AuthService);
 
