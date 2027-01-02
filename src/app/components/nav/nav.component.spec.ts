@@ -1,3 +1,4 @@
+import { provideHttpClient } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { fakeServices } from '../../../testing/fake-services';
@@ -11,7 +12,7 @@ describe('NavComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [NavComponent],
-      providers: [provideRouter([]), fakeServices]
+      providers: [provideRouter([]), provideHttpClient(), fakeServices]
     })
     .compileComponents();
     
@@ -59,6 +60,27 @@ describe('NavComponent', () => {
       press(button);
       button.click();
       expect(component.isMobileNav).toBe(open);
+    }
+  });
+
+  it('opens the feedback popup from the mobile menu, also a second time', async () => {
+    const el: HTMLElement = fixture.nativeElement;
+    const popup = () => el.querySelector('[role="dialog"][aria-label="Feedback"]');
+    const feedback = [...el.querySelectorAll<HTMLButtonElement>('#mobile-menu button')].find(button => button.textContent!.includes('Feedback'))!;
+
+    for (let time = 1; time <= 2; time++) {
+      el.querySelector<HTMLButtonElement>('[aria-controls="mobile-menu"]')!.click();
+      feedback.click();
+      fixture.detectChanges();
+      expect(component.isMobileNav).toBeFalse();
+      await new Promise(resolve => setTimeout(resolve)); // it opens a moment later
+      fixture.detectChanges();
+      expect(popup()).not.toBeNull();
+
+      popup()!.querySelector<HTMLButtonElement>('[aria-label="Close"]')!.click();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(popup()).toBeNull();
     }
   });
 

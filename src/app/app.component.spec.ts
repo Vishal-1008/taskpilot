@@ -1,3 +1,4 @@
+import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { fakeServices } from '../testing/fake-services';
@@ -7,7 +8,7 @@ describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AppComponent],
-      providers: [provideRouter([]), fakeServices],
+      providers: [provideRouter([]), provideHttpClient(), fakeServices],
     }).compileComponents();
   });
 

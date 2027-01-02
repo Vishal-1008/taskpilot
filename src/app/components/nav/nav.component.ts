@@ -1,12 +1,13 @@
 import { Component, ElementRef, ViewChild, inject, computed } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { LucideLogIn, LucideLogOut, LucideMenu, LucideX, LucideUser } from '@lucide/angular';
+import { LucideLogIn, LucideLogOut, LucideMenu, LucideMessageCircleMore, LucideX, LucideUser } from '@lucide/angular';
 import { AuthService } from '../../services/auth.service';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
+import { FeedbackComponent } from '../feedback/feedback.component';
 
 @Component({
     selector: 'app-nav',
-    imports: [RouterLink, RouterLinkActive, LucideLogIn, LucideLogOut, LucideMenu, LucideX, LucideUser, ConfirmDialogComponent],
+    imports: [RouterLink, RouterLinkActive, LucideLogIn, LucideLogOut, LucideMenu, LucideMessageCircleMore, LucideX, LucideUser, ConfirmDialogComponent, FeedbackComponent],
     templateUrl: './nav.component.html',
     // A click anywhere else, or Escape, hides the email and the mobile menu again
     host: {
