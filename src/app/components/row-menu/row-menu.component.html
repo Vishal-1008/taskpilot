@@ -8,7 +8,7 @@
   <div (document:click)="closeOnOutsideClick($event)" (document:keydown.escape)="close()"
     class="absolute right-0 z-10 w-32 rounded-xl border border-faint bg-surface-border p-1 text-[13px] font-medium shadow-[0_4px_24px_4px] shadow-black/60 transition duration-120 ease-out starting:scale-95 starting:opacity-0 motion-reduce:transition-none"
     [class]="opensUp ? 'bottom-full mb-1 origin-bottom-right' : 'top-full mt-1 origin-top-right'">
-    <button type="button" [title]="'edit ' + type" [disabled]="editDisabled" (click)="choose(edit)"
+    <button type="button" [title]="'edit ' + type" (click)="choose(edit)"
       class="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-white transition-colors enabled:hover:bg-surface-hover disabled:cursor-default disabled:opacity-40">
       <svg lucidePencil class="size-3.5"></svg>
       Edit
