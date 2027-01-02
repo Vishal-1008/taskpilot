@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { AboutComponent } from './about.component';
+import { FlowchartComponent } from './flowchart.component';
 import { DATA_MODEL, HOW_IT_WORKS, TECH_STACK } from './technical-docs';
 
 describe('AboutComponent', () => {
@@ -35,5 +36,20 @@ describe('AboutComponent', () => {
     for (const { name } of [...TECH_STACK, ...HOW_IT_WORKS, ...DATA_MODEL]) {
       expect(page.textContent).toContain(name);
     }
+
+    const button = [...page.querySelectorAll('button')].find(b => b.textContent?.includes('flowchart'))!;
+    expect(page.querySelector('app-flowchart')).toBeNull();
+    button.click();
+    harness.detectChanges();
+    expect(page.querySelector('app-flowchart svg')?.textContent).toContain('Cloud Firestore');
+    expect(button.textContent).toContain('Hide flowchart');
+    button.click();
+    harness.detectChanges();
+    expect(page.querySelector('app-flowchart')).toBeNull();
+  });
+
+  it('uses the same step numbers in the text and the flowchart', () => {
+    const numbers = (items: { step?: number }[]) => items.flatMap(item => item.step ?? []);
+    expect(numbers(new FlowchartComponent().steps)).toEqual(numbers(HOW_IT_WORKS));
   });
 });

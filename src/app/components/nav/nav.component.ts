@@ -9,7 +9,7 @@ import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.compone
     imports: [RouterLink, RouterLinkActive, LucideLogIn, LucideLogOut, LucideMenu, LucideX, ConfirmDialogComponent],
     templateUrl: './nav.component.html',
     // A click anywhere else, or Escape, hides the email again
-    host: { '(document:click)': 'isEmailShown = false', '(document:keydown.escape)': 'isEmailShown = false' }
+    host: { '(document:click)': 'hideEmail()', '(document:keydown.escape)': 'hideEmail()' }
 })
 export class NavComponent {
   isMobileNav: boolean = false;
@@ -33,6 +33,11 @@ export class NavComponent {
   logout() {
     this.isLoggingOut = false;
     this.authService.logout();
+  }
+
+  // Keep this a method: 'isEmailShown = false' in host gives false, and Angular then cancels every click on the page
+  hideEmail() {
+    this.isEmailShown = false;
   }
 
   openMobileNav() {

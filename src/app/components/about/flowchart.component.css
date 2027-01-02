@@ -1,0 +1,42 @@
+/* The chart draws itself in about 1.5 seconds: every 80ms the next turn starts */
+.appear, .draw, .fade, .pop {
+  animation: 300ms ease-out calc(var(--turn) * 80ms) backwards;
+}
+
+/* Not inside @media: Angular renames the keyframes, but doesn't update names used in there */
+.appear { animation-name: appear; }
+.draw { animation-name: draw; }
+.fade { animation-name: fade; }
+.pop { animation-name: pop; }
+
+.appear, .pop {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .appear, .draw, .fade, .pop {
+    animation: none;
+  }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(0.9); }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+@keyframes pop {
+  from { transform: scale(0); }
+  70% { transform: scale(1.25); }
+}
+
+/* The line grows from its start. The arrowhead comes when the line gets there */
+@keyframes draw {
+  from { opacity: 0; stroke-dasharray: 1 1; stroke-dashoffset: 1; marker-end: none; }
+  5% { opacity: 1; }
+  80% { marker-end: none; }
+  to { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+}

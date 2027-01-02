@@ -2,6 +2,8 @@
 export interface DocEntry {
   name: string;
   text: string;
+  /** The same number is on the flowchart, see flowchart.component.ts */
+  step?: number;
 }
 
 export const TECH_STACK: DocEntry[] = [
@@ -19,10 +21,11 @@ export const TECH_STACK: DocEntry[] = [
 ];
 
 export const HOW_IT_WORKS: DocEntry[] = [
-  { name: 'Sign-in', text: 'AuthService opens the Google popup and keeps the user in a signal. authGuard sends signed-out visitors to the home page.' },
-  { name: 'Reading', text: 'The sync services listen to the user\'s lists in Firestore and keep them in signals, so the page updates by itself.' },
-  { name: 'Saving', text: 'Components call a sync service and never write to Firestore directly. Rows are stored inside their list, so changing one saves the whole list.' },
-  { name: 'Offline', text: 'Changes go to a copy in the browser first and are sent when the connection is back.' },
+  { step: 1, name: 'Sign-in', text: 'authGuard checks if the visitor is signed in. If not, it sends them to the home page, where AuthService opens the Google popup.' },
+  { step: 2, name: 'Reading', text: 'The sync services listen to the user\'s lists and keep them in signals, so the Todos and Expenses pages update by themselves.' },
+  { step: 3, name: 'Saving', text: 'Components call a sync service and never write to Firestore directly. The change goes to a copy in the browser first, so the page updates at once. Rows are stored inside their list, so changing one saves the whole list.' },
+  { step: 4, name: 'Offline', text: 'With a connection, the change is sent right away. Without one, it waits in that copy until the connection is back.' },
+  { step: 5, name: 'Syncing', text: 'Firestore only accepts changes to the user\'s own lists. It then sends them to their other open devices.' },
   { name: 'Server rendering', text: 'The sign-in is stored in the browser, so the server never knows the user. authGuard therefore runs its check only in the browser.' },
   { name: 'Feedback', text: 'The form posts to a Vercel function, which emails the message without the sender\'s name.' },
 ];

@@ -1,0 +1,52 @@
+<svg viewBox="0 0 342 638" role="img" aria-labelledby="flowchart-title flowchart-text" class="mx-auto w-full max-w-96 font-medium">
+  <title id="flowchart-title">How a change gets saved and synced</title>
+  <desc id="flowchart-text">
+    Opening your lists checks if you're signed in. If not, you go to the home page to sign in with Google. Your lists are then
+    shown. When you change a list, the sync service saves it to a copy in the browser and the page updates at once. When
+    you're online, the change goes to Cloud Firestore, and your other devices update by themselves.
+  </desc>
+
+  <defs>
+    <marker id="flowchart-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M2.5 2.5 7.5 5 2.5 7.5z" stroke-width="3" stroke-linejoin="round" class="fill-faint-light stroke-faint-light" />
+    </marker>
+  </defs>
+
+  <g fill="none" stroke-width="1.5" stroke-linecap="round" marker-end="url(#flowchart-arrow)" class="stroke-faint-light">
+    @for (arrow of arrows; track arrow.path) {
+      <path [attr.d]="arrow.path" pathLength="1" class="draw" [style.--turn]="arrow.turn" />
+    }
+    <!-- The saved copy updates the page -->
+    <path d="M45 352H34Q24 352 24 342V206Q24 196 34 196H44" stroke-dasharray="4 3" class="fade" style="--turn: 15" />
+  </g>
+
+  <g text-anchor="middle" class="fill-muted text-[11px]">
+    @for (answer of answers; track $index) {
+      <text [attr.x]="answer.x" [attr.y]="answer.y" class="fade" [style.--turn]="answer.turn">{{ answer.text }}</text>
+    }
+    <text transform="translate(15 274) rotate(-90)" class="fade" style="--turn: 15">page updates at once</text>
+  </g>
+
+  @for (step of steps; track step.name) {
+    <g text-anchor="middle" class="appear" [style.--turn]="step.turn">
+      @if (step.kind === 'question') {
+        <path [attr.d]="diamond(step)" stroke-width="1.5" class="fill-surface-raised stroke-brand-accent" />
+      } @else {
+        <rect [attr.x]="step.x - step.width / 2" [attr.y]="step.y - step.height / 2" [attr.width]="step.width"
+          [attr.height]="step.height" [attr.rx]="step.kind === 'end' ? step.height / 2 : 10" stroke-width="1.5"
+          class="fill-surface-raised" [class]="step.kind === 'end' ? 'stroke-brand' : 'stroke-faint'" />
+      }
+      <text [attr.x]="step.x" [attr.y]="step.y + (step.text ? -2 : 4)" class="fill-white text-[13px]">{{ step.name }}</text>
+      @if (step.text) {
+        <text [attr.x]="step.x" [attr.y]="step.y + 14" class="fill-muted text-[11px]">{{ step.text }}</text>
+      }
+      @if (step.step) {
+        @let spot = badge(step);
+        <g class="pop" [style.--turn]="step.turn">
+          <circle [attr.cx]="spot.x" [attr.cy]="spot.y" r="8.5" class="fill-brand" />
+          <text [attr.x]="spot.x" [attr.y]="spot.y + 4" class="fill-surface text-[11.5px] font-semibold">{{ step.step }}</text>
+        </g>
+      }
+    </g>
+  }
+</svg>

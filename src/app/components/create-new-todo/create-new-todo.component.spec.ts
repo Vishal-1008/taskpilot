@@ -59,6 +59,13 @@ describe('CreateNewTodoComponent', () => {
     expect(fixture.nativeElement.querySelector('app-expense-list h2').textContent).toBe('Trip');
   });
 
+  it('closes the message when it is clicked', () => {
+    component.notices.error('Something is missing');
+    fixture.detectChanges();
+    fixture.nativeElement.querySelector('.fixed > [role=alert]').click();
+    expect(component.notices.notice()).toBeNull();
+  });
+
   describe('createList', () => {
     it('saves the list with the picked date, then forgets the date', () => {
       component.selDate = new Date(2025, 0, 2);
@@ -74,7 +81,7 @@ describe('CreateNewTodoComponent', () => {
     it('needs a title', () => {
       component.createList('  ');
       expect(todos.todoLists().length).toBe(0);
-      expect(component.notices.notice()?.text).toContain('without title');
+      expect(component.notices.notice()?.text).toBe('Please enter a list title.');
     });
 
     it('stops at 30 lists', () => {
