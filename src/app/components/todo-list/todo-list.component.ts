@@ -1,12 +1,13 @@
 import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { DatePipe, SlicePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { LucideChevronDown, LucidePencil, LucidePlus, LucideSave, LucideTrash } from '@lucide/angular';
+import { LucideChevronDown, LucidePlus, LucideSave } from '@lucide/angular';
 import { AutoResizeDirective } from '../../directives/auto-resize.directive';
 import { NoticeService } from '../../services/notice.service';
 import { TodoSyncService } from '../../services/todo-sync.service';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
 import { ListActionsComponent } from '../list-actions/list-actions.component';
+import { RowMenuComponent } from '../row-menu/row-menu.component';
 import { TodoListView, TodoTask } from '../create-new-todo/todo.model';
 
 @Component({
@@ -18,11 +19,10 @@ import { TodoListView, TodoTask } from '../create-new-todo/todo.model';
         AutoResizeDirective,
         ConfirmDialogComponent,
         ListActionsComponent,
+        RowMenuComponent,
         LucideChevronDown,
-        LucidePencil,
         LucidePlus,
         LucideSave,
-        LucideTrash,
     ],
     templateUrl: './todo-list.component.html',
     host: { class: 'block' }

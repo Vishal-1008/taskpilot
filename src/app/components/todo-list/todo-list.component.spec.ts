@@ -42,11 +42,16 @@ describe('TodoListComponent', () => {
     expect(input.value).toBe('');
   });
 
-  it('keeps the typed text when the priority is missing', () => {
+  it('uses Medium when no priority is picked', () => {
     const input = type('call bank', 'Priority');
+    expect(update.calls.mostRecent().args[1].tasks[0]).toEqual({ todo: 'Call bank', pri: 'Medium', done: false });
+    expect(input.value).toBe('');
+  });
+
+  it('needs a text', () => {
+    type('  ', 'Low');
     expect(update).not.toHaveBeenCalled();
     expect(TestBed.inject(NoticeService).notice()?.success).toBeFalse();
-    expect(input.value).toBe('call bank');
   });
 
   it('deletes a task', () => {
@@ -57,14 +62,24 @@ describe('TodoListComponent', () => {
   it('allows editing one task at a time, also after the edited task is deleted', () => {
     type('call bank', 'Low');
     fixture.detectChanges();
-    const editButtons = () => [...fixture.nativeElement.querySelectorAll('[title="edit todo"]')] as HTMLButtonElement[];
+    // Opens the menu of the only row that isn't being edited
+    const editButton = () => {
+      const menus = fixture.nativeElement.querySelectorAll('[title="todo actions"]');
+      expect(menus.length).toBe(1);
+      menus[0].click();
+      fixture.detectChanges();
+      return fixture.nativeElement.querySelector('[title="edit todo"]') as HTMLButtonElement;
+    };
 
-    editButtons()[0].click();
+    component.list.tasks[0].isUpdate = true;
+    fixture.componentRef.changeDetectorRef.markForCheck();
     fixture.detectChanges();
-    expect(editButtons().map(button => button.disabled)).toEqual([true]);
+    expect(editButton().disabled).toBeTrue();
+    document.body.click();
+    fixture.detectChanges();
 
     component.deleteTask(0);
     fixture.detectChanges();
-    expect(editButtons().map(button => button.disabled)).toEqual([false]);
+    expect(editButton().disabled).toBeFalse();
   });
 });
