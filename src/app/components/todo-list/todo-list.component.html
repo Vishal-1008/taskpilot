@@ -59,7 +59,7 @@
               <svg lucideSave class="size-4"></svg>
             </button>
           } @else {
-            <app-row-menu type="todo" [editDisabled]="task.done || disableOtherEdit" (edit)="task.isUpdate = true"
+            <app-row-menu type="todo" [editDisabled]="disableOtherEdit" (edit)="task.isUpdate = true"
               (delete)="task.getConfirmation = true" />
           }
         </div>
