@@ -2,12 +2,13 @@ import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { DatePipe, DecimalPipe, SlicePipe, registerLocaleData } from '@angular/common';
 import localeIn from '@angular/common/locales/en-IN';
 import { FormsModule } from '@angular/forms';
-import { LucideCheck, LucidePencil, LucidePlus, LucideSave, LucideTrash, LucideX } from '@lucide/angular';
+import { LucideCheck, LucidePencil, LucidePlus, LucideSave, LucideX } from '@lucide/angular';
 import { AutoResizeDirective } from '../../directives/auto-resize.directive';
 import { ExpenseSyncService } from '../../services/expense-sync.service';
 import { NoticeService } from '../../services/notice.service';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
 import { ListActionsComponent } from '../list-actions/list-actions.component';
+import { RowMenuComponent } from '../row-menu/row-menu.component';
 import { ExpenseListView, ExpenseRow } from '../create-new-todo/expense.model';
 
 registerLocaleData(localeIn);
@@ -22,11 +23,11 @@ registerLocaleData(localeIn);
         AutoResizeDirective,
         ConfirmDialogComponent,
         ListActionsComponent,
+        RowMenuComponent,
         LucideCheck,
         LucidePencil,
         LucidePlus,
         LucideSave,
-        LucideTrash,
         LucideX,
     ],
     templateUrl: './expense-list.component.html',
