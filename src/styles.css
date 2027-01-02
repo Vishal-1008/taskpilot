@@ -80,8 +80,13 @@
     @apply relative flex items-start gap-2 border-b-2 border-dotted border-surface-border py-2 text-sm font-medium sm:px-3 md:border-b md:border-solid;
   }
 
-  /* "Done" and "Saving", on the edge of the card */
+  /* The priority or amount, with "Done" or "Saving" after it. Before it from 640px, so the priorities stay lined up */
+  .row-tags {
+    @apply flex shrink-0 items-center gap-1.5 sm:flex-row-reverse;
+  }
+
+  /* "Done" and "Saving". Grey, so they don't look like the green Medium priority */
   .row-tag {
-    @apply absolute -top-3 -left-3 rounded-r-sm bg-brand px-3 text-xs font-semibold text-black;
+    @apply shrink-0 rounded-md bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold text-muted-light;
   }
 }
