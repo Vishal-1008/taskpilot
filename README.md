@@ -141,7 +141,7 @@ src/
 | `create-new-todo` | The todo and expense page: creates lists and changes their order |
 | `todo-list`, `expense-list` | One list with its rows |
 | `list-actions` | Move up, move down and delete buttons of a list |
-| `row-menu` | The ⋮ button of a todo or expense, with a floating menu to edit or delete it |
+| `row-menu` | Edit and delete for a todo or expense: two icons, or a ⋮ button with a floating menu on phones |
 | `recent` | List titles on the left, on large screens |
 | `feedback` | Feedback form: a card on large screens, a popup on small ones |
 | `date-picker` | PrimeNG date picker with the app's styling |

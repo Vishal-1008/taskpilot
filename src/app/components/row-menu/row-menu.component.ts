@@ -1,7 +1,7 @@
 import { Component, ElementRef, EventEmitter, Input, Output, ViewChild, inject } from '@angular/core';
 import { LucideEllipsisVertical, LucidePencil, LucideTrash } from '@lucide/angular';
 
-/** The ⋮ button of a todo or expense, with a floating menu to edit or delete it */
+/** Edit and delete for a todo or expense: two icons, or a ⋮ button with a floating menu on phones */
 @Component({
     selector: 'app-row-menu',
     imports: [LucideEllipsisVertical, LucidePencil, LucideTrash],

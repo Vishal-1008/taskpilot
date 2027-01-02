@@ -1,10 +1,10 @@
 <button type="button" title="move list up" [disabled]="first" (click)="moveUp.emit()" class="icon-btn">
-  <svg lucideArrowUpWideNarrow class="size-4.5"></svg>
+  <svg lucideArrowUp class="size-4.5"></svg>
 </button>
 <button type="button" title="move list down" [disabled]="last" (click)="moveDown.emit()" class="icon-btn">
-  <svg lucideArrowDownWideNarrow class="size-4.5"></svg>
+  <svg lucideArrowDown class="size-4.5"></svg>
 </button>
-<button type="button" title="delete list" (click)="confirming = true" class="icon-btn enabled:hover:bg-brand-danger">
+<button type="button" title="delete list" (click)="confirming = true" class="icon-btn enabled:hover:text-brand-danger">
   <svg lucideTrash class="size-4.5"></svg>
 </button>
 

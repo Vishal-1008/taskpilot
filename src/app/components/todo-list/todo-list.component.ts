@@ -71,6 +71,10 @@ export class TodoListComponent {
   }
 
   saveTask(task: TodoTask) {
+    if(!task.todo || !task.todo.trim()) {
+      this.notices.error('Todo name cannot be empty.');
+      return;
+    }
     task.isUpdate = false;
     this.save();
   }

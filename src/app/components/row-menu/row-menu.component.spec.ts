@@ -5,7 +5,9 @@ describe('RowMenuComponent', () => {
   let fixture: ComponentFixture<RowMenuComponent>;
   let chosen: string[];
 
-  const button = (title: string) => fixture.nativeElement.querySelector(`[title="${title}"]`) as HTMLButtonElement | null;
+  // The icons for larger screens have the same titles as the menu, and come first
+  const icon = (title: string) => fixture.nativeElement.querySelector(`[title="${title}"]`) as HTMLButtonElement;
+  const button = (title: string) => fixture.nativeElement.querySelector(`:scope > [title="${title}"], .absolute [title="${title}"]`) as HTMLButtonElement | null;
   const isOpen = () => button('delete todo') !== null;
   const click = (element: HTMLElement) => {
     element.click();
@@ -19,6 +21,13 @@ describe('RowMenuComponent', () => {
     fixture.componentInstance.edit.subscribe(() => chosen.push('edit'));
     fixture.componentInstance.delete.subscribe(() => chosen.push('delete'));
     fixture.detectChanges();
+  });
+
+  it('has an icon for each action, without opening the menu', () => {
+    click(icon('edit todo'));
+    click(icon('delete todo'));
+    expect(chosen).toEqual(['edit', 'delete']);
+    expect(isOpen()).toBeFalse();
   });
 
   it('opens and closes with the button', () => {
@@ -53,7 +62,9 @@ describe('RowMenuComponent', () => {
   it('can turn off editing', () => {
     fixture.componentRef.setInput('editDisabled', true);
     click(button('todo actions')!);
-    expect(button('edit todo')!.disabled).toBeTrue();
-    expect(button('delete todo')!.disabled).toBeFalse();
+    for (const find of [icon, button]) {
+      expect(find('edit todo')!.disabled).toBeTrue();
+      expect(find('delete todo')!.disabled).toBeFalse();
+    }
   });
 });

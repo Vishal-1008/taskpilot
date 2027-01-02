@@ -13,8 +13,9 @@
         <li><a routerLink="/about" routerLinkActive="text-brand! underline" class="transition-colors duration-150 hover:text-white">About</a></li>
         <li><a routerLink="/add/todo" routerLinkActive="text-brand! underline" [routerLinkActiveOptions]="{exact:true}" class="transition-colors duration-150 hover:text-white">Todos</a></li>
         <li><a routerLink="/add/expense" routerLinkActive="text-brand! underline" [routerLinkActiveOptions]="{exact:true}" class="transition-colors duration-150 hover:text-white">Expenses</a></li>
-        <li class="group relative flex h-full items-center">
-          <button type="button" (click)="isEmailShown = !isEmailShown; $event.stopPropagation()" class="max-w-48 truncate font-semibold text-white">Hello, {{ userName() }}</button>
+        <li class="group relative flex h-full flex items-center gap-1.5">
+          <svg lucideUser class="size-5 -translate-y-[3px] text-brand"></svg>
+          <button type="button" (click)="isEmailShown = !isEmailShown; $event.stopPropagation()" class="max-w-48 truncate text-white">Hi, {{ userName() }}</button>
           <p [class.opacity-100]="isEmailShown" class="absolute top-12 left-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-150 whitespace-nowrap pointer-events-none -translate-x-1/2 bg-white px-3 py-1 rounded-md text-xs text-surface before:absolute before:-top-1.5 before:left-1/2 before:size-3 before:-translate-x-1/2 before:rotate-45 before:rounded-tl-[3px] before:bg-white">Logged in as <span class="font-semibold">{{ email() }}</span></p>
         </li>
         
@@ -40,7 +41,7 @@
   <div class="flex min-w-0 items-center gap-2 md:hidden">
     @if (isUserLoggedIn) {
       <div class="relative flex min-w-0">
-        <button type="button" (click)="isEmailShown = !isEmailShown; $event.stopPropagation()" class="truncate py-2 font-semibold text-brand">Hello, {{ userName() }}</button>
+        <button type="button" (click)="isEmailShown = !isEmailShown; $event.stopPropagation()" class="truncate py-2 text-white flex items-center gap-1.5"> <svg lucideUser class="size-4.5 -translate-y-[3px] text-brand"></svg>Hi, {{ userName() }}</button>
         <!-- The tooltip's pointer, under the name -->
         <span [class.opacity-100]="isEmailShown" class="pointer-events-none absolute z-10 top-[calc(50%+12px)] right-6 size-3 rotate-45 rounded-tl-[3px] bg-white opacity-0 transition-opacity duration-150"></span>
       </div>

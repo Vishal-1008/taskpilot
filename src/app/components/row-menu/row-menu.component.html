@@ -1,12 +1,25 @@
-<!-- Narrow, so the dots line up with the edge of the row. "before" keeps the area to tap wide -->
+<!-- Larger screens: both icons in the row -->
+<div class="hidden md:flex">
+  <button type="button" [title]="'edit ' + type" [disabled]="editDisabled" (click)="edit.emit()"
+    class="icon-btn">
+    <svg lucidePencil class="size-4"></svg>
+  </button>
+  <button type="button" [title]="'delete ' + type" (click)="delete.emit()"
+    class="icon-btn enabled:hover:text-brand-danger">
+    <svg lucideTrash class="size-4"></svg>
+  </button>
+</div>
+
+<!-- Phones: a menu, so the text gets the space.
+     Narrow, so the dots line up with the edge of the row. "before" keeps the area to tap wide -->
 <button #trigger type="button" [title]="type + ' actions'" [attr.aria-expanded]="isOpen"
-  class="icon-btn relative w-5 before:absolute before:-inset-x-2 before:inset-y-0" (click)="toggle()">
+  class="icon-btn relative w-5 md:hidden before:absolute before:-inset-x-2 before:inset-y-0" (click)="toggle()">
   <svg lucideEllipsisVertical class="size-4"></svg>
 </button>
 
 @if (isOpen) {
   <div (document:click)="closeOnOutsideClick($event)" (document:keydown.escape)="close()"
-    class="absolute right-0 z-10 w-32 rounded-xl border border-faint bg-surface-border p-1 text-[13px] font-medium shadow-[0_4px_24px_4px] shadow-black/60 transition duration-120 ease-out starting:scale-95 starting:opacity-0 motion-reduce:transition-none"
+    class="absolute right-0 z-10 w-32 md:hidden rounded-xl border border-faint bg-surface-border p-1 text-[13px] font-medium shadow-[0_4px_24px_4px] shadow-black/60 transition duration-120 ease-out starting:scale-95 starting:opacity-0 motion-reduce:transition-none"
     [class]="opensUp ? 'bottom-full mb-1 origin-bottom-right' : 'top-full mt-1 origin-top-right'">
     <button type="button" [title]="'edit ' + type" [disabled]="editDisabled" (click)="choose(edit)"
       class="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-white transition-colors enabled:hover:bg-surface-hover disabled:cursor-default disabled:opacity-40">

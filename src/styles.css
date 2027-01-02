@@ -93,7 +93,7 @@
   }
 
   .edit-field {
-    @apply w-full min-w-0 resize-none overflow-hidden sm:flex-1 rounded-md bg-surface px-2.5 py-1 text-xs outline-none max-md:focus:text-base;
+    @apply w-full min-w-0 resize-none overflow-hidden sm:flex-1 rounded-md bg-surface px-2.5 py-1 text-xs outline-none max-md:text-base;
   }
 
   .btn-light {
@@ -101,7 +101,7 @@
   }
 
   .icon-btn {
-    @apply grid size-7 place-content-center rounded-md text-white transition enabled:hover:bg-surface-hover enabled:hover:text-white disabled:cursor-default disabled:opacity-40;
+    @apply grid size-7 place-content-center rounded-md text-white transition enabled:hover:text-brand disabled:cursor-default disabled:opacity-40;
   }
 
   /* One todo or expense */
@@ -111,7 +111,7 @@
 
   /* Drawn by hand, because the browser makes the tick of an accent-brand checkbox black */
   .checkbox {
-    @apply size-4 shrink-0 cursor-pointer appearance-none rounded-sm border border-faint-light bg-surface-hover bg-center bg-no-repeat checked:border-brand checked:bg-brand disabled:opacity-60 md:size-4.5 forced-colors:appearance-auto;
+    @apply size-4 shrink-0 cursor-pointer appearance-none rounded-sm border border-faint-light bg-surface-hover bg-center bg-no-repeat checked:border-brand checked:bg-brand disabled:opacity-60 forced-colors:appearance-auto;
 
     &:checked {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8.5 3 3 6-7'/%3E%3C/svg%3E");
