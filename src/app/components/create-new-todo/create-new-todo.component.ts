@@ -1,6 +1,6 @@
 import { Component, OnInit, computed, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { LucideArrowUpRight, LucideCircleCheckBig, LucideTriangleExclamationPoint, LucideX } from '@lucide/angular';
+import { LucideArrowUpRight, LucideCircleCheckBig, LucideTriangleExclamationPoint } from '@lucide/angular';
 import { DatePickerComponent } from '../date-picker/date-picker.component';
 import { ExpenseListComponent } from '../expense-list/expense-list.component';
 import { FeedbackComponent } from '../feedback/feedback.component';
@@ -27,7 +27,6 @@ const MAX_LISTS = 30;
         LucideArrowUpRight,
         LucideCircleCheckBig,
         LucideTriangleExclamationPoint,
-        LucideX,
     ],
     providers: [NoticeService],
     templateUrl: './create-new-todo.component.html',
@@ -84,7 +83,7 @@ export class CreateNewTodoComponent implements OnInit {
     const lists = isTodo ? this.todoLists() : this.expenseLists();
 
     if (!title) {
-      this.notices.error('Cannot create list without title. Enter list title and try again.');
+      this.notices.error('Please enter a list title.');
       return;
     }
     if (lists.length >= MAX_LISTS) {

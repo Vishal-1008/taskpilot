@@ -113,17 +113,17 @@ export class ExpenseListComponent {
 
   setMaxExpense(amount: string) {
     if (!amount || !(Number(amount) >= 0)) {
-      this.notices.error('Max. expense amount cannot be empty or negative.', 3000);
+      this.notices.error('Max. expense amount cannot be empty or negative.');
       return;
     }
     this.saveMaxExpense(Number(amount), true);
-    this.notices.success('Max. expense amount set successfully!', 3000);
+    this.notices.success('Max. expense amount set successfully!');
   }
 
   resetMaxExpense() {
     this.confirmingReset = false;
     this.saveMaxExpense('Set max. amount', false);
-    this.notices.success(`Max. amount removed from ${this.list.title}.`, 3000);
+    this.notices.success(`Max. amount removed from ${this.list.title}.`);
   }
 
   private saveMaxExpense(maxExpenseAmount: number | string, maxExpenseEditable: boolean) {

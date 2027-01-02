@@ -79,7 +79,7 @@
                   class="w-20 rounded-md border border-brand bg-surface-border px-2 text-right text-sm text-brand outline-none max-md:focus:text-base" />
               </label>
             } @else {
-              <p class="min-w-0 wrap-anywhere">{{ item.expense }}</p>
+              <p class="min-w-0 wrap-anywhere text-[13px] leading-relaxed">{{ item.expense }}</p>
               <span class="shrink-0"
                 [class]="item.done ? 'text-brand' : 'text-brand-danger'">₹{{ item.expenseAmount | number:'1.0-0':'en-IN' }}</span>
             }

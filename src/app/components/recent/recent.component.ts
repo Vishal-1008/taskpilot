@@ -1,9 +1,9 @@
 import { Component, Input } from '@angular/core';
-import { LucideChevronRight } from '@lucide/angular';
+import { LucideListTodo, LucideWallet } from '@lucide/angular';
 
 @Component({
     selector: 'app-recent',
-    imports: [LucideChevronRight],
+    imports: [LucideListTodo, LucideWallet],
     templateUrl: './recent.component.html'
 })
 export class RecentComponent {

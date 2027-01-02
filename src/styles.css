@@ -60,7 +60,7 @@
 @layer components {
   /* 16px while typing on phones, otherwise iPhones zoom in */
   .field {
-    @apply rounded-xl border border-surface-border bg-surface px-3 text-sm font-normal text-ellipsis outline-none placeholder:text-sm placeholder:text-faint-light focus:border-faint max-md:focus:text-base;
+    @apply rounded-xl border border-surface-border bg-surface px-3 text-[13px] font-normal text-ellipsis outline-none placeholder:text-[13px] placeholder:text-faint-light focus:border-faint max-md:focus:text-base;
   }
 
   .edit-field {
@@ -68,7 +68,7 @@
   }
 
   .btn-light {
-    @apply shrink-0 rounded-xl bg-transparent border border-faint-light px-2 text-sm font-semibold text-white transition hover:bg-white hover:text-surface-border sm:px-3;
+    @apply shrink-0 rounded-xl bg-transparent border border-faint-light px-2 text-xs font-medium text-white transition hover:bg-white hover:text-surface-border sm:px-3;
   }
 
   .icon-btn {

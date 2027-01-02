@@ -43,17 +43,19 @@ export class TodoListComponent {
   }
 
   readonly priorityColors: Record<string, string> = {
-    High: 'bg-brand-danger',
-    Medium: 'bg-brand',
-    Low: 'bg-brand-accent',
+    High: 'bg-brand-danger/12 text-brand-danger',
+    Medium: 'bg-brand/12 text-brand',
+    Low: 'bg-brand-accent/12 text-brand-accent',
   };
 
   /** Adds the task typed in the fields. They are only cleared once it's added. */
   addTask(text: HTMLInputElement, priority: HTMLSelectElement) {
     const todo = text.value.trim();
-    if (!todo || priority.value === 'Priority') {
+    if (!todo) {
       this.notices.error('Please fill in all required fields.');
       return;
+    } else if (priority.value === 'Priority') {
+      priority.value = 'Medium'; // default priority
     }
 
     this.list.tasks.unshift({

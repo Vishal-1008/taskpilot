@@ -46,9 +46,9 @@
             <textarea appAutoResize [(ngModel)]="task.todo" rows="1" spellcheck="false" aria-label="Edit todo"
               class="edit-field"></textarea>
           } @else {
-            <p class="min-w-0 wrap-anywhere" [class.opacity-50]="task.done">{{ task.todo }}</p>
+            <p class="min-w-0 wrap-anywhere text-[13px] leading-relaxed" [class.opacity-50]="task.done">{{ task.todo }}</p>
           }
-          <span class="shrink-0 rounded-sm px-1.5 py-0.5 text-xs font-semibold" [class]="priorityColors[task.pri]"
+          <span class="shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-semibold" [class]="priorityColors[task.pri]"
             [class.opacity-50]="task.done && !task.isUpdate">{{ task.pri }}</span>
         </div>
 

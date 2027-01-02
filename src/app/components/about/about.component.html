@@ -108,12 +108,41 @@
       <details open class="group border-t border-surface-hover pt-5">
         <summary class="flex cursor-pointer items-center justify-between gap-3 group-open:mb-2 [&::-webkit-details-marker]:hidden">
           <h2 class="flex items-center gap-2 text-base font-semibold text-brand">
+            <svg lucideDatabase class="size-5 shrink-0"></svg>
+            Data in Firestore
+          </h2>
+          <svg lucideChevronDown class="size-5 shrink-0 text-muted transition group-open:rotate-180"></svg>
+        </summary>
+        <ng-container *ngTemplateOutlet="entries; context: { $implicit: dataModel, code: true }" />
+      </details>
+
+      <details #howItWorksSection open class="group scroll-mt-20 border-t border-surface-hover pt-5 md:col-span-2">
+        <summary class="flex cursor-pointer items-center justify-between gap-3 group-open:mb-2 [&::-webkit-details-marker]:hidden">
+          <h2 class="flex items-center gap-2 text-base font-semibold text-brand-accent">
             <svg lucideWorkflow class="size-5 shrink-0"></svg>
             How it works
           </h2>
           <svg lucideChevronDown class="size-5 shrink-0 text-muted transition group-open:rotate-180"></svg>
         </summary>
-        <ng-container *ngTemplateOutlet="entries; context: { $implicit: howItWorks, code: false }" />
+        <button type="button" (click)="toggleFlowchart(howItWorksSection)" [attr.aria-expanded]="isFlowchartOpen()"
+          class="mt-3 mb-5 flex items-center gap-1.5 rounded-lg border border-faint-light px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white hover:text-surface-border">
+          <svg lucideRoute class="size-4"></svg>
+          {{ isFlowchartOpen() ? 'Hide flowchart' : 'View flowchart' }}
+        </button>
+        <!-- Two blocks, so the new layout fades in. On phones the chart comes before the text -->
+        @if (isFlowchartOpen()) {
+          <div class="grid gap-x-10 gap-y-8 transition-opacity duration-300 starting:opacity-0 motion-reduce:transition-none md:grid-cols-2">
+            <div class="md:order-last">
+              <p class="mb-4 text-muted">From opening your lists to a change on all your devices. The numbers match the text.</p>
+              <app-flowchart />
+            </div>
+            <ng-container *ngTemplateOutlet="entries; context: { $implicit: howItWorks, code: false }" />
+          </div>
+        } @else {
+          <div class="gap-x-10 transition-opacity duration-300 starting:opacity-0 motion-reduce:transition-none md:columns-2">
+            <ng-container *ngTemplateOutlet="entries; context: { $implicit: howItWorks, code: false }" />
+          </div>
+        }
       </details>
 
       <!-- <details open class="group border-t border-surface-hover pt-5">
@@ -126,25 +155,19 @@
         </summary>
         <ng-container *ngTemplateOutlet="entries; context: { $implicit: projectStructure, code: true }" />
       </details> -->
-
-      <details open class="group border-t border-surface-hover pt-5">
-        <summary class="flex cursor-pointer items-center justify-between gap-3 group-open:mb-2 [&::-webkit-details-marker]:hidden">
-          <h2 class="flex items-center gap-2 text-base font-semibold text-brand-accent">
-            <svg lucideDatabase class="size-5 shrink-0"></svg>
-            Data in Firestore
-          </h2>
-          <svg lucideChevronDown class="size-5 shrink-0 text-muted transition group-open:rotate-180"></svg>
-        </summary>
-        <ng-container *ngTemplateOutlet="entries; context: { $implicit: dataModel, code: true }" />
-      </details>
     </div>
   }
 
   <ng-template #entries let-entries let-code="code">
     <dl class="space-y-3">
       @for (entry of entries; track entry.name) {
-        <div>
-          <dt class="wrap-anywhere" [class]="code ? 'font-mono text-xs text-white' : 'font-semibold'">{{ entry.name }}</dt>
+        <div class="break-inside-avoid">
+          <dt class="wrap-anywhere" [class]="code ? 'font-mono text-white' : 'font-semibold'">
+            @if (entry.step) {
+              <span class="mr-1 inline-grid size-4.5 place-content-center rounded-full bg-brand text-[11px] text-surface">{{ entry.step }}</span>
+            }
+            {{ entry.name }}
+          </dt>
           <dd class="text-muted">{{ entry.text }}</dd>
         </div>
       }
