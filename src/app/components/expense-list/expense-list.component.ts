@@ -88,8 +88,11 @@ export class ExpenseListComponent {
 
   saveExpense(expense: ExpenseRow) {
     // An emptied number field gives null; 0 is a valid amount
-    if (expense.expenseAmount === null || expense.expenseAmount === '') {
-      this.notices.error('Amount cannot be empty. Please enter an amount and try again.');
+    if (expense.expenseAmount === null || expense.expenseAmount === '' || Number(expense.expenseAmount) < 0) {
+      this.notices.error('Expense amount cannot be empty or negative.');
+      return;
+    } else if(!expense.expense || !expense.expense.trim()) {
+      this.notices.error('Expense name cannot be empty.');
       return;
     }
     expense.isUpdate = false;
@@ -117,7 +120,7 @@ export class ExpenseListComponent {
       this.notices.error('Max. expense amount cannot be empty or negative.');
       return;
     }
-    this.saveMaxExpense(Number(amount), true);
+    this.saveMaxExpense(this.trimAmount(amount), true);
     this.notices.success('Max. expense amount set successfully!');
   }
 
@@ -133,8 +136,14 @@ export class ExpenseListComponent {
     this.expenseSync.updateExpenseList(this.list.id!, { maxExpenseAmount, maxExpenseEditable });
   }
 
+  /** Cuts an amount to 2 decimals without rounding it up: 10.999 becomes 10.99 */
+  trimAmount(amount: number | string) {
+    // toFixed first, because 4.35 * 100 is 434.99999999999994 in JavaScript
+    return Math.trunc(Number((Number(amount) * 100).toFixed(4))) / 100;
+  }
+
   private sum(expenses: ExpenseRow[]) {
-    return expenses.reduce((sum, e) => sum + Number(e.expenseAmount || 0), 0);
+    return this.trimAmount(expenses.reduce((sum, e) => sum + this.trimAmount(e.expenseAmount || 0), 0));
   }
 
   private save() {

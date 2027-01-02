@@ -49,6 +49,28 @@ describe('ExpenseListComponent', () => {
       .toEqual(jasmine.objectContaining({ expense: 'Lunch', expenseAmount: '150', done: false }));
   });
 
+  it('shows paise instead of rounding them, in the row and in the total', () => {
+    type('tea', '99.55');
+    fixture.detectChanges();
+    const text = fixture.nativeElement.textContent;
+    expect(text).toContain('₹99.55');
+    expect(text).toContain('Expense: ₹999.55');
+    expect(text).toContain('₹1,200'); // whole amounts stay without decimals
+    expect(text).not.toContain('₹1,200.00');
+  });
+
+  it('cuts amounts to 2 decimals without rounding up', () => {
+    expect(['10.999', '4.35', '99.5', 0].map(amount => component.trimAmount(amount))).toEqual([10.99, 4.35, 99.5, 0]);
+
+    type('odd', '10.999');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('₹10.99');
+    expect(component.totalExpense).toBe(910.99);
+
+    component.setMaxExpense('500.999');
+    expect(component.list.maxExpenseAmount).toBe(500.99);
+  });
+
   it('accepts an amount of 0', () => {
     type('free lunch', '0');
     expect(update).toHaveBeenCalled();

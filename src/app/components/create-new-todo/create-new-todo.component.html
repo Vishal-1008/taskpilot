@@ -45,7 +45,7 @@
   <div animate.leave="closing opacity-0"
     class="group pointer-events-none fixed inset-0 z-50 flex items-start justify-center px-4 pt-20 transition duration-120 ease-out starting:opacity-0 motion-reduce:transition-none">
     <div role="alert" (click)="notices.close()"
-      class="pointer-events-auto w-full cursor-pointer max-w-sm rounded-xl border border-surface-border bg-surface-raised px-6 py-3 text-sm font-medium wrap-anywhere text-white shadow-[0_8px_40px_12px] shadow-black/80 transition duration-120 ease-out group-[.closing]:scale-95 starting:scale-95 motion-reduce:transition-none">
+      class="pointer-events-auto w-full cursor-pointer max-w-sm rounded-xl border border-surface-border bg-surface-raised px-6 py-3 text-sm font-normal wrap-anywhere text-white shadow-[0_8px_40px_12px] shadow-black/80 transition duration-120 ease-out group-[.closing]:scale-95 starting:scale-95 motion-reduce:transition-none">
       <div class="flex items-start justify-center gap-2">
         @if (notice.success) {
           <svg lucideCircleCheckBig class="size-4 shrink-0 text-brand"></svg>

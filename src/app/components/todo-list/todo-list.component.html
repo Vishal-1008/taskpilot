@@ -1,5 +1,5 @@
 <section class="rounded-3xl border border-surface-border bg-surface">
-  <header class="flex items-center justify-between gap-3 rounded-t-3xl bg-surface-raised px-3 py-2.5 sm:px-6">
+  <header class="flex items-center justify-between gap-3 rounded-t-3xl bg-surface-raised px-3.5 py-2">
     <h2 class="min-w-0 text-sm font-semibold wrap-anywhere">{{ list.title }}</h2>
 
   <div class="flex shrink-0 items-center justify-between gap-3">
@@ -9,7 +9,7 @@
   </div>
   </header>
 
-  <div class="mt-4 flex h-9 gap-2 px-3 sm:gap-3 sm:px-4">
+  <div class="mt-3 flex h-9 gap-3 px-3">
     <input #todo type="text" placeholder="Your todo" aria-label="Your todo" class="field min-w-0 flex-1" />
     <div class="group relative shrink-0">
       <select #priority aria-label="Priority" class="btn-light h-full appearance-none pr-7 sm:pr-8">
@@ -27,7 +27,7 @@
     </button>
   </div>
 
-  <ul class="mt-4 flex flex-col gap-2.5 rounded-b-3xl border-t border-surface-border bg-surface p-3 pt-5 pb-6">
+  <ul class="mt-3 flex flex-col gap-3 rounded-b-3xl border-t border-surface-border bg-surface p-3">
     @if(list.tasks.length === 0) {
       <p class="text-center text-muted text-xs bg-surface-raised rounded-lg p-3.5">No todos added yet!</p>
     }
@@ -55,7 +55,7 @@
 
         <div class="-my-1 flex shrink-0 items-center gap-1 md:ml-2">
           @if (task.isUpdate) {
-            <button type="button" title="save todo" class="icon-btn -mr-1.5 text-brand" (click)="saveTask(task)">
+            <button type="button" title="save todo" class="icon-btn -mr-1.5 text-brand md:ml-6.5" (click)="saveTask(task)">
               <svg lucideSave class="size-4"></svg>
             </button>
           } @else {

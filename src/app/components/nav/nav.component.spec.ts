@@ -25,7 +25,7 @@ describe('NavComponent', () => {
   });
 
   it('shows the email when the name is clicked, until the next click', () => {
-    const names = [...fixture.nativeElement.querySelectorAll('button')].filter(button => button.textContent.includes('Hello'));
+    const names = [...fixture.nativeElement.querySelectorAll('button')].filter(button => button.textContent.includes('Hi, '));
     expect(names.length).toBe(2); // desktop and mobile
 
     for (const name of names) {

@@ -1,12 +1,12 @@
 import { Component, inject, computed } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { LucideLogIn, LucideLogOut, LucideMenu, LucideX } from '@lucide/angular';
+import { LucideLogIn, LucideLogOut, LucideMenu, LucideX, LucideUser } from '@lucide/angular';
 import { AuthService } from '../../services/auth.service';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
 
 @Component({
     selector: 'app-nav',
-    imports: [RouterLink, RouterLinkActive, LucideLogIn, LucideLogOut, LucideMenu, LucideX, ConfirmDialogComponent],
+    imports: [RouterLink, RouterLinkActive, LucideLogIn, LucideLogOut, LucideMenu, LucideX, LucideUser, ConfirmDialogComponent],
     templateUrl: './nav.component.html',
     // A click anywhere else, or Escape, hides the email again
     host: { '(document:click)': 'hideEmail()', '(document:keydown.escape)': 'hideEmail()' }
