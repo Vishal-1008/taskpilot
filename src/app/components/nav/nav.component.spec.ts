@@ -40,6 +40,28 @@ describe('NavComponent', () => {
     }
   });
 
+  it('closes the mobile menu on a press outside and on Escape, but not inside', () => {
+    const button: HTMLButtonElement = fixture.nativeElement.querySelector('[aria-controls="mobile-menu"]');
+    const press = (element: Element) => element.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+
+    button.click();
+    press(fixture.nativeElement.querySelector('#mobile-menu a'));
+    expect(component.isMobileNav).toBeTrue();
+    press(document.body);
+    expect(component.isMobileNav).toBeFalse();
+
+    button.click();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    expect(component.isMobileNav).toBeFalse();
+
+    // The button itself still opens and closes it
+    for (const open of [true, false]) {
+      press(button);
+      button.click();
+      expect(component.isMobileNav).toBe(open);
+    }
+  });
+
   it('does not block clicks on the rest of the page', () => {
     const checkbox = document.createElement('input');
     checkbox.type = 'checkbox';

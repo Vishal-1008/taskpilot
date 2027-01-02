@@ -1,5 +1,6 @@
+<!-- The blur is on "before", because a blur on the header itself would stop the mobile menu from blurring the page -->
 <header
-  class="fixed top-0 z-20 flex h-15 w-full items-center justify-between gap-4 px-3 text-sm text-white backdrop-blur-2xl md:px-[5%]">
+  class="fixed top-0 z-20 flex h-13 w-full items-center justify-between gap-4 px-3 text-sm text-white before:absolute before:inset-0 before:-z-10 before:backdrop-blur-2xl md:px-[5%]">
   <a routerLink="/" class="flex items-end gap-1 text-base font-semibold">
     <img src="assets/icon.svg" class="h-7 w-auto rounded-full shadow-[0_0_18px_2px] shadow-brand/60">
     taskpilot
@@ -47,7 +48,7 @@
       </div>
       <!-- Placed from the edge of the header, so a long email stays on the screen -->
       <p [class.opacity-100]="isEmailShown" class="pointer-events-none absolute z-10 top-12 right-3 max-w-[calc(100%-1.5rem)] rounded-md bg-white px-3 py-1 text-xs wrap-anywhere text-surface opacity-0 transition-opacity duration-150">Logged in as <span class="font-semibold">{{ email() }}</span></p>
-      <button type="button" (click)="openMobileNav()" class="-mr-3 grid size-10 shrink-0 place-content-center" aria-label="Menu"
+      <button #menuButton type="button" (click)="openMobileNav()" class="-mr-3 grid size-10 shrink-0 place-content-center" aria-label="Menu"
         aria-controls="mobile-menu" [attr.aria-expanded]="isMobileNav">
         @if (isMobileNav) {
           <svg lucideX class="size-5"></svg>
@@ -64,11 +65,11 @@
     }
   </div>
 
-  <nav id="mobile-menu" aria-label="Mobile"
-    class="absolute top-full left-0 grid w-full rounded-b-3xl border-b border-faint bg-surface transition-all duration-300 ease-[cubic-bezier(0.175,0.885,0.32,1.275)] md:hidden"
-    [class]="isMobileNav ? 'visible grid-rows-[1fr] opacity-100' : 'invisible grid-rows-[0fr] opacity-50'">
+  <nav #mobileMenu id="mobile-menu" aria-label="Mobile"
+    class="absolute top-full right-3 origin-top-right rounded-3xl border border-faint bg-surface/60 transition-[opacity,scale,translate,visibility] duration-150 ease-out motion-reduce:transition-none md:hidden backdrop-blur-[50px]"
+    [class]="isMobileNav ? 'visible' : 'invisible -translate-y-2 scale-95 opacity-0'">
     <div class="min-h-0 overflow-hidden">
-      <ul class="grid grid-cols-2 px-3 py-2 font-medium">
+      <ul class="p-3 font-medium">
         <!-- <li><a routerLink="/" routerLinkActive="text-brand underline" [routerLinkActiveOptions]="{exact:true}" (click)="openMobileNav()" class="block py-3">Home | <span
               class="font-thin italic">home</span></a></li> -->
         <li><a routerLink="/about" routerLinkActive="text-brand underline" (click)="openMobileNav()" class="block py-3">About | <span
@@ -80,7 +81,7 @@
         <li>
           @if (isUserLoggedIn) {
           <button type="button" (click)="isLoggingOut = true; openMobileNav()"
-            class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-danger py-2.5">
+            class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-danger py-2.5 my-3">
             <svg lucideLogOut strokeWidth="3" class="size-5"></svg>
             Log Out
           </button>
