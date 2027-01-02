@@ -1,6 +1,6 @@
 <!-- Large screens: recent lists | lists | feedback. Smaller screens: only the lists -->
 <div
-  class="min-h-screen bg-surface px-3 pt-20 pb-20 text-white sm:px-6 lg:grid lg:grid-cols-[minmax(0,18fr)_minmax(0,48fr)_minmax(0,18fr)] lg:content-start lg:gap-x-[3vw] lg:px-[5%] lg:pt-24">
+  class="min-h-dvh bg-surface px-3 pt-20 pb-20 text-white sm:px-6 lg:grid lg:grid-cols-[minmax(0,18fr)_minmax(0,48fr)_minmax(0,18fr)] lg:content-start lg:gap-x-[3vw] lg:px-[5%] lg:pt-24">
   @if (!isOnline) {
     <p role="status"
       class="sticky top-16 z-10 mb-4 rounded-lg bg-brand-danger p-2.5 text-center text-sm lg:col-span-full">
@@ -12,8 +12,9 @@
     [expenseTitles]="expenseLists()" [type]="listType" />
 
   <main class="mx-auto flex w-full max-w-2xl flex-col gap-5 lg:max-w-none">
+    <!-- Only on tablets: phones have it in the menu, and large screens have the feedback card -->
     <button type="button" (click)="openMobileFeedbackForm()"
-      class="self-end rounded-xl bg-brand px-2 py-2.5 text-xs font-semibold lg:hidden">Feedback ?</button>
+      class="self-end rounded-xl bg-brand px-2 py-2.5 text-xs font-semibold max-md:hidden lg:hidden">Feedback ?</button>
 
     <div class="flex h-10 gap-2 sm:gap-3">
       <input #title type="text" placeholder="Your {{ listType }} list" aria-label="List title"
