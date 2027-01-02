@@ -30,7 +30,7 @@ const MAX_LISTS = 30;
     ],
     providers: [NoticeService],
     templateUrl: './create-new-todo.component.html',
-    host: { '(window:online)': 'isOnline = true', '(window:offline)': 'isOnline = false' }
+    host: { class: 'relative block', '(window:online)': 'isOnline = true', '(window:offline)': 'isOnline = false' }
 })
 export class CreateNewTodoComponent implements OnInit {
   private route = inject(ActivatedRoute);

@@ -1,4 +1,4 @@
-<section class="min-h-dvh w-full bg-surface px-5 pt-24 pb-20 text-sm text-muted-light md:px-[10%]">
+<section class="relative min-h-dvh w-full bg-surface px-5 pt-24 pb-20 text-sm text-muted-light md:px-[10%]">
   <h1 class="text-lg font-bold tracking-wider text-brand-accent uppercase md:text-xl">About Taskpilot</h1>
   <nav aria-label="About" class="mt-5 mb-6 flex gap-6 border-b border-surface-hover font-semibold">
     @for (item of tabs; track item.id) {
@@ -175,7 +175,7 @@
   </ng-template>
 
   <footer
-    class="fixed bottom-0 left-0 flex w-full items-center justify-center border-t border-surface-border px-3 py-3 text-xs text-muted backdrop-blur-[50px] md:py-5">
+    class="absolute md:fixed bottom-0 left-0 flex w-full items-center justify-center border-t border-surface-border px-3 py-3 text-xs text-muted backdrop-blur-[50px] md:py-5">
     <p class="group relative">
       Built with passion by
       <a href="https://vishal-two.vercel.app" target="_blank"
