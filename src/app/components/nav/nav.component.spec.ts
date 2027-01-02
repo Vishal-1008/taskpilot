@@ -39,4 +39,14 @@ describe('NavComponent', () => {
       expect(component.isEmailShown).toBeFalse();
     }
   });
+
+  it('does not block clicks on the rest of the page', () => {
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    document.body.append(checkbox);
+
+    checkbox.click();
+    expect(checkbox.checked).toBeTrue();
+    checkbox.remove();
+  });
 });

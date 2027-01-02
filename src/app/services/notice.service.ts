@@ -11,7 +11,7 @@ export class NoticeService {
   readonly notice = signal<Notice | null>(null);
   private timer?: ReturnType<typeof setTimeout>;
 
-  success(text: string, duration = 4000) {
+  success(text: string, duration = 2500) {
     this.show({ text, success: true }, duration);
   }
 

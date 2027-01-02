@@ -42,7 +42,7 @@
 <!-- Desktop: a card that opens on hover or keyboard focus, and stays open on touch screens -->
 <section
   class="group sticky top-24 hidden flex-col rounded-3xl border border-surface-border bg-surface-raised p-5 lg:flex">
-  <h2 class="pb-2 text-sm font-bold text-faint-light">Have suggestions? Let us know.</h2>
+  <h2 class="pb-2 text-sm font-semibold text-faint-light">Have suggestions? Let us know.</h2>
   <div class="grid transition-all duration-200 ease-in-out"
     [class]="feedbackSent ? 'grid-rows-[1fr]' : 'grid-rows-[0fr] opacity-0 group-focus-within:grid-rows-[1fr] group-focus-within:opacity-100 group-hover:grid-rows-[1fr] group-hover:opacity-100 [@media(hover:none)]:grid-rows-[1fr] [@media(hover:none)]:opacity-100'">
     <div class="min-h-0 overflow-hidden">
@@ -57,7 +57,7 @@
     <section #popup role="dialog" aria-modal="true" aria-label="Feedback"
       class="w-full max-w-md rounded-3xl border border-surface-border bg-surface-raised px-5 py-6">
       <div class="flex items-start justify-between gap-2 pb-2.5">
-        <h2 class="text-base font-bold text-faint-light">Have suggestions? Let us know.</h2>
+        <h2 class="text-base font-semibold text-faint-light">Have suggestions? Let us know.</h2>
         <button type="button" aria-label="Close" (click)="showFeedbackForm = false; emptySubjectOrDescription = false"
           class="icon-btn -mt-2 -mr-2 size-9 shrink-0">
           <svg lucideX class="size-5"></svg>

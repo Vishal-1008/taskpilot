@@ -1,12 +1,13 @@
 import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { DatePipe, SlicePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { LucideChevronDown, LucidePencil, LucidePlus, LucideSave, LucideTrash } from '@lucide/angular';
+import { LucideChevronDown, LucidePlus, LucideSave } from '@lucide/angular';
 import { AutoResizeDirective } from '../../directives/auto-resize.directive';
 import { NoticeService } from '../../services/notice.service';
 import { TodoSyncService } from '../../services/todo-sync.service';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
 import { ListActionsComponent } from '../list-actions/list-actions.component';
+import { RowMenuComponent } from '../row-menu/row-menu.component';
 import { TodoListView, TodoTask } from '../create-new-todo/todo.model';
 
 @Component({
@@ -18,11 +19,10 @@ import { TodoListView, TodoTask } from '../create-new-todo/todo.model';
         AutoResizeDirective,
         ConfirmDialogComponent,
         ListActionsComponent,
+        RowMenuComponent,
         LucideChevronDown,
-        LucidePencil,
         LucidePlus,
         LucideSave,
-        LucideTrash,
     ],
     templateUrl: './todo-list.component.html',
     host: { class: 'block' }
@@ -43,17 +43,19 @@ export class TodoListComponent {
   }
 
   readonly priorityColors: Record<string, string> = {
-    High: 'bg-brand-danger',
-    Medium: 'bg-brand',
-    Low: 'bg-brand-accent',
+    High: 'bg-brand-danger/12 text-brand-danger',
+    Medium: 'bg-brand/12 text-brand',
+    Low: 'bg-brand-accent/12 text-brand-accent',
   };
 
   /** Adds the task typed in the fields. They are only cleared once it's added. */
   addTask(text: HTMLInputElement, priority: HTMLSelectElement) {
     const todo = text.value.trim();
-    if (!todo || priority.value === 'Priority') {
+    if (!todo) {
       this.notices.error('Please fill in all required fields.');
       return;
+    } else if (priority.value === 'Priority') {
+      priority.value = 'Medium'; // default priority
     }
 
     this.list.tasks.unshift({

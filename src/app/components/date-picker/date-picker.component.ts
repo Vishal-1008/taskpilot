@@ -23,10 +23,10 @@ export class DatePickerComponent {
     // Field
     root: 'flex h-10 w-full',
     pcInputText: {
-      root: 'w-0 min-w-0 flex-1 cursor-pointer rounded-l-lg rounded-r-none border border-r-0 border-surface-border bg-surface-raised py-0 pr-0 pl-1 text-sm text-brand-accent shadow-none min-[22.5rem]:pl-1.5 max-md:focus:text-base max-sm:focus:tracking-tighter sm:pl-3 placeholder:text-sm',
+      root: 'w-0 min-w-0 flex-1 cursor-pointer rounded-l-lg rounded-r-none border border-r-0 border-surface-border bg-surface-raised py-0 pr-0 pl-1 text-sm text-white shadow-none min-[22.5rem]:pl-1.5 max-md:focus:text-base max-sm:focus:tracking-tighter sm:pl-3 placeholder:text-sm',
     },
     dropdown:
-      'w-auto shrink-0 cursor-pointer rounded-l-none rounded-r-lg border border-l-0 border-surface-border bg-surface-raised py-0 pr-0.5 pl-0 text-brand-accent hover:bg-surface-raised hover:text-brand-accent min-[22.5rem]:pr-1.5 sm:px-3',
+      'w-auto shrink-0 cursor-pointer rounded-l-none rounded-r-lg border border-l-0 border-surface-border bg-surface-raised py-0 pr-0.5 pl-0 text-white hover:bg-surface-raised hover:text-white min-[22.5rem]:pr-1.5 sm:px-3',
 
     // Popup
     panel: 'mt-1 w-67 min-w-0 overflow-hidden rounded-xl border border-surface-hover bg-surface-border p-0 text-white max-[30rem]:ml-4 sm:w-74',

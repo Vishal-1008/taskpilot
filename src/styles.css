@@ -60,15 +60,15 @@
 @layer components {
   /* 16px while typing on phones, otherwise iPhones zoom in */
   .field {
-    @apply rounded-xl border border-surface-border bg-surface px-3 text-sm font-normal text-ellipsis outline-none placeholder:text-sm placeholder:text-faint-light focus:border-faint max-md:focus:text-base;
+    @apply rounded-xl border border-surface-border bg-surface px-3 text-[13px] font-normal text-ellipsis outline-none placeholder:text-[13px] placeholder:text-faint-light focus:border-faint max-md:focus:text-base;
   }
 
   .edit-field {
-    @apply min-w-0 flex-1 resize-none overflow-hidden border-b border-brand text-xs outline-none max-md:focus:text-base;
+    @apply w-full min-w-0 resize-none overflow-hidden sm:flex-1 rounded-md bg-surface px-2.5 py-1 text-xs outline-none max-md:focus:text-base;
   }
 
   .btn-light {
-    @apply shrink-0 rounded-xl bg-transparent border border-white px-2 text-sm font-semibold text-white transition hover:bg-white hover:text-surface-border sm:px-3;
+    @apply shrink-0 rounded-xl bg-transparent border border-faint-light px-2 text-xs font-medium text-white transition hover:bg-white hover:text-surface-border sm:px-3;
   }
 
   .icon-btn {
@@ -77,7 +77,21 @@
 
   /* One todo or expense */
   .list-row {
-    @apply relative flex items-start gap-2 border-b-2 border-dotted border-surface-border py-2 text-sm font-medium sm:px-3 md:border-b md:border-solid;
+    @apply bg-surface-raised rounded-lg relative flex items-start gap-2 px-3 py-2.5 text-sm font-medium hover:bg-surface-border transition-colors duration-80;
+  }
+
+  /* Drawn by hand, because the browser makes the tick of an accent-brand checkbox black */
+  .checkbox {
+    @apply size-4 shrink-0 cursor-pointer appearance-none rounded-sm border border-faint-light bg-surface-hover bg-center bg-no-repeat checked:border-brand checked:bg-brand disabled:opacity-60 md:size-4.5 forced-colors:appearance-auto;
+
+    &:checked {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8.5 3 3 6-7'/%3E%3C/svg%3E");
+    }
+  }
+
+  /* The text and its tags: below each other on phones, side by side from 640px */
+  .row-main {
+    @apply flex min-w-0 flex-1 flex-col gap-1.5 font-normal sm:flex-row sm:items-start sm:justify-between sm:gap-3;
   }
 
   /* The priority or amount, with "Done" or "Saving" after it. Before it from 640px, so the priorities stay lined up */

@@ -101,14 +101,24 @@ describe('ExpenseListComponent', () => {
   });
 
   it('allows editing one expense at a time, also after the edited expense is deleted', () => {
-    const editButtons = () => [...fixture.nativeElement.querySelectorAll('[title="edit expense"]')] as HTMLButtonElement[];
+    // Opens the menu of the only row that isn't being edited
+    const editButton = () => {
+      const menus = fixture.nativeElement.querySelectorAll('[title="expense actions"]');
+      expect(menus.length).toBe(1);
+      menus[0].click();
+      fixture.detectChanges();
+      return fixture.nativeElement.querySelector('[title="edit expense"]') as HTMLButtonElement;
+    };
 
-    editButtons()[0].click();
+    component.list.expenses[0].isUpdate = true;
+    fixture.componentRef.changeDetectorRef.markForCheck();
     fixture.detectChanges();
-    expect(editButtons().map(button => button.disabled)).toEqual([true]);
+    expect(editButton().disabled).toBeTrue();
+    document.body.click();
+    fixture.detectChanges();
 
     component.deleteExpense(0);
     fixture.detectChanges();
-    expect(editButtons().map(button => button.disabled)).toEqual([false]);
+    expect(editButton().disabled).toBeFalse();
   });
 });
