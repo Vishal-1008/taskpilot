@@ -59,6 +59,22 @@ describe('TodoListComponent', () => {
     expect(update).toHaveBeenCalledOnceWith('work', { tasks: [] });
   });
 
+  it('allows editing a finished task', () => {
+    component.list.tasks[0].done = true;
+    fixture.componentRef.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    const click = (title: string) => {
+      fixture.nativeElement.querySelector(`[title="${title}"]`).click();
+      fixture.detectChanges();
+    };
+
+    click('todo actions');
+    click('edit todo');
+    expect(fixture.nativeElement.querySelector('textarea')).not.toBeNull();
+    click('save todo');
+    expect(update).toHaveBeenCalledOnceWith('work', { tasks: [{ todo: 'Report', pri: 'High', done: true }] });
+  });
+
   it('allows editing one task at a time, also after the edited task is deleted', () => {
     type('call bank', 'Low');
     fixture.detectChanges();

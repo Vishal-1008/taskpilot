@@ -45,6 +45,35 @@
     cursor: pointer;
   }
 
+  /* Accordions open and close smoothly. Browsers that can't animate the height yet just open them */
+  details {
+    interpolate-size: allow-keywords; /* makes a height of "auto" animatable */
+
+    &::details-content {
+      block-size: 0;
+      overflow: clip;
+      overflow-clip-margin: 4px; /* room for focus outlines */
+      opacity: 0;
+      transition: block-size 250ms ease-in-out, opacity 250ms ease-in-out, content-visibility 250ms allow-discrete;
+    }
+
+    &[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+
+    > summary {
+      transition: margin 250ms ease-in-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &::details-content,
+      > summary {
+        transition: none;
+      }
+    }
+  }
+
   /* No up/down arrows in number fields */
   input[type="number"] {
     appearance: textfield;
