@@ -99,8 +99,8 @@
     @apply flex shrink-0 items-center gap-1.5 sm:flex-row-reverse;
   }
 
-  /* "Done" and "Saving" */
+  /* "Done" and "Saving". Grey, so they don't look like the green Medium priority */
   .row-tag {
-    @apply shrink-0 rounded-md bg-brand/12 px-1.5 py-0.5 text-[10px] font-semibold text-brand;
+    @apply shrink-0 rounded-md bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold text-muted-light;
   }
 }

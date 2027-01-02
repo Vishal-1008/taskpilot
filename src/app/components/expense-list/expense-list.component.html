@@ -80,7 +80,7 @@
                     class="w-20 rounded-md bg-surface px-2 py-1 text-right text-xs outline-none max-md:focus:text-base" />
                 </label>
               } @else {
-                <span class="shrink-0"
+                <span class="shrink-0 text-[13px]"
                   [class]="item.done ? 'text-brand' : 'text-brand-danger'">₹{{ item.expenseAmount | number:'1.0-0':'en-IN' }}</span>
               }
               @if (item.done) {
